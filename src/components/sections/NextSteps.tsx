@@ -1,5 +1,7 @@
 import { ArrowRight, AtSign, CalendarClock, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { motion } from 'motion/react'
+import { BrandTitle, Pill } from '@/components/common/Brand'
 import { ChizzgyLogo } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
@@ -54,25 +56,16 @@ export function NextSteps() {
       <section id="next-steps" className="relative py-section">
         <div className="container-page">
           <Reveal>
-            <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand/25 bg-surface px-6 py-14 sm:px-12 md:py-20">
-              <div
-                aria-hidden
-                className="glow-brand absolute -top-40 left-1/2 -z-10 size-[44rem] -translate-x-1/2"
-              />
-              <div
-                aria-hidden
-                className="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
-              />
-
+            <div className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 sm:px-12 md:py-20">
               <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-                <p className="flex items-center gap-3 font-display text-xs font-medium tracking-[0.2em] text-brand uppercase">
-                  <span className="tabular-nums">06</span>
-                  <span className="h-px w-8 bg-brand/50" aria-hidden />
-                  Sonraki Adımlar
+                <p className="flex items-center gap-2">
+                  <Pill tone="light">06</Pill>
+                  <Pill>Sonraki adımlar</Pill>
                 </p>
-                <h2 className="mt-5 text-4xl font-semibold sm:text-6xl">
-                  Başlamaya hazır mısınız?
-                </h2>
+                <BrandTitle
+                  lines={['Başlamaya', 'hazır mısınız?']}
+                  className="mt-5 text-5xl sm:text-6xl lg:text-7xl"
+                />
                 <p className="mt-5 max-w-xl text-lg text-muted-foreground">
                   Teklifi onayladığınız gün çalışmaya başlayabiliriz. Sorunuz varsa arayın ya da
                   yazın — memnuniyetle yanıtlarız.
@@ -93,7 +86,7 @@ export function NextSteps() {
                   </Button>
                 </div>
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-                  <CalendarClock className="size-4 text-brand" aria-hidden />
+                  <CalendarClock className="size-4" aria-hidden />
                   {formatDate(client.validUntil)} tarihine kadar geçerli
                   {daysLeft > 0 && (
                     <span className="text-subtle-foreground">· {daysLeft} gün kaldı</span>
@@ -108,10 +101,10 @@ export function NextSteps() {
                     key={step.title}
                     className="rounded-2xl border border-border bg-background/50 p-5 backdrop-blur"
                   >
-                    <span className="grid size-8 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-brand-foreground">
+                    <span className="grid size-8 place-items-center rounded-full bg-brand font-display text-sm font-black text-brand-foreground">
                       {i + 1}
                     </span>
-                    <p className="mt-4 font-display text-lg font-medium">{step.title}</p>
+                    <p className="mt-4 font-display text-lg font-bold">{step.title}</p>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                       {step.text}
                     </p>
@@ -123,10 +116,12 @@ export function NextSteps() {
         </div>
       </section>
 
+      <ClosingBand />
+
       <footer className="border-t border-border py-12">
         <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <ChizzgyLogo className="text-xl" />
+            <ChizzgyLogo className="h-8" />
             <p className="mt-3 text-sm text-muted-foreground">{agency.tagline}</p>
             <p className="mt-6 text-sm">
               <span className="text-foreground">{agency.contactPerson}</span>
@@ -136,7 +131,7 @@ export function NextSteps() {
           <ul className="grid gap-3 text-sm sm:grid-cols-2 md:gap-x-10">
             {contacts.map(({ icon: Icon, label, href }) => (
               <li key={label} className="flex items-center gap-3 text-muted-foreground">
-                <Icon className="size-4 shrink-0 text-brand" aria-hidden />
+                <Icon className="size-4 shrink-0" aria-hidden />
                 {href ? (
                   <a href={href} className="transition-colors hover:text-foreground">
                     {label}
@@ -158,3 +153,40 @@ export function NextSteps() {
     </>
   )
 }
+
+/** Brand sign-off: the deck's closing line with the three green mascots. */
+function ClosingBand() {
+  return (
+    <section
+      aria-label="Chizzgy"
+      className="bg-pattern overflow-hidden bg-olive py-16 [--pattern-opacity:0.04] md:py-24 print:hidden"
+    >
+      <div className="container-page flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
+        <div>
+          <img src="/brand/wordmark.svg" alt="Chizzgy" className="mx-auto h-6 w-auto md:mx-0" />
+          <BrandTitle
+            lines={['Good stories', 'start here.']}
+            className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
+          />
+        </div>
+        <div aria-hidden className="flex shrink-0 items-end gap-3 sm:gap-5">
+          {MASCOTS.map((src, i) => (
+            <motion.img
+              key={src}
+              src={src}
+              alt=""
+              draggable={false}
+              className="h-20 w-auto select-none sm:h-28"
+              whileInView={{ y: [0, -10, 0] }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: 'easeOut' }}
+              whileHover={{ rotate: [0, -4, 4, -2, 0], transition: { duration: 0.6 } }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const MASCOTS = ['/brand/mascot-1.webp', '/brand/mascot-2.webp', '/brand/mascot-3.webp']

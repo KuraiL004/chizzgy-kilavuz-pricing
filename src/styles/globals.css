@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/archivo';
 @import '@fontsource-variable/inter';
 @import './tokens.css';
 
@@ -32,6 +32,12 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-brand: var(--brand);
+  --color-olive: var(--brand-olive);
+  --color-char-pink: var(--char-pink);
+  --color-char-purple: var(--char-purple);
+  --color-char-blue: var(--char-blue);
+  --color-char-orange: var(--char-orange);
+  --color-char-green: var(--char-green);
   --color-brand-foreground: var(--brand-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
@@ -127,6 +133,22 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  /* Chizzgy blob pattern (public/brand/pattern.svg, from the brand files),
+     one tone above the background. Only behind headings, never behind tables. */
+  .bg-pattern {
+    position: relative;
+    isolation: isolate;
+  }
+  .bg-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/brand/pattern.svg') center / cover no-repeat;
+    opacity: var(--pattern-opacity, 0.035);
+    border-radius: inherit;
   }
   .grid-lines {
     background-image:

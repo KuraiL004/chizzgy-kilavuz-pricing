@@ -4,46 +4,53 @@
  * utilities (bg-background, text-brand, font-display, rounded-xl …).
  */
 :root {
-  /* ── Brand palette ─────────────────────────────── */
-  --brand-navy-950: #070b16;
-  --brand-navy-900: #0b1120;
-  --brand-navy-850: #0e1628;
-  --brand-navy-800: #111a2e;
-  --brand-navy-700: #1a2540;
-  --brand-navy-600: #263252;
-  --brand-lime: #c6f432;
-  --brand-lime-soft: #d9f97a;
-  --brand-offwhite: #f2f4ee;
-  --brand-slate: #8b96ab;
-  --brand-slate-dark: #5b6780;
+  /* ── Brand palette (Chizzgy presentation files) ── */
+  --brand-ink-950: #06090c;
+  --brand-ink-900: #090d11; /* page background, as in the decks */
+  --brand-ink-850: #0e1318;
+  --brand-ink-800: #131920;
+  --brand-ink-700: #1b222b;
+  --brand-ink-600: #262e38;
+  --brand-olive: #191c10; /* alternate section background */
+  --brand-lime: #b4df41;
+  --brand-offwhite: #f4f5f0;
+  --brand-slate: #959ca8;
+  --brand-slate-dark: #626a78;
   --brand-danger: #ff6b6b;
 
+  /* ── Character colours: one character per work area ── */
+  --char-pink: #ff71ab; /* design: brandbook, UI/UX */
+  --char-purple: #8034fb; /* strategy */
+  --char-blue: #21cbf9; /* web & tech */
+  --char-orange: #ff4412; /* production */
+  --char-green: #b3df41; /* growth: SEO, GEO, AIO */
+
   /* ── Semantic colors (consumed by shadcn/ui + sections) ── */
-  --background: var(--brand-navy-900);
+  --background: var(--brand-ink-900);
   --foreground: var(--brand-offwhite);
-  --surface: var(--brand-navy-850);
-  --surface-raised: var(--brand-navy-800);
-  --card: var(--brand-navy-850);
+  --surface: var(--brand-ink-850);
+  --surface-raised: var(--brand-ink-800);
+  --card: var(--brand-ink-850);
   --card-foreground: var(--brand-offwhite);
-  --popover: var(--brand-navy-800);
+  --popover: var(--brand-ink-800);
   --popover-foreground: var(--brand-offwhite);
   --primary: var(--brand-lime);
-  --primary-foreground: var(--brand-navy-950);
-  --secondary: var(--brand-navy-700);
+  --primary-foreground: var(--brand-ink-950);
+  --secondary: var(--brand-ink-700);
   --secondary-foreground: var(--brand-offwhite);
-  --muted: var(--brand-navy-800);
+  --muted: var(--brand-ink-800);
   --muted-foreground: var(--brand-slate);
   --subtle-foreground: var(--brand-slate-dark);
-  --accent: var(--brand-navy-700);
+  --accent: var(--brand-ink-700);
   --accent-foreground: var(--brand-offwhite);
   --brand: var(--brand-lime);
-  --brand-foreground: var(--brand-navy-950);
+  --brand-foreground: var(--brand-ink-950);
   --destructive: var(--brand-danger);
   --border: rgb(255 255 255 / 0.08);
   --border-strong: rgb(255 255 255 / 0.16);
   --input: rgb(255 255 255 / 0.12);
   --ring: var(--brand-lime);
-  --glow: rgb(198 244 50 / 0.16);
+  --glow: rgb(180 223 65 / 0.14);
 
   /* ── Preview mini-site palette (the client's future site) ── */
   --preview-bg: #fafaf7;
@@ -57,8 +64,9 @@
   --preview-dark: #0b1120;
 
   /* ── Typography ─────────────────────────────────── */
-  --font-family-display:
-    'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  /* Brand display face is Halyard Display (licensed). Archivo is the open
+     stand-in until the webfont files are added; change this one line then. */
+  --font-family-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-family-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* ── Shape & spacing ────────────────────────────── */

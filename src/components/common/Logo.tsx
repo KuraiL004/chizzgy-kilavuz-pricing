@@ -1,30 +1,14 @@
 import { cn } from '@/lib/utils'
 
-/** Chizzgy Studio: the mark (public/logos/chizzgy-mark.png, used as a mask) + wordmark. */
+/**
+ * Chizzgy Studio logo: mark + wordmark, white SVGs taken unchanged from the
+ * brand file (public/brand/). Size it with a height class (default h-7).
+ */
 export function ChizzgyLogo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 font-display font-semibold', className)}>
-      <span
-        aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-md bg-brand text-brand-foreground"
-      >
-        <span
-          className="size-[70%] bg-current"
-          style={{
-            maskImage: 'url(/logos/chizzgy-mark.png)',
-            maskSize: 'contain',
-            maskRepeat: 'no-repeat',
-            maskPosition: 'center',
-          }}
-        />
-      </span>
-      {compact ? (
-        <span className="sr-only">Chizzgy</span>
-      ) : (
-        <span className="tracking-tight">
-          Chizzgy<span className="text-brand">.</span>
-        </span>
-      )}
+    <span className={cn('inline-flex h-7 items-center gap-[0.35em]', className)}>
+      <img src="/brand/mark.svg" alt={compact ? 'Chizzgy' : ''} className="h-full w-auto" />
+      {!compact && <img src="/brand/wordmark.svg" alt="Chizzgy" className="h-[44%] w-auto" />}
     </span>
   )
 }

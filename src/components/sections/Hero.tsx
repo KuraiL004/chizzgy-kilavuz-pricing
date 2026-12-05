@@ -1,13 +1,19 @@
 import { motion } from 'motion/react'
 import { ArrowDownRight, CalendarDays, Clock, LayoutGrid, Wallet, X } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
+import type { Character } from '@/data/types'
 import { ChizzgyLogo, ClientLogo } from '@/components/common/Logo'
 import { pricingSummary, project } from '@/data/project'
 import { formatCurrency, formatDate, formatWeeks } from '@/lib/format'
 import { countPages, getTotalWeeks } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
+import { cn } from '@/lib/utils'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+/** Order of the cover line-up; on phones only three are shown. */
+const HERO_CAST: Character[] = ['orange', 'blue', 'purple', 'pink', 'green']
+const MOBILE_HIDDEN: Character[] = ['orange', 'green']
 
 export function Hero() {
   const { client, roadmap, sitemap } = project
@@ -29,18 +35,8 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 md:pt-[calc(var(--header-height)+5rem)] md:pb-28"
+      className="bg-pattern relative overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 [--pattern-opacity:0.035] md:pt-[calc(var(--header-height)+5rem)] md:pb-28"
     >
-      {/* Background: grid + glow */}
-      <div
-        aria-hidden
-        className="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
-      />
-      <div
-        aria-hidden
-        className="glow-brand absolute -top-40 left-1/2 -z-10 size-[56rem] -translate-x-1/2 opacity-70"
-      />
-
       <div className="container-page">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -48,12 +44,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease }}
           className="flex flex-wrap items-center gap-3"
         >
-          <Badge
-            variant="outline"
-            className="h-7 rounded-full border-brand/30 bg-brand/10 px-3 text-brand"
-          >
-            Proje Teklifi
-          </Badge>
+          <Pill tone="light">Proje teklifi</Pill>
           <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <CalendarDays className="size-4" aria-hidden />
             {formatDate(client.date)}
@@ -71,23 +62,47 @@ export function Hero() {
           <ChizzgyLogo />
         </motion.div>
 
-        <motion.h1
+        <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.16, ease }}
-          className="mt-6 max-w-5xl text-5xl leading-[0.95] font-semibold sm:text-7xl lg:text-8xl"
         >
-          <span className="text-gradient-brand">{client.projectName}</span>
-        </motion.h1>
+          <BrandTitle
+            as="h1"
+            lines={['Kılavuz MMC', 'Yol haritası.']}
+            className="mt-6 text-5xl sm:text-7xl lg:text-8xl xl:text-9xl"
+          />
+        </motion.div>
+        <div className="mt-6 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.24, ease }}
+          >
+            <p className="font-display text-lg font-semibold text-foreground/80 md:text-xl">
+              {client.projectName}
+            </p>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              {client.summary}
+            </p>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.24, ease }}
-          className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
-        >
-          {client.summary}
-        </motion.p>
+          {/* The five characters in a row, like the presentation cover. */}
+          <div
+            aria-hidden
+            className="flex items-end justify-center gap-1 [--fig-base:130px] sm:gap-2 sm:[--fig-base:190px] lg:justify-end xl:[--fig-base:200px] print:hidden"
+          >
+            {HERO_CAST.map((c, i) => (
+              <Figure
+                key={c}
+                character={c}
+                height={200}
+                delay={0.3 + i * 0.08}
+                className={cn(MOBILE_HIDDEN.includes(c) && 'max-sm:hidden')}
+              />
+            ))}
+          </div>
+        </div>
 
         <motion.dl
           initial={{ opacity: 0, y: 24 }}
@@ -97,10 +112,10 @@ export function Hero() {
         >
           {facts.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-4 bg-surface/90 px-5 py-4">
-              <Icon className="size-5 shrink-0 text-brand" aria-hidden />
+              <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               <div>
                 <dt className="text-xs tracking-wider text-subtle-foreground uppercase">{label}</dt>
-                <dd className="font-display text-lg font-medium tabular-nums">{value}</dd>
+                <dd className="font-display text-lg font-bold tabular-nums">{value}</dd>
               </div>
             </div>
           ))}
@@ -121,7 +136,7 @@ export function Hero() {
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="group flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-surface/50 px-4 py-3.5 transition-colors hover:border-brand/40 hover:bg-surface"
+                  className="group flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-surface/50 px-4 py-3.5 transition-colors hover:border-border-strong hover:bg-surface"
                 >
                   <span>
                     <span className="block text-xs text-subtle-foreground tabular-nums">
@@ -130,7 +145,7 @@ export function Hero() {
                     <span className="font-display font-medium">{section.label}</span>
                   </span>
                   <ArrowDownRight
-                    className="size-4 text-subtle-foreground transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-brand"
+                    className="size-4 text-subtle-foreground transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-foreground"
                     aria-hidden
                   />
                 </a>

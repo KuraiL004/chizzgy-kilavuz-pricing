@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, MessageCircle, MousePointerClick } from 'lucide-react'
 import { motion } from 'motion/react'
+import { Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { PageIcon } from '@/components/common/PageIcon'
@@ -19,7 +20,7 @@ const listed = (p: SitemapPage) => (p.children ?? []).filter((c) => !c.template)
 /** Allow line breaks only after slashes. */
 function PathText({ path }: { path: string }) {
   return (
-    <span className="font-mono text-[11px] text-subtle-foreground group-[.is-featured]:text-brand-foreground/70">
+    <span className="font-mono text-[11px] text-subtle-foreground group-[.is-featured]:text-background/60">
       {path.split(/(?<=\/)/).map((part, i) => (
         <span key={i}>
           {part}
@@ -43,8 +44,8 @@ function NodeCard({ page, className }: { page: SitemapPage; className?: string }
       className={cn(
         'group flex w-full flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
         page.featured
-          ? 'is-featured border-brand bg-brand text-brand-foreground hover:bg-brand/90'
-          : 'border-border-strong bg-surface-raised hover:border-brand/50',
+          ? 'is-featured border-foreground bg-foreground text-background hover:bg-foreground/90'
+          : 'border-border-strong bg-surface-raised hover:border-foreground/40',
         className,
       )}
     >
@@ -56,7 +57,7 @@ function NodeCard({ page, className }: { page: SitemapPage; className?: string }
         <ArrowUpRight
           className={cn(
             'size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
-            page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-brand',
+            page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-foreground',
           )}
           aria-hidden
         />
@@ -76,12 +77,12 @@ function NodeRow({ page }: { page: SitemapPage }) {
       title={page.path}
       className={cn(
         'group flex w-full items-center justify-between gap-2 border-l-[3px] bg-surface/70 px-3 py-2 text-left text-sm leading-snug transition-colors outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-ring',
-        page.featured ? 'border-brand' : 'border-border-strong hover:border-brand/60',
+        page.featured ? 'border-foreground' : 'border-border-strong hover:border-foreground/50',
       )}
     >
       <span className="text-foreground/90">{page.title}</span>
       <ArrowUpRight
-        className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-brand group-hover:opacity-100"
+        className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-foreground group-hover:opacity-100"
         aria-hidden
       />
     </button>
@@ -94,9 +95,9 @@ function TemplateNode({ page }: { page: SitemapPage }) {
     <button
       type="button"
       onClick={() => openPreview(page.id)}
-      className="group flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-brand/70 px-8 py-4 text-center transition-colors outline-none hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-foreground/40 px-8 py-4 text-center transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="flex items-center gap-2 font-display font-semibold text-brand">
+      <span className="flex items-center gap-2 font-display font-semibold">
         <PageIcon page={page} className="size-4" /> {page.title}
       </span>
       <span className="max-w-sm text-xs text-muted-foreground">{page.description}</span>
@@ -120,17 +121,19 @@ function Legend() {
   return (
     <ul className="mb-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
       <li className="flex items-center gap-2">
-        <span className="size-3.5 rounded bg-brand" /> Öncelikli sayfa
+        <span className="size-3.5 rounded bg-foreground" /> Öncelikli sayfa
       </li>
       <li className="flex items-center gap-2">
         <span className="size-3.5 rounded border border-border-strong bg-surface-raised" /> Ana
         bölüm / kategori
       </li>
       <li className="flex items-center gap-2">
-        <span className="size-3.5 rounded border-2 border-dashed border-brand/70" /> Şablon sayfa
+        <span className="size-3.5 rounded border-2 border-dashed border-foreground/40" /> Şablon
+        sayfa
       </li>
       <li className="flex items-center gap-2">
-        <MousePointerClick className="size-4 text-brand" aria-hidden /> Tıklayınca önizleme açılır
+        <MousePointerClick className="size-4 text-muted-foreground" aria-hidden /> Tıklayınca
+        önizleme açılır
       </li>
     </ul>
   )
@@ -162,7 +165,7 @@ function Overview() {
                 {hasGrandchildren(page) && (
                   <a
                     href={`#sitemap-${page.id}`}
-                    className="mt-2 flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+                    className="mt-2 flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
                   >
                     Detay aşağıda <ArrowDown className="size-3.5" aria-hidden />
                   </a>
@@ -183,10 +186,10 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
   return (
     <div id={`sitemap-${page.id}`} className="scroll-mt-24">
       <Reveal className="mb-8 max-w-3xl">
-        <p className="font-display text-xs font-medium tracking-[0.2em] text-brand uppercase">
-          03.{index + 1}
-        </p>
-        <h3 className="mt-2 text-3xl font-semibold md:text-4xl">{page.title} Yapısı</h3>
+        <Pill tone="light">03.{index + 1}</Pill>
+        <h3 className="mt-3 font-display text-3xl font-black tracking-[-0.01em] uppercase md:text-4xl">
+          {page.title} Yapısı
+        </h3>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           {page.description} Projeler tek bir şablonla girilir ve etiketlerine göre ilgili
           kategorilerde otomatik görünür.
@@ -225,16 +228,16 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
 export function Sitemap() {
   const total = countPages(project.sitemap)
   return (
-    <section id="sitemap" className="relative py-section">
+    <section id="sitemap" className="relative bg-olive py-section">
       <div className="container-page">
         <SectionHeading
           index="03"
           eyebrow="Site Haritası"
-          title="Web Sitenizin Yapısı"
+          title={['Web sitenizin', 'yapısı.']}
           description={`Üst menü ${menu.length} ana bölümden oluşur ve site toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır. Herhangi bir sayfaya tıklayarak etkileşimli önizlemesini açabilirsiniz.`}
         />
-        <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-brand/30 bg-brand/[0.07] px-5 py-4 text-sm">
-          <span className="rounded-full bg-brand px-3 py-1 font-display text-xs font-semibold text-brand-foreground">
+        <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface/70 px-5 py-4 text-sm">
+          <span className="rounded-full bg-foreground px-3 py-1 font-display text-xs font-semibold text-background">
             Teklif Al
           </span>
           <span className="flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-white">

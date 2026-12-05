@@ -2,10 +2,12 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { Check, Flag, Repeat, Wallet } from 'lucide-react'
 import { paymentSchedule, project } from '@/data/project'
-import type { Phase } from '@/data/types'
+import type { Character, Phase } from '@/data/types'
 import { formatCurrency } from '@/lib/format'
 import { laneName, layoutPhase, type Lane, type PhaseLayout, type PlacedStep } from '@/lib/phaseMap'
+import { characterColor } from '@/lib/brand'
 import { cn } from '@/lib/utils'
+import { Avatar, Pill } from '@/components/common/Brand'
 
 /*
  * Visual map of one phase: payment gate → parallel package lanes → delivery.
@@ -17,6 +19,9 @@ import { cn } from '@/lib/utils'
 const money = (n: number) => formatCurrency(n, project.client.currency)
 const installment = (id: string, kind: 'advance' | 'delivery') =>
   paymentSchedule.find((p) => p.phaseId === id && p.kind === kind)
+
+/** Very dark, muted tint of a character colour for a lane band. */
+const laneTint = (c: Character) => `color-mix(in oklab, ${characterColor(c)} 9%, var(--surface))`
 
 /* Desktop geometry (px). Lanes have a fixed height so the arrows can be placed. */
 const LANE_H = 100
@@ -100,9 +105,9 @@ function DesktopNode({ step, cols }: { step: PlacedStep; cols: number }) {
       style={{ gridColumn: step.col + 1, gridRow: 1 }}
     >
       {step.approval && (
-        <span className="absolute top-[8px] text-[9.5px] font-semibold tracking-[0.14em] whitespace-nowrap text-brand uppercase">
+        <Pill tone="lime" className="absolute top-[6px] h-4 px-1.5 text-[8.5px]">
           Sizin onayınız
-        </span>
+        </Pill>
       )}
       <span
         className="flex items-center justify-center"
@@ -128,10 +133,11 @@ function LaneLabel({ lane }: { lane: Lane }) {
   return (
     <div
       className="absolute z-10"
-      style={{ left: STUB + 10, top: LINE_Y - 10, width: LABEL_W - 22 }}
+      style={{ left: STUB + 6, top: LINE_Y - 10, width: LABEL_W - 14 }}
     >
-      <span className="inline-flex h-5 items-center rounded-full bg-secondary px-2 text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase shadow-[0_0_0_4px_var(--surface-raised)]">
-        Paket {pkg.code}
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lane)] pr-1 shadow-[0_0_0_4px_var(--lane)]">
+        <Avatar character={pkg.character} className="-my-1 h-7" />
+        <Pill color={pkg.character}>Paket {pkg.code}</Pill>
       </span>
       <p
         className="mt-1.5 line-clamp-2 text-xs leading-tight text-muted-foreground"
@@ -162,9 +168,12 @@ function LaneRow({
   const entry = phase.map.entry?.code === lane.packages[0].code ? phase.map.entry : undefined
   const first = lane.steps[0]
   return (
-    <div className="relative" style={{ height: LANE_H }}>
+    <div
+      className="relative"
+      style={{ height: LANE_H, '--lane': laneTint(lane.packages[0].character) } as CSSProperties}
+    >
       <div
-        className="absolute inset-y-0 rounded-xl bg-surface-raised/60"
+        className="absolute inset-y-0 rounded-xl bg-[var(--lane)]"
         style={{ left: STUB, right: STUB }}
       />
       {lane.late ? (
@@ -211,10 +220,11 @@ function LaneRow({
             style={{ left: colX(col - 0.5, cols), top: 22, bottom: 8 }}
           />
           <span
-            className="absolute z-10 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase"
+            className="absolute z-10 flex items-center gap-1.5 text-[11px] whitespace-nowrap text-muted-foreground"
             style={{ left: `calc(${colX(col - 0.5, cols)} + 6px)`, top: 6 }}
           >
-            Paket {pkg.code} · {laneName(pkg.title)}
+            <Pill color={pkg.character}>Paket {pkg.code}</Pill>
+            {laneName(pkg.title)}
           </span>
         </Fragment>
       ))}
@@ -331,8 +341,11 @@ function StartNode({ phase }: { phase: Phase }) {
   return (
     <div className="relative pr-4">
       <div className="rounded-2xl border border-brand/50 bg-brand/[0.06] p-3.5">
-        <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
+        <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
           <Wallet className="size-3.5" aria-hidden /> Başlangıç
+          <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
+            Ödeme
+          </Pill>
         </p>
         <p className="mt-2 text-[13px] leading-snug font-medium">{phase.gate}</p>
         {pay && (
@@ -352,8 +365,11 @@ function EndNode({ phase, hasNext }: { phase: Phase; hasNext: boolean }) {
     <div className={cn('relative pl-4', hasNext && 'pr-6')}>
       <span aria-hidden className="absolute top-1/2 left-0 h-px w-4 bg-foreground/30" />
       <div className="rounded-2xl border border-brand/50 bg-brand/[0.06] p-3.5">
-        <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
+        <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
           <Flag className="size-3.5" aria-hidden /> Bitiş
+          <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
+            Ödeme
+          </Pill>
         </p>
         <p className="mt-2 text-[13px] leading-snug font-semibold">{phase.delivery.title}</p>
         <p className="mt-1 text-xs leading-snug text-muted-foreground">{phase.delivery.text}</p>
@@ -483,6 +499,11 @@ function MobileCard({
       <div>
         <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
           {icon} {eyebrow}
+          {amount !== undefined && (
+            <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
+              Ödeme
+            </Pill>
+          )}
         </p>
         <p className="mt-1.5 text-sm font-semibold">{title}</p>
         {text && <p className="mt-0.5 text-xs text-muted-foreground">{text}</p>}
@@ -513,7 +534,11 @@ function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
       />
       <p className="pl-4 text-xs text-subtle-foreground">Bu şeritler aynı anda yürür:</p>
       {layout.lanes.map((lane, li) => (
-        <div key={li} className="rounded-2xl bg-surface-raised/60 p-4">
+        <div
+          key={li}
+          className="rounded-2xl p-4"
+          style={{ backgroundColor: laneTint(lane.packages[0].character) }}
+        >
           {lane.packages.map((pkg, pi) => {
             const steps = lane.steps.filter((s) => s.code === pkg.code)
             const entry = phase.map.entry?.code === pkg.code ? phase.map.entry : undefined
@@ -522,9 +547,8 @@ function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
             return (
               <Fragment key={pkg.code}>
                 <div className={cn('flex flex-wrap items-center gap-2', pi > 0 && 'mt-5')}>
-                  <span className="inline-flex h-5 items-center rounded-full bg-secondary px-2 text-[10px] font-semibold tracking-[0.14em] uppercase">
-                    Paket {pkg.code}
-                  </span>
+                  {pi === 0 && <Avatar character={pkg.character} className="h-6" />}
+                  <Pill color={pkg.character}>Paket {pkg.code}</Pill>
                   <span className="text-sm font-medium">{laneName(pkg.title)}</span>
                   {parallel && (
                     <span className="text-xs text-subtle-foreground">· {parallel.label}</span>
@@ -556,9 +580,9 @@ function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
                           </span>
                           <span className="pt-1">
                             {step.approval && (
-                              <span className="block text-[9.5px] font-semibold tracking-[0.14em] text-brand uppercase">
+                              <Pill tone="lime" className="mb-1 h-4 px-1.5 text-[8.5px]">
                                 Sizin onayınız
-                              </span>
+                              </Pill>
                             )}
                             <span
                               className={cn(

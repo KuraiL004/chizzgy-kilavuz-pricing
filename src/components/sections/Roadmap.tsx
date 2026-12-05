@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { paymentSchedule, pricingSummary, project, type Phase } from '@/data/project'
@@ -31,15 +32,11 @@ const activeId = roadmap.activePhaseId ?? phases[0]?.id
 
 const approvalCount = phases.reduce((n, p) => n + approvalsOf(p).length, 0)
 
+/** Small label above a block, as a rounded pill (deck name-card style). */
 function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p
-      className={cn(
-        'text-xs font-medium tracking-[0.18em] text-subtle-foreground uppercase',
-        className,
-      )}
-    >
-      {children}
+    <p className={cn('leading-none', className)}>
+      <Pill>{children}</Pill>
     </p>
   )
 }
@@ -47,7 +44,9 @@ function Eyebrow({ children, className }: { children: ReactNode; className?: str
 function BlockHeading({ title, lead }: { title: string; lead?: string }) {
   return (
     <div className="mb-8 max-w-2xl">
-      <h3 className="text-2xl font-semibold md:text-3xl">{title}</h3>
+      <h3 className="font-display text-2xl font-black tracking-[-0.01em] uppercase md:text-3xl">
+        {title}
+      </h3>
       {lead && <p className="mt-2 text-muted-foreground">{lead}</p>}
     </div>
   )
@@ -99,24 +98,27 @@ function Overview() {
               active ? 'border-brand/60' : 'border-border',
             )}
           >
-            <div className="flex items-start justify-between gap-3">
-              <span
-                className={cn(
-                  'font-display text-5xl leading-none font-semibold tabular-nums',
-                  active ? 'text-brand' : 'text-foreground/25',
-                )}
-                aria-hidden
-              >
-                {i + 1}
-              </span>
-              {active && (
-                <span className="rounded-full border border-brand/50 px-2.5 py-1 text-xs font-medium text-brand">
-                  Sıradaki
+            <div className="flex items-end justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span
+                  className={cn(
+                    'font-display text-6xl leading-[0.8] font-black tabular-nums',
+                    active ? 'text-brand' : 'text-foreground/25',
+                  )}
+                  aria-hidden
+                >
+                  {i + 1}
                 </span>
-              )}
+                {active && <Pill tone="lime">Sıradaki</Pill>}
+              </div>
+              <span className="flex items-end gap-1 print:hidden" aria-hidden>
+                {phase.characters.map((c, j) => (
+                  <Figure key={c} character={c} height={64} delay={0.1 * (i + j)} />
+                ))}
+              </span>
             </div>
-            <Eyebrow className="mt-6">{phase.label}</Eyebrow>
-            <h3 className="mt-1 text-2xl font-semibold">{phase.title}</h3>
+            <Pill className="mt-6 self-start">{phase.label}</Pill>
+            <BrandTitle as="h3" lines={phase.headline} className="mt-3 text-3xl" />
 
             <p className="mt-6 text-sm font-medium text-muted-foreground">
               Bu aşamanın sonunda elinizde
@@ -135,7 +137,7 @@ function Overview() {
 
             <div className="mt-6 flex items-baseline justify-between gap-3 border-t border-border pt-4">
               <span className="text-sm text-muted-foreground">Tutar</span>
-              <span className="font-display text-3xl font-semibold whitespace-nowrap text-brand tabular-nums">
+              <span className="font-display text-3xl font-black whitespace-nowrap text-brand tabular-nums">
                 {money(phaseTotal(phase.id))}
               </span>
             </div>
@@ -270,11 +272,15 @@ function YourPart() {
 
 function PhaseDetail({ phase }: { phase: Phase }) {
   return (
-    <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:break-before-page print:border-0 print:bg-transparent">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-7 [&::-webkit-details-marker]:hidden">
-        <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
-          <Eyebrow>{phase.label}</Eyebrow>
-          <span className="font-display text-lg font-semibold">{phase.title}</span>
+    <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:border-0 print:bg-transparent print:not-first:break-before-page">
+      <summary className="bg-pattern flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none [--pattern-opacity:0.03] focus-visible:ring-2 focus-visible:ring-ring sm:px-7 sm:py-6 print:py-3 [&::-webkit-details-marker]:hidden">
+        <span className="flex flex-col items-start gap-3 print:gap-2">
+          <Pill tone={phase.id === activeId ? 'lime' : 'neutral'}>{phase.label}</Pill>
+          <BrandTitle
+            as="h3"
+            lines={phase.headline}
+            className="text-2xl sm:text-3xl print:text-2xl"
+          />
         </span>
         <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground print:hidden">
           <span className="group-open:hidden">Detayları gör</span>
@@ -357,7 +363,7 @@ export function Roadmap() {
         <SectionHeading
           index="02"
           eyebrow="Yol Haritası"
-          title="Proje Yol Haritası"
+          title={['Proje yol', 'haritası.']}
           description="Üç aşama, sırasıyla. Her aşama bir ödemeyle başlar ve teslim toplantısıyla kapanır."
           className="print:mb-6"
         />
@@ -377,7 +383,7 @@ export function Roadmap() {
           <YourPart />
         </Reveal>
 
-        <Reveal className="mt-20">
+        <Reveal className="mt-20 print:mt-0 print:break-before-page print:pt-8">
           <BlockHeading
             title="Detaylar"
             lead="Her aşamanın haritası: hangi işler aynı anda yürür, onayınız nerede gerekir, ödemeler ne zaman. Düğümlerin üzerine gelince açıklama çıkar."

@@ -64,6 +64,8 @@ export const project: ProjectConfig = {
         id: 'phase-1',
         label: 'Aşama 1',
         title: 'Marka & Strateji Temeli',
+        headline: ['Marka ve', 'strateji.'],
+        characters: ['purple', 'pink'],
         description:
           'İki marka için brandbook ve pazarlama stratejisi hazırlanır; web sitelerinin sitemap, wireframe ve metinleri bu temelin üzerine kurulur.',
         outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', '3 sitenin planı ve metinleri'],
@@ -72,6 +74,7 @@ export const project: ProjectConfig = {
         packages: [
           {
             code: 'A',
+            character: 'pink',
             title: '2 Brandbook (her biri için)',
             plainTitle: 'Marka kitapları',
             steps: [
@@ -91,6 +94,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'B',
+            character: 'purple',
             title: '2 Marketing Strategy (her biri için)',
             plainTitle: 'Pazarlama stratejileri',
             steps: [
@@ -116,6 +120,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'C',
+            character: 'blue',
             title: 'Web sitesi temeli (TR, AZ, Wallpaper)',
             steps: [
               { label: 'Final sitemap' },
@@ -149,6 +154,8 @@ export const project: ProjectConfig = {
         id: 'phase-2',
         label: 'Aşama 2',
         title: 'Tasarım, Altyapı & Prodüksiyon',
+        headline: ['Tasarım, altyapı', 'prodüksiyon.'],
+        characters: ['orange'],
         description:
           'Onaylanan marka kimliğiyle UI/UX tasarımı yapılır, sitenin altyapısı kurulur ve test videolarıyla görsel dil sahada denenir.',
         outcomes: [
@@ -162,6 +169,7 @@ export const project: ProjectConfig = {
         packages: [
           {
             code: 'A',
+            character: 'pink',
             title: 'UI/UX',
             steps: [
               { label: 'TR tasarımı', at: 1, detail: 'Önce TR sitesi tasarlanır' },
@@ -171,6 +179,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'B',
+            character: 'blue',
             title: 'Backend ve sitenin temelleri',
             steps: [
               {
@@ -182,6 +191,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'C',
+            character: 'orange',
             title: '2 × 4’lü standart paket (4 test video + poster)',
             plainTitle: 'Test videoları',
             steps: [
@@ -209,6 +219,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'D',
+            character: 'green',
             title: 'On-page SEO (UI/UX ile paralel)',
             steps: [
               { label: 'Meta title ve description', at: 1 },
@@ -221,6 +232,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'E',
+            character: 'pink',
             title: 'Visual & Motion Guidelines',
             steps: [
               {
@@ -263,6 +275,8 @@ export const project: ProjectConfig = {
         id: 'phase-3',
         label: 'Aşama 3',
         title: 'Tamamlama & Yayın',
+        headline: ['Tamamlama', 've yayın.'],
+        characters: ['blue'],
         description:
           'Site tamamlanır, TR ve AZ sürümleri yayına alınır; ardından genişletilmiş aylık sözleşmeyle SEO, GEO ve AIO çalışmaları başlar.',
         outcomes: [
@@ -276,6 +290,7 @@ export const project: ProjectConfig = {
         packages: [
           {
             code: 'A',
+            character: 'blue',
             title: 'Sitenin tamamlanması',
             steps: [
               {
@@ -291,11 +306,13 @@ export const project: ProjectConfig = {
           },
           {
             code: 'B',
+            character: 'orange',
             title: 'Aylık içerik, 1. ay',
             steps: [{ label: 'Örneğin 12 video ve 10 post', at: 3 }],
           },
           {
             code: 'C',
+            character: 'blue',
             title: 'Yayın işleri',
             steps: [
               { label: 'Test ve cihaz testleri', detail: 'Test (QA) ve cihaz testleri' },

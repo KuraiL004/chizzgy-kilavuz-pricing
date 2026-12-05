@@ -147,12 +147,12 @@ function Scope() {
 
 export function Investment() {
   return (
-    <section id="investment" className="relative py-section print:break-before-page">
+    <section id="investment" className="relative bg-olive py-section print:break-before-page">
       <div className="container-page">
         <SectionHeading
           index="05"
           eyebrow="Yatırım"
-          title="Toplam Yatırım"
+          title={['Toplam', 'yatırım.']}
           description="Projenin aşamalara göre bedeli. Tüm fiyatlar sabittir — anlaşılan kapsam içinde ek ücret çıkmaz."
         />
 
@@ -166,7 +166,9 @@ export function Investment() {
         </div>
 
         <Reveal className="mt-20">
-          <h3 className="mb-6 text-2xl font-semibold md:text-3xl">Kapsam</h3>
+          <h3 className="mb-6 font-display text-2xl font-black tracking-[-0.01em] uppercase md:text-3xl">
+            Kapsam
+          </h3>
           <Scope />
         </Reveal>
       </div>

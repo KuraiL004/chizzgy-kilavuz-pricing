@@ -49,6 +49,13 @@ export interface AgencyInfo {
   contactRole: string
 }
 
+/**
+ * Chizzgy characters, one per work area, always with the same meaning:
+ * pink = design (brandbook, UI/UX), purple = strategy, blue = web & tech,
+ * orange = production (video, shoots, content), green = growth (SEO/GEO/AIO).
+ */
+export type Character = 'pink' | 'purple' | 'blue' | 'orange' | 'green'
+
 /** One node on a phase map. */
 export interface Step {
   /** 2–4 words shown under the node (at most two lines). */
@@ -69,6 +76,8 @@ export interface WorkPackage {
   code: string
   /** Lane name on the map; text in parentheses is dropped there. */
   title: string
+  /** Work area → the character shown at the start of the lane. */
+  character: Character
   /**
    * Plain business name for the "Sizden beklenenler" checklist, e.g.
    * "Marka kitapları". Only needed when the package has approval steps.
@@ -108,6 +117,10 @@ export interface Phase {
   /** Short label, e.g. "Aşama 1". */
   label: string
   title: string
+  /** Big two-line heading, e.g. ['Marka ve', 'strateji.']; line 2 is lime. */
+  headline: [string, string]
+  /** The phase's leading characters, shown small next to it. */
+  characters: Character[]
   /** Turkish summary of the phase. */
   description: string
   /**
