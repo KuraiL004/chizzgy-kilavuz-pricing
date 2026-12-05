@@ -162,10 +162,8 @@ function ClosingBand() {
     <section aria-label="Chizzgy" className="overflow-hidden py-12 md:py-16 print:hidden">
       <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
         <ChizzgyWordmark className="text-2xl" />
-        {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}
         <BrandTitle
-          lang="en"
-          lines={['Good stories', 'start here.']}
+          lines={['İyi hikâyeler', 'burada başlar.']}
           className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
         />
       </div>
