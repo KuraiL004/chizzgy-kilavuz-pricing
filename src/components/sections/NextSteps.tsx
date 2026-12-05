@@ -159,7 +159,7 @@ export function NextSteps() {
 /** Brand sign-off: the deck's closing line. */
 function ClosingBand() {
   return (
-    <section aria-label="Chizzgy" className="overflow-hidden py-16 md:py-24 print:hidden">
+    <section aria-label="Chizzgy" className="overflow-hidden py-12 md:py-16 print:hidden">
       <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
         <img src="/brand/wordmark.svg" alt="Chizzgy" className="h-6 w-auto" />
         {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}

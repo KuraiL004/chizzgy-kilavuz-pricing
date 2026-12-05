@@ -171,7 +171,7 @@ export function Investment() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-20">
+        <Reveal className="mt-14">
           <h3 className="mb-6 font-display text-2xl font-black tracking-[-0.01em] uppercase md:text-3xl">
             Kapsam
           </h3>

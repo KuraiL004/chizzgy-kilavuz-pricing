@@ -251,7 +251,7 @@ export function Sitemap() {
         <Legend />
         <Overview />
         {deepPages.map((page, i) => (
-          <div key={page.id} className="mt-24">
+          <div key={page.id} className="mt-16">
             <DeepStructure page={page} index={i} />
           </div>
         ))}

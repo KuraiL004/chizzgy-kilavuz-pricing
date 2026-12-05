@@ -27,7 +27,7 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        'mb-12 flex max-w-4xl flex-col gap-5 md:mb-16',
+        'mb-9 flex max-w-4xl flex-col gap-5 md:mb-12',
         align === 'center' && 'mx-auto items-center text-center',
         className,
       )}

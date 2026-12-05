@@ -398,15 +398,15 @@ export function Roadmap() {
           <Overview />
         </Reveal>
 
-        <Reveal className="mt-20 print:mt-0 print:break-before-page print:pt-8">
+        <Reveal className="mt-14 print:mt-0 print:break-before-page print:pt-8">
           <PaymentFlow />
         </Reveal>
 
-        <Reveal className="mt-20 print:mt-10">
+        <Reveal className="mt-14 print:mt-10">
           <YourPart />
         </Reveal>
 
-        <Reveal className="mt-20 print:mt-0 print:break-before-page print:pt-8">
+        <Reveal className="mt-14 print:mt-0 print:break-before-page print:pt-8">
           <BlockHeading
             title="Detaylar"
             lead="Her aşamanın haritası: hangi işler aynı anda yürür, onayınız nerede gerekir, ödemeler ne zaman. Düğümlerin üzerine gelince açıklama çıkar."

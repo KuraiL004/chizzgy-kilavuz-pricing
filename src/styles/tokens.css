@@ -69,6 +69,6 @@
   /* ── Shape & spacing ────────────────────────────── */
   --radius: 0.875rem;
   --container-max: 76rem;
-  --section-space: clamp(5rem, 10vw, 9rem);
+  --section-space: clamp(2.75rem, 5vw, 4.5rem);
   --header-height: 4rem;
 }
