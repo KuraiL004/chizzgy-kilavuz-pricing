@@ -149,3 +149,32 @@
     display: none;
   }
 }
+
+/*
+ * Print / PDF: A4 landscape, dark identity kept. The roadmap overview
+ * (summary + three phases) fits on one page; payments and "Sizden
+ * beklenenler" on the next. The detail panels are left out.
+ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  :root {
+    --section-space: 2rem;
+  }
+  html {
+    font-size: 12px;
+    scroll-behavior: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .bg-grain::before {
+    display: none;
+  }
+  /* Sections that never scrolled into view are still at their start state. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -13,8 +13,10 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
   const reduce = useReducedMotion()
   if (reduce) return <motion.div {...props}>{children}</motion.div>
+  // data-reveal: print CSS forces these visible (off-screen ones never animated in).
   return (
     <motion.div
+      data-reveal
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}

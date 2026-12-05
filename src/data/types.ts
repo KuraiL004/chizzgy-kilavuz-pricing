@@ -55,8 +55,15 @@ export interface WorkPackage {
   code?: string
   title: string
   /**
+   * Plain business name for the "Sizden beklenenler" checklist, e.g.
+   * "Marka kitapları". Only needed when the package has approval meetings.
+   */
+  plainTitle?: string
+  /**
    * Ordered steps. Use " → " to chain sub-steps; a segment starting with
-   * "ara görüşme" is shown as an approval checkpoint.
+   * "ara görüşme" is shown as an approval checkpoint. Write the checkpoint in
+   * plain language and keep the original term in parentheses — the
+   * checklist drops the parentheses: "ara görüşme: Görsel yön onayı (moodboard)".
    */
   steps: string[]
   /** Optional warning / dependency, e.g. "Brandbook onayı olmadan başlamaz." */
@@ -76,10 +83,17 @@ export interface Phase {
   title: string
   /** Turkish summary of the phase. */
   description: string
+  /**
+   * "Bu aşamanın sonunda elinizde": 3–4 one-line results in business
+   * language, no technical terms. Shown on the overview cards.
+   */
+  outcomes: string[]
   /** Optional duration; the roadmap shows weeks only when every phase has one. */
   durationWeeks?: number
   /** What must happen before work starts ("Kapı"), e.g. "Sözleşme imzası + %50 avans". */
   gate: string
+  /** The event that triggers the advance payment, e.g. "Sözleşme imzası". */
+  startEvent: string
   packages: WorkPackage[]
   /** The meeting that closes the phase. */
   delivery: Milestone
@@ -92,6 +106,10 @@ export interface Phase {
 }
 
 export interface Roadmap {
+  /** One-line project sentence for the executive summary. */
+  summary: string
+  /** Phase highlighted as current / next. Defaults to the first phase. */
+  activePhaseId?: string
   phases: Phase[]
 }
 

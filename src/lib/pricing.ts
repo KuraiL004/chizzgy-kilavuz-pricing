@@ -26,7 +26,7 @@ export function getPaymentSchedule(phases: Phase[]): PaymentInstallment[] {
         kind: 'advance' as const,
         percent: phase.advancePercent,
         amount: advance,
-        trigger: phase.gate,
+        trigger: phase.startEvent,
       },
       {
         kind: 'delivery' as const,
