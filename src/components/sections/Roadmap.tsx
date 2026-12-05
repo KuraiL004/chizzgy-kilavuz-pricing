@@ -209,7 +209,7 @@ function PaymentFlow() {
       </div>
       <p className="mt-8 flex items-baseline justify-end gap-3 border-t border-border pt-4">
         <span className="text-sm text-muted-foreground">Toplam</span>
-        <span className="font-display text-2xl font-semibold text-brand tabular-nums">
+        <span className="font-display text-2xl font-black text-brand tabular-nums">
           {money(pricingSummary.total)}
         </span>
       </p>

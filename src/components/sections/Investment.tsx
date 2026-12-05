@@ -75,7 +75,7 @@ function TotalCard() {
             <dt className="text-muted-foreground">
               {phase.label} <span className="text-subtle-foreground">· {phase.title}</span>
             </dt>
-            <dd className="font-display whitespace-nowrap tabular-nums">
+            <dd className="font-display font-bold whitespace-nowrap tabular-nums">
               {money(phaseTotal(phase.id))}
             </dd>
           </div>
@@ -85,7 +85,7 @@ function TotalCard() {
           <dt className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Toplam anlaşma
           </dt>
-          <dd className="mt-1 font-display text-5xl font-semibold tracking-tight text-brand tabular-nums sm:text-6xl">
+          <dd className="mt-1 font-display text-5xl font-black tracking-tight text-brand tabular-nums sm:text-6xl">
             {money(pricingSummary.total)}
           </dd>
           <dd className="mt-2 text-xs text-subtle-foreground">
