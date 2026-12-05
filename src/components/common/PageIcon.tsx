@@ -1,12 +1,15 @@
 import { createElement } from 'react'
 import {
-  Briefcase,
+  Building2,
   FileText,
+  Flag,
+  FolderOpen,
   Home,
   Images,
   Mail,
+  MessageCircleQuestion,
   Newspaper,
-  Users,
+  Star,
   type LucideIcon,
   type LucideProps,
 } from 'lucide-react'
@@ -14,11 +17,13 @@ import type { PreviewId, SitemapPage } from '@/data/types'
 
 const ICONS: Record<PreviewId, LucideIcon> = {
   home: Home,
-  about: Users,
-  services: Briefcase,
-  'service-detail': FileText,
+  corporate: Building2,
   portfolio: Images,
+  'portfolio-category': Flag,
+  'project-detail': FolderOpen,
+  references: Star,
   blog: Newspaper,
+  faq: MessageCircleQuestion,
   contact: Mail,
 }
 

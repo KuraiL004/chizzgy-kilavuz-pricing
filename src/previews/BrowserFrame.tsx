@@ -93,13 +93,13 @@ export function BrowserFrame({
           <span className="size-3 rounded-full bg-[#28c840]" />
         </div>
         <div className="flex items-center gap-0.5 sm:ml-2">
-          <ChromeButton label="Back" disabled={!canGoBack} onClick={onBack}>
+          <ChromeButton label="Geri" disabled={!canGoBack} onClick={onBack}>
             <ArrowLeft />
           </ChromeButton>
-          <ChromeButton label="Forward" disabled={!canGoForward} onClick={onForward}>
+          <ChromeButton label="İleri" disabled={!canGoForward} onClick={onForward}>
             <ArrowRight />
           </ChromeButton>
-          <ChromeButton label="Reload" disabled={!onReload} onClick={onReload}>
+          <ChromeButton label="Yenile" disabled={!onReload} onClick={onReload}>
             <RotateCw />
           </ChromeButton>
         </div>
@@ -113,13 +113,13 @@ export function BrowserFrame({
         {onViewportChange && (
           <div
             role="group"
-            aria-label="Viewport"
+            aria-label="Görünüm"
             className="hidden items-center gap-0.5 rounded-lg bg-black/30 p-0.5 md:flex"
           >
             {(
               [
-                ['desktop', Monitor, 'Desktop view'],
-                ['mobile', Smartphone, 'Mobile view'],
+                ['desktop', Monitor, 'Masaüstü görünümü'],
+                ['mobile', Smartphone, 'Mobil görünüm'],
               ] as const
             ).map(([value, Icon, label]) => (
               <Tooltip key={value}>

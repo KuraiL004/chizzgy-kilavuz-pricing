@@ -7,7 +7,15 @@ export type CurrencyCode = 'AZN' | 'USD' | 'EUR'
 
 /** Which mini-site mockup renders a sitemap page. See `src/previews/registry.ts`. */
 export type PreviewId =
-  'home' | 'about' | 'services' | 'service-detail' | 'portfolio' | 'blog' | 'contact'
+  | 'home'
+  | 'corporate'
+  | 'portfolio'
+  | 'portfolio-category'
+  | 'project-detail'
+  | 'references'
+  | 'blog'
+  | 'faq'
+  | 'contact'
 
 export interface ClientInfo {
   /** Legal / display name of the client, e.g. "Kılavuz MMC". */
@@ -19,7 +27,7 @@ export interface ClientInfo {
   /** Domain shown in the preview browser address bar. */
   domain: string
   projectName: string
-  /** One-line summary under the hero title (Azerbaijani). */
+  /** One-line summary under the hero title (Turkish). */
   summary: string
   /** Proposal date, ISO format (YYYY-MM-DD). */
   date: string
@@ -44,13 +52,13 @@ export interface AgencyInfo {
 export interface Phase {
   id: string
   title: string
-  /** Azerbaijani description of what happens in this phase. */
+  /** Turkish description of what happens in this phase. */
   description: string
   durationWeeks: number
   deliverables: string[]
   /** Share of the total paid at this phase (0 if none). All phases must sum to 100. */
   paymentPercent: number
-  /** When the payment is due (Azerbaijani), e.g. "Müqavilə imzalandıqda". */
+  /** When the payment is due (Turkish), e.g. "Sözleşme imzalandığında". */
   paymentTrigger?: string
 }
 
@@ -68,7 +76,7 @@ export interface Screenshot {
 export interface SitemapPage {
   id: string
   title: string
-  /** Azerbaijani description of the page's purpose. */
+  /** Turkish description of the page's purpose. */
   description: string
   /** URL path shown in the preview address bar, e.g. "/services". */
   path: string
@@ -77,6 +85,12 @@ export interface SitemapPage {
   previewId?: PreviewId
   /** Optional reference screenshots shown as "Inspiration" inside the preview modal. */
   screenshots?: Screenshot[]
+  /** Shorter label for the mini-site menu, e.g. "SSS" for "Sıkça Sorulan Sorular". */
+  navLabel?: string
+  /** Key page: highlighted in the sitemap tree. */
+  featured?: boolean
+  /** One template that renders many entries (e.g. the project detail page). Drawn dashed. */
+  template?: boolean
 }
 
 export interface Sitemap {
@@ -85,14 +99,14 @@ export interface Sitemap {
 
 export interface LineItem {
   title: string
-  /** Azerbaijani description. */
+  /** Turkish description. */
   description: string
   price: number
 }
 
 export interface Discount {
   label: string
-  /** Azerbaijani description, optional. */
+  /** Turkish description, optional. */
   description?: string
   type: 'percent' | 'fixed'
   value: number
@@ -101,9 +115,9 @@ export interface Discount {
 export interface Pricing {
   items: LineItem[]
   discount?: Discount
-  /** What is included in the price (Azerbaijani). */
+  /** What is included in the price (Turkish). */
   included: string[]
-  /** What is not included (Azerbaijani). */
+  /** What is not included (Turkish). */
   excluded: string[]
 }
 

@@ -9,7 +9,7 @@ It is a single page we send to a client before a website project starts. It show
 3. **Sitemap:** the pages of the future website, shown as a tree.
 4. **Page previews:** clickable mini-website mockups inside a fake browser window.
 5. **Investment:** line items, discount, total, payment schedule, and what is or isn't included.
-6. **Next steps:** the "Approve & Start" button, contact details and the date the proposal expires.
+6. **Next steps:** the "Onayla & Başla" (approve & start) button, contact details and the date the proposal expires.
 
 ## Run it
 
@@ -30,15 +30,15 @@ npm run format     # Prettier (sorts Tailwind classes too)
 
 All content lives in **`src/data/project.ts`**. For a new proposal you only edit that file. The types are in `src/data/types.ts`, so your editor autocompletes every field and flags anything missing.
 
-**Language rule:** titles, headings and labels are in English. Descriptions and body text are in Azerbaijani.
+**Language:** everything the client sees is in Turkish: section titles, labels, descriptions, the mini-site mockups and the UI text (buttons, tooltips, screen-reader labels). Dates are formatted with `tr-TR`. The code and its comments stay in English.
 
-| Block     | What to change                                                                                                                                                                                                              |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `client`  | `name`, `brandName` (used inside the mockups), `domain` (shown in the address bar), `projectName`, `summary`, `date`, `validUntil` (ISO `YYYY-MM-DD`), `currency` (`AZN` by default), optional `logo` (a file in `/public`) |
-| `agency`  | Chizzgy contact details shown in the footer                                                                                                                                                                                 |
-| `roadmap` | `phases[]`: `title`, `description`, `durationWeeks`, `deliverables[]`, `paymentPercent`, `paymentTrigger`                                                                                                                   |
-| `sitemap` | `pages[]`: `id`, `title`, `path`, `description`, `previewId`, `children[]`, optional `screenshots[]`                                                                                                                        |
-| `pricing` | `items[]` (`title`, `description`, `price`), optional `discount` (`percent` or `fixed`), `included[]`, `excluded[]`                                                                                                         |
+| Block     | What to change                                                                                                                                                                                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client`  | `name`, `brandName` (used inside the mockups), `domain` (shown in the address bar), `projectName`, `summary`, `date`, `validUntil` (ISO `YYYY-MM-DD`), `currency` (`AZN` by default), optional `logo` (a file in `/public`, shown on a white tile in the hero and in the mockup header) |
+| `agency`  | Chizzgy contact details shown in the footer                                                                                                                                                                                                                                             |
+| `roadmap` | `phases[]`: `title`, `description`, `durationWeeks`, `deliverables[]`, `paymentPercent`, `paymentTrigger`                                                                                                                                                                               |
+| `sitemap` | `pages[]`: `id`, `title`, `path`, `description`, `previewId`, `children[]` (any depth), optional `screenshots[]`, `navLabel` (short menu label), `featured` (highlighted), `template` (drawn dashed)                                                                                    |
+| `pricing` | `items[]` (`title`, `description`, `price`), optional `discount` (`percent` or `fixed`), `included[]`, `excluded[]`                                                                                                                                                                     |
 
 Things to know:
 
@@ -49,19 +49,25 @@ Things to know:
   screenshots: [{ src: '/inspiration/ref-1.png', alt: 'Hero reference', caption: 'Böyük başlıq' }]
   ```
   They appear as an "Inspiration" gallery inside that page's preview window.
-- **Pages without a `previewId`** (e.g. Case Study, Article) open a generic content page built from their title and description.
+- **Sitemap layout:** the first page is the root (Ana Sayfa); the other top-level pages form the top menu. Any section whose children have children of their own (here Portfolyo) gets its own "… Yapısı" block below the overview.
+- **One template, many pages:** all portfolio categories and sub-categories use `previewId: 'portfolio-category'`; the `category()` helper in `project.ts` builds them. The project detail page is marked `template: true`.
+- **Sample projects** in `src/previews/kit/content.ts` carry `tags` (sitemap page ids). A category page lists every project tagged with it or any of its sub-categories, which is how the real CMS will work.
+- **Pages without a `previewId`** open a generic content page built from their title and description.
 
 ### Re-skinning for a client
 
 Every color, radius, spacing value and font is a CSS variable in **`src/styles/tokens.css`**. `globals.css` maps those variables onto Tailwind classes, so you never need to edit it to re-skin. The `--preview-*` variables control the look of the client's mini-site mockups, separately from the proposal's own look.
 
-Fonts are self-hosted through `@fontsource-variable` (no CDN). Space Grotesk (headings) and Inter (body) both include every Azerbaijani letter (ə, ğ, ı, ö, ü, ş, ç).
+Fonts are self-hosted through `@fontsource-variable` (no CDN). Space Grotesk (headings) and Inter (body) include every Turkish letter (ç, ğ, ı, İ, ö, ş, ü). `index.html` sets `lang="tr"`, so uppercase labels render `i` as `İ`.
+
+Logos live in `public/logos/`: `chizzgy-mark.png` is a transparent mask (coloured with CSS, so it follows the tokens) and `kilavuz.png` is the client logo with the white background removed. `public/favicon.png` is the Chizzgy mark.
 
 ## Add a new preview page
 
 1. Create `src/previews/pages/PricingPreview.tsx`:
 
    ```tsx
+   import { crumbsFor } from '../kit/site'
    import { MiniPageHeader, MiniSection } from '../kit/ui'
    import type { PreviewProps } from '../types'
 
@@ -69,9 +75,9 @@ Fonts are self-hosted through `@fontsource-variable` (no CDN). Space Grotesk (he
      return (
        <>
          <MiniPageHeader
-           crumbs={[{ label: 'Home', pageId: 'home' }, { label: page.title }]}
-           title="Pricing"
-           lead="Azərbaycanca qısa təsvir…"
+           crumbs={crumbsFor(page)}
+           title="Fiyatlar"
+           lead="Kısa Türkçe açıklama…"
            onCrumb={navigate}
          />
          <MiniSection>{/* your mockup */}</MiniSection>
@@ -82,14 +88,15 @@ Fonts are self-hosted through `@fontsource-variable` (no CDN). Space Grotesk (he
 
 2. Add `'pricing'` to the `PreviewId` union in `src/data/types.ts`.
 3. Register it in `src/previews/registry.ts` (`pricing: PricingPreview`), and give it an icon in `src/components/common/PageIcon.tsx`.
-4. Use it in `project.ts`: `{ id: 'pricing', title: 'Pricing', path: '/pricing', previewId: 'pricing', … }`.
+4. Use it in `project.ts`: `{ id: 'fiyatlar', title: 'Fiyatlar', path: '/fiyatlar', previewId: 'pricing', … }`.
 
 Tips for preview components:
 
 - They render inside `<BrowserFrame>`, which is a CSS **container**. For responsive layouts, use container-query variants (`@2xl:`, `@3xl:`, `@4xl:`), not viewport ones (`md:`, `lg:`). That way the mockup reacts to the frame's width and to the desktop/mobile toggle.
 - Use the light `preview-*` colors (`bg-preview-bg`, `text-preview-fg`, `bg-preview-accent`) and the kit in `src/previews/kit/` (`MiniButton`, `MiniSection`, `MiniHeading`, `Art` for placeholder images).
-- `navigate('contact')` moves the mini-site to another page. It accepts a page `id` or a `previewId`, and the browser's back/forward buttons work.
-- Overlays such as lightboxes should be portaled into `useFrameOverlay()` so they stay pinned to the frame (see `PortfolioPreview.tsx`).
+- `navigate('contact')` moves the mini-site to another page. It accepts a page `id` or a `previewId` (so `navigate('contact')` finds the page `iletisim`), and the browser's back/forward buttons work.
+- Overlays such as lightboxes should be portaled into `useFrameOverlay()` so they stay pinned to the frame (see `kit/projects.tsx` and the blog reader in `BlogPreview.tsx`).
+- The mini-site shell (`MiniSite.tsx`) adds the fixed "Teklif Al" button and the floating WhatsApp button to every page.
 - `interactive` is `false` for the small thumbnails, so skip timers and autoplay in that case.
 
 ## Project structure
@@ -103,7 +110,7 @@ src/
     ui/         shadcn/ui components (Radix)
   previews/     BrowserFrame, MiniSite shell, PreviewProvider (dialog), registry
     pages/      one mockup per page type
-    kit/        shared mockup building blocks
+    kit/        shared mockup building blocks, sample projects, sitemap helpers
   data/         project.ts (content), types.ts
   lib/          utils (cn), format (AZN, dates), pricing, sitemap helpers
   hooks/        useActiveSection, useElementWidth

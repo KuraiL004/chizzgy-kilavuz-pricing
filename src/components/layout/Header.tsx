@@ -31,11 +31,11 @@ export function Header() {
       )}
     >
       <div className="container-page flex h-header items-center justify-between gap-6">
-        <a href="#top" aria-label="Back to top" className="shrink-0">
+        <a href="#top" aria-label="Başa dön" className="shrink-0">
           <ChizzgyLogo />
         </a>
 
-        <nav aria-label="Sections" className="hidden md:block">
+        <nav aria-label="Bölümler" className="hidden md:block">
           <ul className="flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1">
             {SECTIONS.map((section) => (
               <li key={section.id}>
@@ -64,7 +64,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button asChild size="lg" className="hidden rounded-full px-4 sm:inline-flex">
             <a href="#next-steps">
-              Approve &amp; Start <ArrowRight />
+              Onayla &amp; Başla <ArrowRight />
             </a>
           </Button>
           <Button
@@ -73,7 +73,7 @@ export function Header() {
             className="md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X /> : <Menu />}
@@ -85,7 +85,7 @@ export function Header() {
         {open && (
           <motion.nav
             id="mobile-nav"
-            aria-label="Sections"
+            aria-label="Bölümler"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

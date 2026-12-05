@@ -27,6 +27,8 @@ export function SitePreview({
     <LayoutGroup id={instanceId}>
       <MiniSite
         brand={project.client.brandName}
+        logo={project.client.logo}
+        domain={project.client.domain}
         pages={pages}
         activeTopId={located.top.id}
         navigate={navigate}

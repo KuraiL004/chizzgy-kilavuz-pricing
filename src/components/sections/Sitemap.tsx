@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, MessageCircle, MousePointerClick } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
@@ -9,8 +9,29 @@ import { cn } from '@/lib/utils'
 import { usePreview } from '@/previews/preview-context'
 
 const { pages } = project.sitemap
+const [home, ...menu] = pages
 
-function NodeCard({ page, child = false }: { page: SitemapPage; child?: boolean }) {
+const hasGrandchildren = (p: SitemapPage) => (p.children ?? []).some((c) => c.children?.length)
+/** Top-level pages deep enough to get their own structure block (e.g. Portfolyo). */
+const deepPages = menu.filter(hasGrandchildren)
+const listed = (p: SitemapPage) => (p.children ?? []).filter((c) => !c.template)
+
+/** Allow line breaks only after slashes. */
+function PathText({ path }: { path: string }) {
+  return (
+    <span className="font-mono text-[11px] text-subtle-foreground group-[.is-featured]:text-brand-foreground/70">
+      {path.split(/(?<=\/)/).map((part, i) => (
+        <span key={i}>
+          {part}
+          <wbr />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** A main node: top-level page or portfolio category. */
+function NodeCard({ page, className }: { page: SitemapPage; className?: string }) {
   const { openPreview } = usePreview()
   return (
     <motion.button
@@ -18,99 +39,136 @@ function NodeCard({ page, child = false }: { page: SitemapPage; child?: boolean 
       onClick={() => openPreview(page.id)}
       whileHover={{ y: -3 }}
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+      aria-label={`${page.title} — önizlemeyi aç`}
       className={cn(
-        'group relative flex w-full flex-col gap-2 rounded-xl border bg-surface text-left transition-colors outline-none hover:border-brand/50 hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-ring',
-        child ? 'border-border p-3' : 'border-border-strong p-4',
+        'group flex w-full flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        page.featured
+          ? 'is-featured border-brand bg-brand text-brand-foreground hover:bg-brand/90'
+          : 'border-border-strong bg-surface-raised hover:border-brand/50',
+        className,
       )}
-      aria-label={`${page.title} — open preview`}
     >
-      <span className="flex items-center justify-between gap-2">
+      <span className="flex items-start justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2.5">
-          <span
-            className={cn(
-              'grid shrink-0 place-items-center rounded-lg transition-colors group-hover:bg-brand group-hover:text-brand-foreground',
-              child ? 'size-7 bg-secondary/70' : 'size-8 bg-secondary',
-            )}
-          >
-            <PageIcon page={page} className={child ? 'size-3.5' : 'size-4'} />
-          </span>
-          <span
-            className={cn(
-              'font-display font-medium',
-              child ? 'text-sm leading-tight break-words' : 'truncate text-base',
-            )}
-          >
-            {page.title}
-          </span>
+          <PageIcon page={page} className="size-4 shrink-0 opacity-80" />
+          <span className="font-display text-[15px] leading-tight font-semibold">{page.title}</span>
         </span>
         <ArrowUpRight
-          className="size-4 shrink-0 text-subtle-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+          className={cn(
+            'size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
+            page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-brand',
+          )}
           aria-hidden
         />
       </span>
-      <span className="font-mono text-[11px] text-subtle-foreground">
-        {/* Allow line breaks only after slashes. */}
-        {page.path.split(/(?<=\/)/).map((part, i) => (
-          <span key={i}>
-            {part}
-            <wbr />
-          </span>
-        ))}
-      </span>
-      {!child && (
-        <span className="line-clamp-3 text-sm leading-snug text-muted-foreground">
-          {page.description}
-        </span>
-      )}
+      <PathText path={page.path} />
     </motion.button>
   )
 }
 
-/** Desktop: org-chart style tree with connector lines. */
-function DesktopTree() {
+/** A sub-page row under a node. */
+function NodeRow({ page }: { page: SitemapPage }) {
+  const { openPreview } = usePreview()
   return (
-    <div className="hidden lg:block">
-      <div className="flex justify-center">
-        <div className="flex items-center gap-3 rounded-full border border-brand/40 bg-brand/10 px-5 py-2.5 font-display font-medium text-brand">
-          <Globe className="size-4" aria-hidden />
-          {project.client.domain}
-        </div>
-      </div>
-      <div aria-hidden className="mx-auto h-8 w-px bg-border-strong" />
-      <ol
-        className="grid gap-4"
-        style={{ gridTemplateColumns: `repeat(${pages.length}, minmax(0, 1fr))` }}
-      >
-        {pages.map((page, i) => (
-          <li key={page.id} className="relative flex flex-col items-stretch pt-8">
-            {/* horizontal connector across columns + vertical stub */}
-            <span
-              aria-hidden
-              className={cn(
-                'absolute top-0 h-px bg-border-strong',
-                i === 0 ? 'left-1/2' : '-left-2',
-                i === pages.length - 1 ? 'right-1/2' : '-right-2',
-              )}
-            />
-            <span aria-hidden className="absolute top-0 left-1/2 h-8 w-px bg-border-strong" />
-            <Reveal delay={i * 0.06} y={16}>
+    <button
+      type="button"
+      onClick={() => openPreview(page.id)}
+      title={page.path}
+      className={cn(
+        'group flex w-full items-center justify-between gap-2 border-l-[3px] bg-surface/70 px-3 py-2 text-left text-sm leading-snug transition-colors outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-ring',
+        page.featured ? 'border-brand' : 'border-border-strong hover:border-brand/60',
+      )}
+    >
+      <span className="text-foreground/90">{page.title}</span>
+      <ArrowUpRight
+        className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-brand group-hover:opacity-100"
+        aria-hidden
+      />
+    </button>
+  )
+}
+
+function TemplateNode({ page }: { page: SitemapPage }) {
+  const { openPreview } = usePreview()
+  return (
+    <button
+      type="button"
+      onClick={() => openPreview(page.id)}
+      className="group flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-brand/70 px-8 py-4 text-center transition-colors outline-none hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex items-center gap-2 font-display font-semibold text-brand">
+        <PageIcon page={page} className="size-4" /> {page.title}
+      </span>
+      <span className="max-w-sm text-xs text-muted-foreground">{page.description}</span>
+    </button>
+  )
+}
+
+function Divider({ label }: { label: string }) {
+  return (
+    <div className="flex flex-col items-center">
+      <span aria-hidden className="h-8 w-0.5 bg-border-strong" />
+      <span className="py-2 text-xs tracking-[0.3em] text-subtle-foreground uppercase">
+        {label}
+      </span>
+      <span aria-hidden className="h-0.5 w-full bg-border-strong" />
+    </div>
+  )
+}
+
+function Legend() {
+  return (
+    <ul className="mb-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+      <li className="flex items-center gap-2">
+        <span className="size-3.5 rounded bg-brand" /> Öncelikli sayfa
+      </li>
+      <li className="flex items-center gap-2">
+        <span className="size-3.5 rounded border border-border-strong bg-surface-raised" /> Ana
+        bölüm / kategori
+      </li>
+      <li className="flex items-center gap-2">
+        <span className="size-3.5 rounded border-2 border-dashed border-brand/70" /> Şablon sayfa
+      </li>
+      <li className="flex items-center gap-2">
+        <MousePointerClick className="size-4 text-brand" aria-hidden /> Tıklayınca önizleme açılır
+      </li>
+    </ul>
+  )
+}
+
+/** Ana Sayfa → üst menü → each section with its sub-pages. */
+function Overview() {
+  return (
+    <div>
+      <Reveal className="flex justify-center">
+        <NodeCard page={home} className="max-w-xs items-center text-center" />
+      </Reveal>
+      <Divider label="Üst menü" />
+      <ol className="mt-6 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {menu.map((page, i) => (
+          <li key={page.id} className="flex flex-col gap-2">
+            <Reveal delay={i * 0.05} y={16}>
               <NodeCard page={page} />
             </Reveal>
-            {page.children?.length ? (
-              <ul className="relative mt-3 ml-3 flex flex-col gap-3 border-l border-dashed border-border-strong pl-3">
-                {page.children.map((child) => (
-                  <li key={child.id} className="relative">
-                    <span
-                      aria-hidden
-                      className="absolute top-1/2 -left-3 h-px w-3 border-t border-dashed border-border-strong"
-                    />
-                    <Reveal delay={i * 0.06 + 0.1} y={12}>
-                      <NodeCard page={child} child />
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            {listed(page).length > 0 && (
+              <Reveal delay={i * 0.05 + 0.08} y={12}>
+                <ul className="flex flex-col gap-1.5">
+                  {listed(page).map((child) => (
+                    <li key={child.id}>
+                      <NodeRow page={child} />
+                    </li>
+                  ))}
+                </ul>
+                {hasGrandchildren(page) && (
+                  <a
+                    href={`#sitemap-${page.id}`}
+                    className="mt-2 flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+                  >
+                    Detay aşağıda <ArrowDown className="size-3.5" aria-hidden />
+                  </a>
+                )}
+              </Reveal>
+            )}
           </li>
         ))}
       </ol>
@@ -118,36 +176,48 @@ function DesktopTree() {
   )
 }
 
-/** Mobile / tablet: indented tree list. */
-function CompactTree() {
+/** Structure of a section with sub-categories (e.g. Portfolyo). */
+function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
+  const categories = listed(page)
+  const templates = (page.children ?? []).filter((c) => c.template)
   return (
-    <div className="lg:hidden">
-      <div className="flex items-center gap-3 font-display font-medium text-brand">
-        <span className="grid size-9 place-items-center rounded-full border border-brand/40 bg-brand/10">
-          <Globe className="size-4" aria-hidden />
-        </span>
-        {project.client.domain}
-      </div>
-      <ul className="mt-3 ml-[1.125rem] flex flex-col gap-3 border-l border-border-strong pl-5 md:grid md:grid-cols-2 md:gap-4">
-        {pages.map((page) => (
-          <li key={page.id} className="relative">
-            <span
-              aria-hidden
-              className="absolute top-7 -left-5 h-px w-5 bg-border-strong md:hidden"
-            />
-            <NodeCard page={page} />
-            {page.children?.length ? (
-              <ul className="mt-2 ml-5 flex flex-col gap-2 border-l border-dashed border-border-strong pl-4">
-                {page.children.map((child) => (
-                  <li key={child.id}>
-                    <NodeCard page={child} child />
+    <div id={`sitemap-${page.id}`} className="scroll-mt-24">
+      <Reveal className="mb-8 max-w-3xl">
+        <p className="font-display text-xs font-medium tracking-[0.2em] text-brand uppercase">
+          03.{index + 1}
+        </p>
+        <h3 className="mt-2 text-3xl font-semibold md:text-4xl">{page.title} Yapısı</h3>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          {page.description} Projeler tek bir şablonla girilir ve etiketlerine göre ilgili
+          kategorilerde otomatik görünür.
+        </p>
+      </Reveal>
+      <Reveal className="flex justify-center">
+        <NodeCard page={page} className="max-w-xs" />
+      </Reveal>
+      <Divider label={`${categories.length} kategori`} />
+      <div className="mt-6 gap-4 sm:columns-2 lg:columns-4">
+        {categories.map((cat, i) => (
+          <Reveal key={cat.id} delay={(i % 4) * 0.05} y={12} className="mb-6 break-inside-avoid">
+            <NodeCard page={cat} />
+            {cat.children?.length ? (
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {cat.children.map((sub) => (
+                  <li key={sub.id}>
+                    <NodeRow page={sub} />
                   </li>
                 ))}
               </ul>
             ) : null}
-          </li>
+          </Reveal>
         ))}
-      </ul>
+      </div>
+      {templates.map((t) => (
+        <Reveal key={t.id} className="mt-4 flex flex-col items-center">
+          <span aria-hidden className="h-8 w-0.5 bg-border-strong" />
+          <TemplateNode page={t} />
+        </Reveal>
+      ))}
     </div>
   )
 }
@@ -159,12 +229,28 @@ export function Sitemap() {
       <div className="container-page">
         <SectionHeading
           index="03"
-          eyebrow="Sitemap"
-          title="Your Website Structure"
-          description={`Saytınız ${pages.length} əsas bölmə və cəmi ${total} səhifədən ibarət olacaq. Bu, dizayn deyil — yalnız strukturdur. İstənilən səhifəyə klikləyərək onun interaktiv nümunəsinə baxa bilərsiniz.`}
+          eyebrow="Site Haritası"
+          title="Web Sitenizin Yapısı"
+          description={`Üst menü ${menu.length} ana bölümden oluşur ve site toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır. Herhangi bir sayfaya tıklayarak etkileşimli önizlemesini açabilirsiniz.`}
         />
-        <DesktopTree />
-        <CompactTree />
+        <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-brand/30 bg-brand/[0.07] px-5 py-4 text-sm">
+          <span className="rounded-full bg-brand px-3 py-1 font-display text-xs font-semibold text-brand-foreground">
+            Teklif Al
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-white">
+            <MessageCircle className="size-3.5" aria-hidden /> WhatsApp
+          </span>
+          <span className="text-foreground/90">
+            “Teklif Al” butonu ve WhatsApp ikonu tüm sayfalarda sabittir.
+          </span>
+        </Reveal>
+        <Legend />
+        <Overview />
+        {deepPages.map((page, i) => (
+          <div key={page.id} className="mt-24">
+            <DeepStructure page={page} index={i} />
+          </div>
+        ))}
       </div>
     </section>
   )

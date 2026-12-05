@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Heart, Link2, Mail, Share2, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
+import { crumbsFor } from '../kit/site'
 import { MiniButton, MiniPageHeader, MiniSection } from '../kit/ui'
 import type { PreviewProps } from '../types'
 
 const share: [LucideIcon, string][] = [
-  [Share2, 'Share'],
-  [Mail, 'Send by email'],
-  [Link2, 'Copy link'],
+  [Share2, 'Paylaş'],
+  [Mail, 'E-postayla gönder'],
+  [Link2, 'Bağlantıyı kopyala'],
 ]
 
 /**
@@ -22,11 +23,7 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
   return (
     <>
       <MiniPageHeader
-        crumbs={[
-          { label: 'Home', pageId: 'home' },
-          ...(parent ? [{ label: parent.title, pageId: parent.id }] : []),
-          { label: page.title },
-        ]}
+        crumbs={crumbsFor(page)}
         title={page.title}
         lead={page.description}
         onCrumb={navigate}
@@ -38,7 +35,7 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
             <button
               type="button"
               aria-pressed={liked}
-              aria-label="Like"
+              aria-label="Beğen"
               onClick={() => setLiked((v) => !v)}
               className={cn(
                 'grid size-10 place-items-center rounded-full border transition-colors',
@@ -63,36 +60,36 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
             ))}
           </div>
           <article className="text-[15px] leading-relaxed text-preview-fg/85">
-            <h2 className="font-display text-2xl font-semibold text-preview-fg">The challenge</h2>
+            <h2 className="font-display text-2xl font-semibold text-preview-fg">Konu</h2>
             <p className="mt-3">
-              Bu bölmədə layihənin və ya məqalənin əsas mövzusu təqdim olunur. Real məzmun hazır
-              olduqda mətn, şəkillər və sitatlar bu şablona yerləşdiriləcək.
+              Bu bölümde sayfanın ana konusu anlatılır. Gerçek içerik hazır olduğunda metin,
+              görseller ve alıntılar bu şablona yerleştirilecek.
             </p>
             <blockquote className="my-8 border-l-4 border-preview-accent pl-5 font-display text-xl text-preview-fg">
-              “Düzgün bələdçi ilə hər mürəkkəb yol daha aydın görünür.”
+              “Doğru rehberle her yol daha net görünür.”
             </blockquote>
-            <h2 className="font-display text-2xl font-semibold text-preview-fg">Our approach</h2>
+            <h2 className="font-display text-2xl font-semibold text-preview-fg">Yaklaşımımız</h2>
             <p className="mt-3">
-              Oxunaqlı tipoqrafiya, rahat sətir uzunluğu və aydın başlıqlar sayəsində uzun mətnlər
-              də asanlıqla oxunur. Şəkillər, cədvəllər və video da əlavə oluna bilər.
+              Okunaklı tipografi, rahat satır uzunluğu ve net başlıklar sayesinde uzun metinler de
+              kolayca okunur. Görsel, tablo ve video da eklenebilir.
             </p>
             <ul className="mt-4 list-disc space-y-1.5 pl-5">
-              <li>Problem və məqsədlərin təsviri</li>
-              <li>Həll yolu və tətbiq mərhələləri</li>
-              <li>Rəqəmlərlə nəticələr</li>
+              <li>İhtiyaç ve hedeflerin tanımı</li>
+              <li>Çözüm ve uygulama adımları</li>
+              <li>Rakamlarla sonuçlar</li>
             </ul>
           </article>
         </div>
         <div className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-preview-border pt-6">
           {parent ? (
             <MiniButton variant="outline" onClick={() => navigate(parent.id)}>
-              <ArrowLeft /> Back to {parent.title}
+              <ArrowLeft /> {parent.title} sayfasına dön
             </MiniButton>
           ) : (
             <span />
           )}
           <MiniButton variant="dark" onClick={() => navigate('contact')}>
-            Start a project <ArrowRight />
+            Teklif Al <ArrowRight />
           </MiniButton>
         </div>
       </MiniSection>

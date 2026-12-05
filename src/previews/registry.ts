@@ -1,13 +1,15 @@
 import { createElement, type ComponentType } from 'react'
 import type { PreviewId, SitemapPage } from '@/data/types'
-import { AboutPreview } from './pages/AboutPreview'
 import { BlogPreview } from './pages/BlogPreview'
 import { ContactPreview } from './pages/ContactPreview'
+import { CorporatePreview } from './pages/CorporatePreview'
+import { FaqPreview } from './pages/FaqPreview'
 import { GenericPreview } from './pages/GenericPreview'
 import { HomePreview } from './pages/HomePreview'
+import { PortfolioCategoryPreview } from './pages/PortfolioCategoryPreview'
 import { PortfolioPreview } from './pages/PortfolioPreview'
-import { ServiceDetailPreview } from './pages/ServiceDetailPreview'
-import { ServicesPreview } from './pages/ServicesPreview'
+import { ProjectDetailPreview } from './pages/ProjectDetailPreview'
+import { ReferencesPreview } from './pages/ReferencesPreview'
 import type { PreviewProps } from './types'
 
 /**
@@ -17,11 +19,13 @@ import type { PreviewProps } from './types'
  */
 export const PREVIEWS: Record<PreviewId, ComponentType<PreviewProps>> = {
   home: HomePreview,
-  about: AboutPreview,
-  services: ServicesPreview,
-  'service-detail': ServiceDetailPreview,
+  corporate: CorporatePreview,
   portfolio: PortfolioPreview,
+  'portfolio-category': PortfolioCategoryPreview,
+  'project-detail': ProjectDetailPreview,
+  references: ReferencesPreview,
   blog: BlogPreview,
+  faq: FaqPreview,
   contact: ContactPreview,
 }
 

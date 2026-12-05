@@ -12,11 +12,11 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Hero() {
   const { client, roadmap, sitemap } = project
   const facts = [
-    { icon: Clock, label: 'Timeline', value: formatWeeks(getTotalWeeks(roadmap.phases)) },
-    { icon: LayoutGrid, label: 'Pages', value: `${countPages(sitemap)} pages` },
+    { icon: Clock, label: 'Süre', value: formatWeeks(getTotalWeeks(roadmap.phases)) },
+    { icon: LayoutGrid, label: 'Sayfa', value: `${countPages(sitemap)} sayfa` },
     {
       icon: Wallet,
-      label: 'Investment',
+      label: 'Yatırım',
       value: formatCurrency(pricingSummary.total, client.currency),
     },
   ]
@@ -47,7 +47,7 @@ export function Hero() {
             variant="outline"
             className="h-7 rounded-full border-brand/30 bg-brand/10 px-3 text-brand"
           >
-            Project Proposal
+            Proje Teklifi
           </Badge>
           <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <CalendarDays className="size-4" aria-hidden />
@@ -62,7 +62,7 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center gap-4 text-lg"
         >
           <ClientLogo name={client.name} logo={client.logo} />
-          <X className="size-4 text-subtle-foreground" aria-label="and" />
+          <X className="size-4 text-subtle-foreground" aria-label="ve" />
           <ChizzgyLogo />
         </motion.div>
 
@@ -102,14 +102,14 @@ export function Hero() {
         </motion.dl>
 
         <motion.nav
-          aria-label="Proposal contents"
+          aria-label="Teklif içeriği"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.45 }}
           className="mt-16"
         >
           <p className="mb-4 text-xs tracking-[0.2em] text-subtle-foreground uppercase">
-            In this proposal
+            Bu teklifte
           </p>
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {SECTIONS.map((section, i) => (

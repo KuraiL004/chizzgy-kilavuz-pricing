@@ -17,27 +17,27 @@ const first = paymentSchedule[0]
 
 const steps = [
   {
-    title: 'Approve the proposal',
-    text: 'Təklifi təsdiqləyin və ya suallarınızı bizə yazın.',
+    title: 'Teklifi onaylayın',
+    text: 'Teklifi onaylayın ya da sorularınızı bize iletin.',
   },
   {
-    title: 'Sign & first payment',
+    title: 'Sözleşme & ilk ödeme',
     text: first
-      ? `Müqavilə imzalanır və ${first.percent}% avans (${formatCurrency(first.amount, client.currency)}) ödənilir.`
-      : 'Müqavilə imzalanır.',
+      ? `Sözleşme imzalanır ve %${first.percent} avans (${formatCurrency(first.amount, client.currency)}) ödenir.`
+      : 'Sözleşme imzalanır.',
   },
   {
-    title: 'Kick-off meeting',
-    text: 'İlk görüşdə komandalar tanış olur və Discovery mərhələsi başlayır.',
+    title: 'Başlangıç toplantısı',
+    text: 'İlk toplantıda ekipler tanışır ve Keşif aşaması başlar.',
   },
 ]
 
 export function NextSteps() {
   const daysLeft = daysUntil(client.validUntil)
   const approveHref = `mailto:${agency.email}?subject=${encodeURIComponent(
-    `Approve & Start — ${client.projectName} (${client.name})`,
+    `Onayla & Başla — ${client.projectName} (${client.name})`,
   )}&body=${encodeURIComponent(
-    `Salam ${agency.name},\n\n${client.name} olaraq "${client.projectName}" təklifini təsdiqləyirik. Növbəti addımları müzakirə edək.\n\nHörmətlə,`,
+    `Merhaba ${agency.name},\n\n${client.name} olarak "${client.projectName}" teklifini onaylıyoruz. Sonraki adımları konuşalım.\n\nSaygılarımızla,`,
   )}`
   const phoneHref = `tel:${agency.phone.replace(/[^\d+]/g, '')}`
 
@@ -68,12 +68,14 @@ export function NextSteps() {
                 <p className="flex items-center gap-3 font-display text-xs font-medium tracking-[0.2em] text-brand uppercase">
                   <span className="tabular-nums">06</span>
                   <span className="h-px w-8 bg-brand/50" aria-hidden />
-                  Next Steps
+                  Sonraki Adımlar
                 </p>
-                <h2 className="mt-5 text-4xl font-semibold sm:text-6xl">Ready to start?</h2>
+                <h2 className="mt-5 text-4xl font-semibold sm:text-6xl">
+                  Başlamaya hazır mısınız?
+                </h2>
                 <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-                  Təklifi təsdiqlədiyiniz gün işə başlaya bilərik. Sualınız varsa, zəng edin və ya
-                  yazın — məmnuniyyətlə cavablandırarıq.
+                  Teklifi onayladığınız gün çalışmaya başlayabiliriz. Sorunuz varsa arayın ya da
+                  yazın — memnuniyetle yanıtlarız.
                 </p>
                 <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
                   <Button
@@ -81,24 +83,22 @@ export function NextSteps() {
                     className="h-12 rounded-full px-7 text-base shadow-[0_10px_40px_-10px_var(--brand)]"
                   >
                     <a href={approveHref}>
-                      Approve &amp; Start <ArrowRight />
+                      Onayla &amp; Başla <ArrowRight />
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="h-12 rounded-full px-7 text-base">
                     <a href={phoneHref}>
-                      <Phone /> Book a call
+                      <Phone /> Görüşme planla
                     </a>
                   </Button>
                 </div>
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                   <CalendarClock className="size-4 text-brand" aria-hidden />
-                  Valid until {formatDate(client.validUntil)}
+                  {formatDate(client.validUntil)} tarihine kadar geçerli
                   {daysLeft > 0 && (
-                    <span className="text-subtle-foreground">
-                      · {daysLeft} {daysLeft === 1 ? 'day' : 'days'} left
-                    </span>
+                    <span className="text-subtle-foreground">· {daysLeft} gün kaldı</span>
                   )}
-                  {daysLeft <= 0 && <span className="text-destructive">· expired</span>}
+                  {daysLeft <= 0 && <span className="text-destructive">· süresi doldu</span>}
                 </p>
               </div>
 
@@ -150,9 +150,9 @@ export function NextSteps() {
         </div>
         <div className="container-page mt-10 flex flex-col justify-between gap-2 text-xs text-subtle-foreground sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {agency.name}. Prepared for {client.name}.
+            © {new Date().getFullYear()} {agency.name}. {client.name} için hazırlanmıştır.
           </p>
-          <p>Confidential — for {client.name} only.</p>
+          <p>Gizlidir — yalnızca {client.name} içindir.</p>
         </div>
       </footer>
     </>

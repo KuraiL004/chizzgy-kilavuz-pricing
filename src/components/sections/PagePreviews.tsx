@@ -3,11 +3,18 @@ import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { PageIcon } from '@/components/common/PageIcon'
 import { project } from '@/data/project'
+import { flattenSitemap } from '@/lib/pricing'
 import { usePreview } from '@/previews/preview-context'
 import { PreviewThumbnail } from '@/previews/PreviewThumbnail'
 
-/** Top-level pages that have a dedicated mockup. */
-const previewPages = project.sitemap.pages.filter((p) => p.previewId)
+/** One card per page template: the first page that uses each previewId. */
+const previewPages = flattenSitemap(project.sitemap.pages).filter(
+  (p, i, all) => p.previewId && all.findIndex((q) => q.previewId === p.previewId) === i,
+)
+
+/** Card titles: a category page stands for every category, so name the template. */
+const cardTitle = (p: (typeof previewPages)[number]) =>
+  p.previewId === 'portfolio-category' ? `Kategori sayfası · ${p.title}` : p.title
 
 export function PagePreviews() {
   const { openPreview } = usePreview()
@@ -21,9 +28,9 @@ export function PagePreviews() {
       <div className="container-page">
         <SectionHeading
           index="04"
-          eyebrow="Previews"
-          title="Page Previews"
-          description="Hər səhifənin necə görünə biləcəyini göstərən interaktiv nümunələr. Pəncərəni açın, menyudan keçid edin, düymələrə, slayderə və formalara toxunun — sanki hazır saytdasınız."
+          eyebrow="Önizlemeler"
+          title="Sayfa Önizlemeleri"
+          description="Her sayfa şablonunun nasıl görünebileceğini gösteren etkileşimli örnekler. Pencereyi açın, menüde gezinin; butonları, slaytı, filtreleri ve formları deneyin — sanki site yayındaymış gibi."
         />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {previewPages.map((page, i) => {
@@ -47,7 +54,7 @@ export function PagePreviews() {
                       />
                       <span className="absolute inset-0 grid place-items-center bg-background/0 opacity-0 transition-all duration-300 group-hover:bg-background/40 group-hover:opacity-100">
                         <span className="flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-medium text-brand-foreground">
-                          <MousePointerClick className="size-4" aria-hidden /> Open preview
+                          <MousePointerClick className="size-4" aria-hidden /> Önizlemeyi aç
                         </span>
                       </span>
                     </div>
@@ -55,7 +62,7 @@ export function PagePreviews() {
                       <span className="flex items-center justify-between gap-3">
                         <h3 className="flex items-center gap-2.5 font-display text-lg font-medium">
                           <PageIcon page={page} className="size-4 text-brand" />
-                          {page.title}
+                          {cardTitle(page)}
                         </h3>
                         <ArrowUpRight
                           className="size-4 text-subtle-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
@@ -66,7 +73,7 @@ export function PagePreviews() {
                         {page.description}
                       </span>
                       {page.children?.length ? (
-                        <span className="mt-auto pt-2 text-xs text-subtle-foreground">
+                        <span className="mt-auto line-clamp-2 pt-2 text-xs text-subtle-foreground">
                           + {page.children.map((c) => c.title).join(', ')}
                         </span>
                       ) : null}
@@ -75,7 +82,7 @@ export function PagePreviews() {
                     <button
                       type="button"
                       onClick={() => openPreview(page.id)}
-                      aria-label={`Open ${page.title} preview`}
+                      aria-label={`${cardTitle(page)} önizlemesini aç`}
                       className="absolute inset-0 z-10 rounded-2xl outline-none"
                     />
                   </article>

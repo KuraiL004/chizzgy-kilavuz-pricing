@@ -15,10 +15,10 @@ export function formatCurrency(amount: number, currency: CurrencyCode = 'AZN'): 
   }).format(amount)
 }
 
-/** "2026-12-05" → "5 December 2026" (labels are English). */
+/** "2026-12-05" → "5 Aralık 2026". */
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat('tr-TR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -26,5 +26,5 @@ export function formatDate(iso: string): string {
 }
 
 export function formatWeeks(weeks: number): string {
-  return `${weeks} ${weeks === 1 ? 'week' : 'weeks'}`
+  return `${weeks} hafta`
 }

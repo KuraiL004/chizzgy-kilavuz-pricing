@@ -1,23 +1,38 @@
 import { cn } from '@/lib/utils'
 
-/** Chizzgy Studio wordmark. */
-export function ChizzgyLogo({ className }: { className?: string }) {
+/** Chizzgy Studio: the mark (public/logos/chizzgy-mark.png, used as a mask) + wordmark. */
+export function ChizzgyLogo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-2 font-display font-semibold', className)}>
       <span
         aria-hidden
-        className="grid size-7 place-items-center rounded-md bg-brand text-sm font-bold text-brand-foreground"
+        className="grid size-7 shrink-0 place-items-center rounded-md bg-brand text-brand-foreground"
       >
-        C
+        <span
+          className="size-[70%] bg-current"
+          style={{
+            maskImage: 'url(/logos/chizzgy-mark.png)',
+            maskSize: 'contain',
+            maskRepeat: 'no-repeat',
+            maskPosition: 'center',
+          }}
+        />
       </span>
-      <span className="tracking-tight">
-        Chizzgy<span className="text-brand">.</span>
-      </span>
+      {compact ? (
+        <span className="sr-only">Chizzgy</span>
+      ) : (
+        <span className="tracking-tight">
+          Chizzgy<span className="text-brand">.</span>
+        </span>
+      )}
     </span>
   )
 }
 
-/** Client logo from config, or initials if no logo file is set. */
+/**
+ * Client logo from config, shown on a white tile so a full-colour logo reads
+ * on the dark theme. Falls back to initials if no logo file is set.
+ */
 export function ClientLogo({
   name,
   logo,
@@ -28,7 +43,16 @@ export function ClientLogo({
   className?: string
 }) {
   if (logo) {
-    return <img src={logo} alt={name} className={cn('h-7 w-auto', className)} />
+    return (
+      <span
+        className={cn(
+          'inline-flex h-14 items-center rounded-xl bg-white px-3 py-1.5 shadow-lg shadow-black/20',
+          className,
+        )}
+      >
+        <img src={logo} alt={name} className="h-full w-auto" />
+      </span>
+    )
   }
   const initials = name
     .split(/\s+/)

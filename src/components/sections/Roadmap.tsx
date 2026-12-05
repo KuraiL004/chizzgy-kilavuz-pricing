@@ -17,13 +17,13 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 function weekLabel(phase: Phase) {
   const { start, end } = weekRanges[phase.id]
-  return start === end ? `Week ${start}` : `Weeks ${start}–${end}`
+  return start === end ? `${start}. hafta` : `${start}–${end}. haftalar`
 }
 
 function PaymentChip({ phase, className }: { phase: Phase; className?: string }) {
   const installment = installmentByPhase.get(phase.id)
   if (!installment) {
-    return <span className={cn('text-xs text-subtle-foreground', className)}>No payment</span>
+    return <span className={cn('text-xs text-subtle-foreground', className)}>Ödeme yok</span>
   }
   return (
     <span
@@ -47,7 +47,7 @@ function PhaseDetails({ phase }: { phase: Phase }) {
           {phase.description}
         </p>
         <h4 className="mt-8 mb-4 text-xs font-medium tracking-[0.18em] text-subtle-foreground uppercase">
-          Deliverables
+          Teslimatlar
         </h4>
         <ul className="grid gap-3 sm:grid-cols-2">
           {phase.deliverables.map((item, i) => (
@@ -70,7 +70,7 @@ function PhaseDetails({ phase }: { phase: Phase }) {
       <div className="flex flex-col gap-4">
         <div className="rounded-2xl border border-border bg-background/40 p-5">
           <div className="flex items-center gap-2 text-xs tracking-[0.18em] text-subtle-foreground uppercase">
-            <Clock className="size-4" aria-hidden /> Duration
+            <Clock className="size-4" aria-hidden /> Süre
           </div>
           <p className="mt-2 font-display text-2xl font-medium">
             {formatWeeks(phase.durationWeeks)}
@@ -84,7 +84,7 @@ function PhaseDetails({ phase }: { phase: Phase }) {
           )}
         >
           <div className="flex items-center gap-2 text-xs tracking-[0.18em] text-subtle-foreground uppercase">
-            <CircleDollarSign className="size-4" aria-hidden /> Payment
+            <CircleDollarSign className="size-4" aria-hidden /> Ödeme
           </div>
           {installment ? (
             <>
@@ -92,8 +92,8 @@ function PhaseDetails({ phase }: { phase: Phase }) {
                 {formatCurrency(installment.amount, currency)}
               </p>
               <p className="text-sm text-muted-foreground">
-                Installment {installment.index} of {paymentSchedule.length} · {installment.percent}%
-                of total
+                {installment.index}. taksit / {paymentSchedule.length} · toplam tutarın %
+                {installment.percent} payı
               </p>
               {installment.trigger && (
                 <p className="mt-3 border-t border-border pt-3 text-sm text-foreground/90">
@@ -104,7 +104,7 @@ function PhaseDetails({ phase }: { phase: Phase }) {
           ) : (
             <>
               <p className="mt-2 font-display text-2xl font-medium text-muted-foreground">—</p>
-              <p className="text-sm text-muted-foreground">Bu mərhələdə ödəniş tələb olunmur.</p>
+              <p className="text-sm text-muted-foreground">Bu aşamada ödeme yapılmaz.</p>
             </>
           )}
         </div>
@@ -126,7 +126,7 @@ function DesktopRoadmap({
 
   return (
     <div className="hidden lg:block">
-      <div className="relative" role="tablist" aria-label="Project phases">
+      <div className="relative" role="tablist" aria-label="Proje aşamaları">
         {/* Track */}
         <div
           aria-hidden
@@ -212,7 +212,7 @@ function DesktopRoadmap({
           >
             <div className="mb-8 flex items-baseline gap-4">
               <span className="font-display text-sm text-brand tabular-nums">
-                Phase {String(activeIndex + 1).padStart(2, '0')}
+                Aşama {String(activeIndex + 1).padStart(2, '0')}
               </span>
               <h3 className="text-3xl font-semibold">{active.title}</h3>
             </div>
@@ -302,9 +302,9 @@ export function Roadmap() {
       <div className="container-page">
         <SectionHeading
           index="02"
-          eyebrow="Roadmap"
-          title="Project Delivery Roadmap"
-          description={`Layihə ${phases.length} mərhələdən ibarətdir və təxminən ${getTotalWeeks(phases)} həftə çəkir. Hər mərhələdə nə təhvil aldığınızı və hansı ödənişin ona bağlı olduğunu görmək üçün mərhələyə klikləyin.`}
+          eyebrow="Yol Haritası"
+          title="Proje Teslim Planı"
+          description={`Proje ${phases.length} aşamadan oluşur ve yaklaşık ${getTotalWeeks(phases)} hafta sürer. Her aşamada neleri teslim alacağınızı ve hangi ödemenin o aşamaya bağlı olduğunu görmek için aşamaya tıklayın.`}
         />
         <Reveal>
           <DesktopRoadmap activeId={desktopActive} onSelect={setDesktopActive} />

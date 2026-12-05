@@ -99,7 +99,7 @@ export function MiniPageHeader({
       )}
     >
       <div className="mx-auto max-w-5xl">
-        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs">
+        <nav aria-label="Sayfa yolu" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs">
           {crumbs.map((c, i) => (
             <span key={c.label} className="flex items-center gap-1.5">
               {c.pageId ? (

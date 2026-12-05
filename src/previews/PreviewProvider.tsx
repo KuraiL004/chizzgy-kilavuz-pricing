@@ -38,7 +38,7 @@ function InspirationGallery({
   return (
     <div className={className}>
       <p className="mb-3 flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-        <ImageIcon className="size-4 text-brand" aria-hidden /> Inspiration
+        <ImageIcon className="size-4 text-brand" aria-hidden /> İlham
       </p>
       <ul className="flex gap-3 lg:flex-col">
         {screenshots.map((s) => (
@@ -123,10 +123,10 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <DialogTitle className="font-display text-lg font-semibold sm:text-xl">
-                  {page?.title ?? 'Preview'}
+                  {page?.title ?? 'Önizleme'}
                 </DialogTitle>
                 <Badge variant="outline" className="border-brand/30 bg-brand/10 text-brand">
-                  <MousePointerClick aria-hidden /> Interactive
+                  <MousePointerClick aria-hidden /> Etkileşimli
                 </Badge>
               </div>
               <DialogDescription className="mt-1 line-clamp-2 max-w-3xl text-sm text-muted-foreground">
@@ -145,14 +145,14 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
                     showInspiration && 'border-brand/40 text-brand',
                   )}
                 >
-                  <ImageIcon /> Inspiration
+                  <ImageIcon /> İlham
                   <span className="text-xs text-muted-foreground tabular-nums">
                     {screenshots.length}
                   </span>
                 </Button>
               )}
               <DialogClose asChild>
-                <Button variant="ghost" size="icon-lg" aria-label="Close preview">
+                <Button variant="ghost" size="icon-lg" aria-label="Önizlemeyi kapat">
                   <X />
                 </Button>
               </DialogClose>
@@ -226,7 +226,7 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
                   <Button
                     variant="secondary"
                     size="icon-lg"
-                    aria-label="Close image"
+                    aria-label="Görseli kapat"
                     className="absolute top-4 right-4"
                     onClick={() => setZoomed(null)}
                   >

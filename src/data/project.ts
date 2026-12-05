@@ -2,25 +2,42 @@
  * ─────────────────────────────────────────────────────────────────────────
  *  PROJECT CONFIG — the only file you edit for a new client proposal.
  *
- *  Language rule: titles / labels in English, descriptions in Azerbaijani.
+ *  Language: everything the client reads is Turkish.
  *  Money is entered as plain numbers in `client.currency` (default AZN).
  *  Roadmap `paymentPercent` values must add up to 100.
  * ─────────────────────────────────────────────────────────────────────────
  */
 import { getPaymentSchedule, summarizePricing, validateProject } from '@/lib/pricing'
-import type { ProjectConfig } from './types'
+import type { ProjectConfig, SitemapPage } from './types'
 
 export type * from './types'
+
+/** Portfolio category / sub-category page (all share one template). */
+function category(
+  parentPath: string,
+  id: string,
+  title: string,
+  description: string,
+  extra: Partial<SitemapPage> = {},
+): SitemapPage {
+  const slug = extra.path ?? `${parentPath}/${id}`
+  return { id, title, description, previewId: 'portfolio-category', ...extra, path: slug }
+}
+
+const P = '/portfolyo'
+const BAYRAK = `${P}/bayraklar`
+const BASKI = `${P}/reklam-dijital-baski`
+const PROMO = `${P}/promosyon-taraftar-urunleri`
 
 export const project: ProjectConfig = {
   client: {
     name: 'Kılavuz MMC',
-    logo: undefined, // e.g. '/logos/kilavuz.svg' — falls back to initials
+    logo: '/logos/kilavuz.png',
     brandName: 'Kılavuz',
     domain: 'kilavuz.az',
-    projectName: 'Corporate Website',
+    projectName: 'Kurumsal Web Sitesi',
     summary:
-      'Kılavuz MMC üçün müasir, sürətli və mobil uyğun korporativ veb-saytın hazırlanması — strategiyadan yayıma qədər.',
+      'Bayrak, dijital baskı ve taraftar ürünlerini tek çatı altında sergileyen; portfolyo odaklı, SEO uyumlu ve mobil uyumlu yeni Kılavuz web sitesi — stratejiden yayına kadar.',
     date: '2026-12-05',
     validUntil: '2026-12-19',
     currency: 'AZN',
@@ -28,102 +45,102 @@ export const project: ProjectConfig = {
 
   agency: {
     name: 'Chizzgy Studio',
-    tagline: 'Creative video & web studio',
+    tagline: 'Yaratıcı video ve web stüdyosu',
     email: 'hello@chizzgy.studio',
     phone: '+994 50 000 00 00',
     website: 'chizzgy.studio',
-    address: 'Bakı, Azərbaycan',
+    address: 'Bakü, Azerbaycan',
     instagram: '@chizzgy.studio',
-    contactPerson: 'Chizzgy Team',
-    contactRole: 'Project Lead',
+    contactPerson: 'Chizzgy Ekibi',
+    contactRole: 'Proje Yöneticisi',
   },
 
   roadmap: {
     phases: [
       {
         id: 'discovery',
-        title: 'Discovery',
+        title: 'Keşif',
         description:
-          'Biznes məqsədlərinizi, hədəf auditoriyanızı və rəqiblərinizi araşdırırıq. Saytın strukturu və məzmun planı birlikdə təsdiqlənir.',
+          'İş hedeflerinizi, müşteri gruplarınızı (kulüpler, kurumlar, ajanslar) ve rakiplerinizi inceliyoruz. Site haritası ve içerik planı birlikte onaylanır.',
         durationWeeks: 2,
         deliverables: [
-          'Brif və müsahibə sessiyası',
-          'Rəqib və auditoriya analizi',
-          'Saytın strukturu (sitemap)',
-          'Layihə təqvimi və məsuliyyət bölgüsü',
+          'Brief ve tanışma toplantısı',
+          'Rakip ve hedef kitle analizi',
+          'Site haritası ve portfolyo kategori yapısı',
+          'Proje takvimi ve sorumluluk dağılımı',
         ],
         paymentPercent: 40,
-        paymentTrigger: 'Müqavilə imzalandıqda (avans)',
+        paymentTrigger: 'Sözleşme imzalandığında (avans)',
       },
       {
         id: 'design',
-        title: 'Design',
+        title: 'Tasarım',
         description:
-          'Brendinizə uyğun vizual dil yaradılır: əvvəlcə wireframe-lər, sonra bütün səhifələrin yüksək keyfiyyətli dizaynı.',
+          'Markanıza uygun görsel dil oluşturulur: önce wireframe’ler, ardından tüm sayfa şablonlarının yüksek çözünürlüklü tasarımı.',
         durationWeeks: 3,
         deliverables: [
-          'Wireframe-lər (desktop və mobil)',
-          'UI dizayn sistemi: rənglər, şriftlər, komponentlər',
-          'Bütün səhifələrin Figma dizaynı',
-          '2 düzəliş mərhələsi',
+          'Wireframe’ler (masaüstü ve mobil)',
+          'UI tasarım sistemi: renkler, yazı tipleri, bileşenler',
+          'Ana sayfa, kategori ve proje detay şablonlarının Figma tasarımı',
+          '2 revizyon turu',
         ],
         paymentPercent: 0,
       },
       {
         id: 'development',
-        title: 'Development',
+        title: 'Geliştirme',
         description:
-          'Təsdiqlənmiş dizayn sürətli, təhlükəsiz və mobil uyğun sayta çevrilir. Məzmunu özünüz idarə edə biləcəyiniz CMS qurulur.',
+          'Onaylanan tasarım hızlı, güvenli ve mobil uyumlu bir siteye dönüştürülür. Projeleri tek şablonla girip kategorilere dağıtan yönetim paneli kurulur.',
         durationWeeks: 4,
         deliverables: [
-          'Responsiv frontend (bütün ekranlar üçün)',
-          'CMS inteqrasiyası',
-          'Əlaqə forması və e-poçt bildirişləri',
-          'Test serverində demo versiya',
+          'Responsive arayüz (tüm ekranlar için)',
+          'Mega menü, sabit “Teklif Al” butonu ve WhatsApp bağlantısı',
+          'Etiket tabanlı portfolyo sistemi ve yönetim paneli',
+          'Test sunucusunda demo sürüm',
         ],
         paymentPercent: 30,
-        paymentTrigger: 'Dizayn təsdiqləndikdə, proqramlaşdırma başlayanda',
+        paymentTrigger: 'Tasarım onaylandığında, geliştirme başlarken',
       },
       {
         id: 'content',
-        title: 'Content',
+        title: 'İçerik',
         description:
-          'Mətnlər, şəkillər və xidmət təsvirləri sayta yerləşdirilir. Axtarış sistemləri üçün başlıqlar və meta məlumatlar hazırlanır.',
+          'Metinler, ürün görselleri ve proje kayıtları siteye yerleştirilir. Her kategori sayfası için arama motorlarına uygun başlık ve açıklamalar hazırlanır.',
         durationWeeks: 2,
         deliverables: [
-          'Mətnlərin redaktəsi (AZ / EN)',
-          'Şəkillərin optimallaşdırılması',
-          'Əsas SEO ayarları və meta teqlər',
-          'Google Analytics quraşdırılması',
+          'Kurumsal ve kategori metinlerinin düzenlenmesi',
+          'İlk proje kayıtlarının girilmesi',
+          'Görsellerin optimize edilmesi',
+          'Temel SEO ayarları ve Google Analytics',
         ],
         paymentPercent: 0,
       },
       {
         id: 'launch',
-        title: 'Launch',
+        title: 'Yayın',
         description:
-          'Son yoxlamalardan sonra sayt domeninizdə yayımlanır. Komandanıza CMS-dən istifadə üzrə təlim keçirilir.',
+          'Son kontrollerin ardından site alan adınızda yayına alınır. Ekibinize yönetim panelinin kullanımı üzerine eğitim verilir.',
         durationWeeks: 1,
         deliverables: [
-          'Son keyfiyyət yoxlaması (QA)',
-          'Domen, hostinq və SSL qoşulması',
-          'CMS üzrə təlim sessiyası',
-          'Bütün fayl və girişlərin təhvil verilməsi',
+          'Son kalite kontrolü (QA)',
+          'Alan adı, hosting ve SSL bağlantısı',
+          'Yönetim paneli eğitimi',
+          'Tüm dosya ve erişimlerin teslimi',
         ],
         paymentPercent: 30,
-        paymentTrigger: 'Sayt canlı yayıma çıxdıqda',
+        paymentTrigger: 'Site yayına alındığında',
       },
       {
         id: 'support',
-        title: 'Support',
+        title: 'Destek',
         description:
-          'Yayımdan sonra bir ay ərzində saytın stabil işləməsini izləyirik və kiçik düzəlişləri ödənişsiz edirik.',
+          'Yayından sonraki bir ay boyunca sitenin sorunsuz çalışmasını izliyor, küçük düzeltmeleri ücretsiz yapıyoruz.',
         durationWeeks: 4,
         deliverables: [
-          '1 ay texniki dəstək',
-          'Kiçik mətn və vizual düzəlişlər',
-          'Performans və təhlükəsizlik monitorinqi',
-          'Yekun hesabat və tövsiyələr',
+          '1 ay teknik destek',
+          'Küçük metin ve görsel düzeltmeler',
+          'Performans ve güvenlik takibi',
+          'Kapanış raporu ve öneriler',
         ],
         paymentPercent: 0,
       },
@@ -134,96 +151,303 @@ export const project: ProjectConfig = {
     pages: [
       {
         id: 'home',
-        title: 'Home',
+        title: 'Ana Sayfa',
         path: '/',
         description:
-          'Ziyarətçinin ilk tanış olduğu səhifə: əsas təklif, xidmətlər, nəticələr və müraciət çağırışı.',
+          'Ziyaretçinin ilk karşılaştığı sayfa: öne çıkan ürün grupları, seçili projeler, referanslar ve teklif çağrısı.',
         previewId: 'home',
+        featured: true,
         screenshots: [
           {
             src: '/inspiration/home-hero.svg',
-            alt: 'Large hero with bold headline',
-            caption: 'Böyük başlıq və aydın CTA',
+            alt: 'Büyük başlıklı hero alanı',
+            caption: 'Büyük başlık ve net çağrı butonu',
           },
           {
             src: '/inspiration/home-grid.svg',
-            alt: 'Services grid layout',
-            caption: 'Xidmətlər üçün kart düzümü',
+            alt: 'Ürün grupları için kart düzeni',
+            caption: 'Ürün grupları için kart düzeni',
           },
           {
             src: '/inspiration/home-stats.svg',
-            alt: 'Stats band with numbers',
-            caption: 'Rəqəmlərlə nəticələr bloku',
+            alt: 'Rakamlarla sonuçlar bandı',
+            caption: 'Rakamlarla güven bandı',
           },
         ],
       },
       {
-        id: 'about',
-        title: 'About',
-        path: '/about',
-        description: 'Şirkətin hekayəsi, missiyası, dəyərləri və komandası.',
-        previewId: 'about',
+        id: 'kurumsal',
+        title: 'Kurumsal',
+        path: '/kurumsal',
+        description:
+          'Şirketi tanıtan bölüm: hikâye, üretim gücü, belgeler, çalışma süreci ve kariyer.',
+        previewId: 'corporate',
         children: [
           {
-            id: 'team',
-            title: 'Team',
-            path: '/about/team',
-            description: 'Komanda üzvlərinin profilləri və təcrübəsi.',
-            previewId: 'about',
+            id: 'hakkimizda',
+            title: 'Hakkımızda',
+            path: '/kurumsal/hakkimizda',
+            description: 'Şirketin hikâyesi, vizyonu, değerleri ve kilometre taşları.',
+            previewId: 'corporate',
           },
-        ],
-      },
-      {
-        id: 'services',
-        title: 'Services',
-        path: '/services',
-        description: 'Bütün xidmətlərin icmalı, iş prosesi və tez-tez verilən suallar.',
-        previewId: 'services',
-        children: [
           {
-            id: 'service-detail',
-            title: 'Service Detail',
-            path: '/services/consulting',
-            description: 'Hər xidmət üçün ayrıca səhifə: proses, üstünlüklər və nümunələr.',
-            previewId: 'service-detail',
+            id: 'uretim-kapasite',
+            title: 'Üretim & Kapasite',
+            path: '/kurumsal/uretim-kapasite',
+            description: 'Makine parkı, günlük üretim kapasitesi ve tesis bilgileri.',
+            previewId: 'corporate',
+          },
+          {
+            id: 'sertifikalar',
+            title: 'Sertifikalar',
+            path: '/kurumsal/sertifikalar',
+            description: 'Kalite, çevre ve malzeme belgeleri; büyütülerek incelenebilir.',
+            previewId: 'corporate',
+          },
+          {
+            id: 'calisma-surecimiz',
+            title: 'Çalışma Sürecimiz',
+            path: '/kurumsal/calisma-surecimiz',
+            description: 'Tekliften teslimata kadar adım adım iş akışı.',
+            previewId: 'corporate',
+          },
+          {
+            id: 'kariyer',
+            title: 'Kariyer',
+            path: '/kurumsal/kariyer',
+            description: 'Açık pozisyonlar ve başvuru bilgileri.',
+            previewId: 'corporate',
           },
         ],
       },
       {
-        id: 'portfolio',
-        title: 'Portfolio',
-        path: '/portfolio',
-        description: 'Tamamlanmış layihələr, kateqoriyalara görə filtr və ətraflı baxış.',
+        id: 'portfolyo',
+        title: 'Portfolyo',
+        path: P,
+        description:
+          'Sitenin kalbi. Her kategori sayfası hem “ürün sayfası” (SEO için) hem de o kategoride yapılan projelerin galerisi olarak çalışır.',
         previewId: 'portfolio',
+        featured: true,
         children: [
+          category(
+            P,
+            'bayraklar',
+            'Bayraklar',
+            'Tüm bayrak türleri: ofisten stadyuma, masadan dev tribün bayraklarına.',
+            {
+              featured: true,
+              children: [
+                category(
+                  BAYRAK,
+                  'ofis-makam-bayraklari',
+                  'Ofis & Makam Bayrakları',
+                  'Makam odaları ve toplantı salonları için direkli, saçaklı bayraklar.',
+                ),
+                category(
+                  BAYRAK,
+                  'masa-bayraklari',
+                  'Masa Bayrakları',
+                  'Toplantı ve protokol masaları için tekli ve çiftli masa bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'gonder-sutun-bayraklari',
+                  'Gönder & Sütun Bayrakları',
+                  'Bina önü gönderleri ve sütunlar için dayanıklı dış mekân bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'dev-tribun-bayraklari',
+                  'Dev & Tribün Bayrakları',
+                  'Stadyum ve meydanlar için büyük ölçekli, dikişli dev bayraklar.',
+                ),
+                category(
+                  BAYRAK,
+                  'taraftar-bayraklari',
+                  'Taraftar Bayrakları',
+                  'Kulüp ve taraftar grupları için el ve tribün bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'orta-saha-kose-bayraklari',
+                  'Orta Saha & Köşe Bayrakları',
+                  'Saha içi kullanım için köşe, orta saha ve hakem bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'yelken-plaj-kirlangic-bayraklar',
+                  'Yelken / Plaj / Kırlangıç Bayraklar',
+                  'Etkinlik ve mağaza önleri için rüzgârda formunu koruyan bayraklar.',
+                ),
+                category(
+                  BAYRAK,
+                  'turk-ataturk-bayraklari',
+                  'Türk & Atatürk Bayrakları',
+                  'Standartlara uygun ölçü ve renklerde Türk ve Atatürk bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'ulke-bayraklari',
+                  'Ülke Bayrakları',
+                  'Tüm dünya ülkelerinin bayrakları; zirve ve fuarlar için takımlar.',
+                ),
+                category(
+                  BAYRAK,
+                  'flama-susleme-bayraklari',
+                  'Flama & Süsleme Bayrakları',
+                  'Cadde, okul ve açılışlar için ipe dizili flama ve süslemeler.',
+                ),
+                category(
+                  BAYRAK,
+                  'takdim-bayraklari',
+                  'Takdim Bayrakları',
+                  'Tören ve ziyaretler için saçaklı, nakışlı takdim bayrakları.',
+                ),
+              ],
+            },
+          ),
+          category(
+            P,
+            'bayrak-direkleri',
+            'Bayrak Direkleri (Fiberglass)',
+            'Fiberglass, çelik ve alüminyum direkler; montaj ve aksesuarlar.',
+          ),
+          category(
+            P,
+            'stadyum-projeleri',
+            'Stadyum Projeleri',
+            'Stadyumlar için dev bayraklar, tribün giydirme ve saha içi ürünler.',
+            {
+              featured: true,
+            },
+          ),
+          category(
+            P,
+            'kulup-projeleri',
+            'Kulüp Projeleri',
+            'Spor kulüplerine özel bayrak, baskı ve taraftar ürünü projeleri.',
+            {
+              featured: true,
+            },
+          ),
+          category(
+            P,
+            'kurumsal-projeler',
+            'Kurumsal Projeler',
+            'Şirket, kamu kurumu ve markalar için bayrak ve baskı çözümleri.',
+          ),
+          category(
+            P,
+            'reklam-dijital-baski',
+            'Reklam & Dijital Baskı',
+            'Büyük format dijital baskı, tabela ve giydirme uygulamaları.',
+            {
+              children: [
+                category(
+                  BASKI,
+                  'branda-vinil-baski',
+                  'Branda & Vinil Baskı',
+                  'İç ve dış mekân için dayanıklı branda ve vinil baskılar.',
+                ),
+                category(
+                  BASKI,
+                  'kumas-baski',
+                  'Kumaş Baskı',
+                  'Süblimasyon ve direkt kumaş baskı uygulamaları.',
+                ),
+                category(
+                  BASKI,
+                  'roll-up-display',
+                  'Roll-up & Display Ürünler',
+                  'Fuar ve mağazalar için roll-up, X-banner ve display sistemleri.',
+                ),
+                category(
+                  BASKI,
+                  'tabela-uygulamalari',
+                  'Tabela Uygulamaları',
+                  'Işıklı ve ışıksız tabela, kutu harf ve yönlendirme sistemleri.',
+                ),
+                category(
+                  BASKI,
+                  'arac-bina-giydirme',
+                  'Araç & Bina Giydirme',
+                  'Araç kaplama, cephe ve vitrin giydirme uygulamaları.',
+                ),
+              ],
+            },
+          ),
+          category(
+            P,
+            'organizasyon-fuar',
+            'Organizasyon & Fuar',
+            'Fuar standı, etkinlik alanı ve organizasyon baskıları.',
+          ),
+          category(
+            P,
+            'promosyon-taraftar-urunleri',
+            'Promosyon & Taraftar Ürünleri',
+            'Kulüp ve kurumlar için atkı, tekstil ve promosyon ürünleri.',
+            {
+              children: [
+                category(
+                  PROMO,
+                  'atki-sal',
+                  'Atkı & Şal',
+                  'Örme ve baskılı taraftar atkıları, saten şallar.',
+                ),
+                category(
+                  PROMO,
+                  'tekstil',
+                  'Tekstil (T-shirt, Şapka, Mont)',
+                  'Baskılı ve nakışlı tişört, şapka ve mont üretimi.',
+                ),
+                category(
+                  PROMO,
+                  'kurumsal-hediye',
+                  'Kurumsal Hediye (Kalem, USB, Mug…)',
+                  'Logolu kalem, USB, kupa ve diğer kurumsal hediyeler.',
+                ),
+              ],
+            },
+          ),
           {
-            id: 'case-study',
-            title: 'Case Study',
-            path: '/portfolio/case-study',
-            description: 'Seçilmiş layihənin ətraflı hekayəsi: problem, həll və nəticə.',
+            id: 'proje-detay',
+            title: 'Proje Detay (şablon)',
+            path: `${P}/proje/arena-dev-tribun-bayragi`,
+            description:
+              'Projeler tek bir şablonla girilir ve etiketlerine göre ilgili kategorilerde otomatik görünür.',
+            previewId: 'project-detail',
+            template: true,
           },
         ],
+      },
+      {
+        id: 'referanslar',
+        title: 'Referanslar',
+        path: '/referanslar',
+        description: 'Çalışılan kulüp, kurum ve markaların logoları ve müşteri yorumları.',
+        previewId: 'references',
       },
       {
         id: 'blog',
-        title: 'Blog',
+        title: 'Blog / Rehber',
         path: '/blog',
-        description: 'Xəbərlər, məqalələr və sektor üzrə faydalı məsləhətlər.',
+        description: 'Bayrak ölçüleri, malzeme seçimi ve baskı teknikleri üzerine rehber yazılar.',
         previewId: 'blog',
-        children: [
-          {
-            id: 'article',
-            title: 'Article',
-            path: '/blog/article',
-            description: 'Tək məqalə səhifəsi: oxunaqlı tipoqrafiya və paylaşım düymələri.',
-          },
-        ],
       },
       {
-        id: 'contact',
-        title: 'Contact',
-        path: '/contact',
-        description: 'Əlaqə forması, ofis ünvanı, xəritə və iş saatları.',
+        id: 'sss',
+        title: 'Sıkça Sorulan Sorular',
+        navLabel: 'SSS',
+        path: '/sss',
+        description: 'Sipariş, üretim süresi, teslimat ve ödeme hakkında sık sorulan sorular.',
+        previewId: 'faq',
+      },
+      {
+        id: 'iletisim',
+        title: 'İletişim',
+        path: '/iletisim',
+        description: 'Teklif formu, iletişim bilgileri, WhatsApp hattı ve konum.',
         previewId: 'contact',
       },
     ],
@@ -232,56 +456,63 @@ export const project: ProjectConfig = {
   pricing: {
     items: [
       {
-        title: 'Discovery & Strategy',
-        description: 'Brif, auditoriya və rəqib analizi, saytın strukturu və məzmun planı.',
+        title: 'Keşif & Strateji',
+        description:
+          'Brief, hedef kitle ve rakip analizi, site haritası ve portfolyo kategori yapısı.',
         price: 800,
       },
       {
-        title: 'UX/UI Design',
-        description: '10 səhifəyə qədər wireframe və tam vizual dizayn — desktop və mobil.',
+        title: 'UX/UI Tasarım',
+        description:
+          'Ana sayfa, kurumsal sayfalar, kategori ve proje detay şablonlarının masaüstü ve mobil tasarımı.',
         price: 2400,
       },
       {
-        title: 'Web Development',
-        description: 'Responsiv frontend, animasiyalar və sürət optimallaşdırması.',
+        title: 'Web Geliştirme',
+        description:
+          'Responsive arayüz, mega menü, animasyonlar, sabit “Teklif Al” butonu ve WhatsApp bağlantısı.',
         price: 3800,
       },
       {
-        title: 'CMS Integration',
-        description: 'Məzmunu kod bilmədən idarə etmək üçün rahat admin panel.',
+        title: 'Yönetim Paneli (CMS)',
+        description:
+          'Projeleri tek şablonla girip etiketlerine göre kategorilere otomatik dağıtan kolay yönetim paneli.',
         price: 1200,
       },
       {
-        title: 'Content & SEO Setup',
-        description: 'Mətnlərin yerləşdirilməsi, şəkillərin optimallaşdırılması, əsas SEO.',
+        title: 'İçerik & SEO Kurulumu',
+        description:
+          'Kategori sayfalarının SEO metinleri, meta etiketler, görsel optimizasyonu ve ilk proje girişleri.',
         price: 900,
       },
       {
-        title: 'Launch & Support',
-        description: 'Yayım, komanda üçün təlim və bir aylıq texniki dəstək.',
+        title: 'Yayın & Destek',
+        description: 'Yayına alma, ekip eğitimi ve bir aylık teknik destek.',
         price: 500,
       },
     ],
     discount: {
-      label: 'Early Approval',
-      description: 'Təklif etibarlılıq müddəti ərzində təsdiqləndikdə.',
+      label: 'Erken Onay',
+      description: 'Teklif geçerlilik süresi içinde onaylanırsa.',
       type: 'percent',
       value: 10,
     },
     included: [
-      'Bütün səhifələrin dizaynı və proqramlaşdırılması',
-      'Mobil və planşet uyğunluğu',
-      'CMS admin paneli və istifadə təlimi',
-      'SSL sertifikatı və əsas SEO ayarları',
-      '2 dizayn düzəliş mərhələsi',
-      '1 ay ödənişsiz texniki dəstək',
+      'Tüm sayfa şablonlarının tasarımı ve kodlanması',
+      'Mobil ve tablet uyumu',
+      'Yönetim paneli ve kullanım eğitimi',
+      'Teklif formu ve WhatsApp entegrasyonu',
+      'SSL sertifikası ve temel SEO ayarları',
+      '2 tasarım revizyon turu',
+      '1 ay ücretsiz teknik destek',
     ],
     excluded: [
-      'Domen və hostinq xərcləri (illik ödəniş)',
-      'Peşəkar foto və video çəkiliş',
-      'Ödənişli şriftlər və stok şəkillər',
-      'Reklam kampaniyaları (Google, Meta)',
-      'Razılaşdırılmış həcmdən əlavə səhifələr',
+      'Alan adı ve hosting giderleri (yıllık)',
+      'Profesyonel ürün ve proje fotoğraf çekimi',
+      'Ücretli yazı tipleri ve stok görseller',
+      'Reklam kampanyaları (Google, Meta)',
+      'Tüm proje arşivinin girilmesi (ilk 20 proje dahil)',
+      'Kapsam dışındaki ek sayfalar ve diller',
     ],
   },
 }

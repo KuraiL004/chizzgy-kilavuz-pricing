@@ -31,3 +31,18 @@ export function locatePage(pages: SitemapPage[], idOrPreviewId: string): Located
     walk(pages, (p) => p.id === idOrPreviewId) ?? walk(pages, (p) => p.previewId === idOrPreviewId)
   )
 }
+
+/** All ids of a page and its descendants. */
+export function subtreeIds(page: SitemapPage): string[] {
+  return [page.id, ...(page.children ?? []).flatMap(subtreeIds)]
+}
+
+/** Breadcrumb trail from the top level down to the page (inclusive). */
+export function pageTrail(pages: SitemapPage[], id: string): SitemapPage[] {
+  for (const page of pages) {
+    if (page.id === id) return [page]
+    const rest = pageTrail(page.children ?? [], id)
+    if (rest.length) return [page, ...rest]
+  }
+  return []
+}
