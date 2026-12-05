@@ -129,7 +129,7 @@ function About({ brand }: { brand: string }) {
           <Art index={5} className="aspect-[4/3] rounded-3xl" label="Üretim tesisi" />
           <div>
             <MiniEyebrow>Hikâyemiz</MiniEyebrow>
-            <MiniHeading>25 yıldır gökyüzünde</MiniHeading>
+            <MiniHeading>30 yıldır gökyüzünde</MiniHeading>
             <p className="mt-4 text-sm leading-relaxed text-preview-fg-muted">
               {brand} küçük bir bayrak atölyesi olarak başladı. Bugün kulüplere, kurumlara ve
               ajanslara bayrak, dijital baskı ve promosyon ürünlerinde uçtan uca hizmet veriyor.

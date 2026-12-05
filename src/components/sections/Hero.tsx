@@ -55,15 +55,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease }}
-          className="mt-8 inline-flex items-center rounded-xl border border-border-strong bg-surface/80 p-1.5 shadow-lg shadow-black/25 backdrop-blur-sm"
+          className="mt-8 inline-flex items-center gap-4 rounded-xl border border-border-strong bg-surface/80 px-4 py-2 shadow-lg shadow-black/25 backdrop-blur-sm"
         >
           <ClientLogo name={client.name} logo={client.logo} />
-          <span className="grid w-8 place-items-center text-subtle-foreground" aria-label="ve">
-            <X className="size-3.5" aria-hidden />
-          </span>
-          <span className="inline-flex h-10 items-center pr-4 pl-1">
-            <ChizzgyLogo className="h-[22px]" />
-          </span>
+          <X className="size-3.5 shrink-0 text-subtle-foreground" aria-label="ve" />
+          <ChizzgyLogo />
         </motion.div>
 
         <motion.div
