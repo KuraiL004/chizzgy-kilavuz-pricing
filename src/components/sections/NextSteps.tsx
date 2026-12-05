@@ -73,7 +73,7 @@ export function NextSteps() {
                 <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-full px-7 text-base shadow-[0_10px_40px_-10px_var(--brand)]"
+                    className="h-12 rounded-full bg-char-orange px-7 text-base text-white shadow-[0_10px_40px_-10px_var(--char-orange)] hover:bg-char-orange/85"
                   >
                     <a href={approveHref}>
                       Onayla &amp; Başla <ArrowRight />
@@ -101,7 +101,7 @@ export function NextSteps() {
                     key={step.title}
                     className="rounded-2xl border border-border bg-background/50 p-5 backdrop-blur"
                   >
-                    <span className="grid size-8 place-items-center rounded-full bg-brand font-display text-sm font-black text-brand-foreground">
+                    <span className="grid size-8 place-items-center rounded-full bg-char-orange font-display text-sm font-black text-white">
                       {i + 1}
                     </span>
                     <p className="mt-4 font-display text-lg font-bold">{step.title}</p>
