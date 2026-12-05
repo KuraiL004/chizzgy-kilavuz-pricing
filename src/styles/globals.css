@@ -173,8 +173,14 @@
     display: none;
   }
   /* Sections that never scrolled into view are still at their start state. */
-  [data-reveal] {
+  [data-reveal],
+  [data-draw] {
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* Phase maps print open, even if their panel is closed on screen. */
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
   }
 }

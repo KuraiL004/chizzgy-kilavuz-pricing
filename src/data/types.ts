@@ -49,25 +49,52 @@ export interface AgencyInfo {
   contactRole: string
 }
 
+/** One node on a phase map. */
+export interface Step {
+  /** 2–4 words shown under the node (at most two lines). */
+  label: string
+  /** Longer text shown on hover / tap; technical terms may stay here. */
+  detail?: string
+  /** A client approval meeting ("ara görüşme"). Drawn as a lime milestone. */
+  approval?: boolean
+  /** Column on the phase map (0-based). Defaults to the next free column. */
+  at?: number
+  /** Id used by `PhaseMap.links`. */
+  id?: string
+}
+
 /** A work package inside a phase, e.g. "Paket A: 2 Brandbook". */
 export interface WorkPackage {
-  /** Short code shown as a badge, e.g. "A". Omit for unlettered work (e.g. "Yayın işleri"). */
-  code?: string
+  /** Short code shown as a badge, e.g. "A". */
+  code: string
+  /** Lane name on the map; text in parentheses is dropped there. */
   title: string
   /**
    * Plain business name for the "Sizden beklenenler" checklist, e.g.
-   * "Marka kitapları". Only needed when the package has approval meetings.
+   * "Marka kitapları". Only needed when the package has approval steps.
    */
   plainTitle?: string
-  /**
-   * Ordered steps. Use " → " to chain sub-steps; a segment starting with
-   * "ara görüşme" is shown as an approval checkpoint. Write the checkpoint in
-   * plain language and keep the original term in parentheses — the
-   * checklist drops the parentheses: "ara görüşme: Görsel yön onayı (moodboard)".
-   */
-  steps: string[]
+  /** Ordered steps, drawn left to right on the package's lane. */
+  steps: Step[]
   /** Optional warning / dependency, e.g. "Brandbook onayı olmadan başlamaz." */
   note?: string
+}
+
+/** How a phase's packages are laid out as lanes. */
+export interface PhaseMap {
+  /**
+   * Lanes, top to bottom. Each lane lists package codes; more than one code
+   * means the later package continues on the same line (e.g. ['A', 'C']).
+   */
+  rows: string[][]
+  /** Two lanes that run side by side, marked with a bracket. */
+  parallel?: { codes: [string, string]; label: string }
+  /** A badge in front of a lane, e.g. a result carried over from the last phase. */
+  entry?: { code: string; label: string }
+  /** Lanes that do not start at the payment gate but are fed by a link. */
+  lateStart?: string[]
+  /** Dashed dependency arrows between steps (by `Step.id`). */
+  links?: { from: string; to: string; label: string }[]
 }
 
 /** A meeting or agreement that closes a phase. */
@@ -95,6 +122,8 @@ export interface Phase {
   /** The event that triggers the advance payment, e.g. "Sözleşme imzası". */
   startEvent: string
   packages: WorkPackage[]
+  /** Lane layout of the packages on the phase map. */
+  map: PhaseMap
   /** The meeting that closes the phase. */
   delivery: Milestone
   /** Extra agreements started at the end of the phase (e.g. monthly contract). */

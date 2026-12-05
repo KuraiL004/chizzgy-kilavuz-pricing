@@ -1,11 +1,12 @@
-import { Fragment, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { paymentSchedule, pricingSummary, project, type Phase } from '@/data/project'
-import type { WorkPackage } from '@/data/types'
+import { PhaseMap } from '@/components/roadmap/PhaseMap'
 import { formatCurrency, formatWeeks } from '@/lib/format'
 import { getTotalWeeks } from '@/lib/pricing'
+import { approvalsOf, laneName } from '@/lib/phaseMap'
 import { cn } from '@/lib/utils'
 
 /*
@@ -28,24 +29,6 @@ const totalWeeks = getTotalWeeks(phases)
 /** Highlighted in lime: the phase the client is in (or about to start). */
 const activeId = roadmap.activePhaseId ?? phases[0]?.id
 
-const CHECKPOINT = /^ara görüşme:\s*/i
-/** "Görsel yön onayı (moodboard)" → "Görsel yön onayı". */
-const plain = (s: string) => s.replace(/\s*\([^)]*\)/g, '').trim()
-
-/** Approval meetings of a phase, read from the "ara görüşme: …" step segments. */
-function approvalsOf(phase: Phase) {
-  return phase.packages.flatMap((pkg) =>
-    pkg.steps.flatMap((step) =>
-      step
-        .split(/\s*→\s*/)
-        .filter((part) => CHECKPOINT.test(part))
-        .map((part) => ({
-          text: plain(part.replace(CHECKPOINT, '')),
-          context: pkg.plainTitle ?? plain(pkg.title),
-        })),
-    ),
-  )
-}
 const approvalCount = phases.reduce((n, p) => n + approvalsOf(p).length, 0)
 
 function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
@@ -285,67 +268,15 @@ function YourPart() {
 
 /* ── 5. Detail layer (closed by default) ──────────────────────────────── */
 
-/** "a → b → ara görüşme: c" as a chain; checkpoints are set apart. */
-function Step({ text }: { text: string }) {
-  const parts = text.split(/\s*→\s*/)
-  return (
-    <span>
-      {parts.map((part, i) => (
-        <Fragment key={i}>
-          {i > 0 && (
-            <span className="px-1.5 text-subtle-foreground" aria-label="sonra">
-              →
-            </span>
-          )}
-          {CHECKPOINT.test(part) ? (
-            <span className="rounded-md bg-secondary px-1.5 py-0.5 font-medium">
-              {part.replace(CHECKPOINT, 'Ara görüşme: ')}
-            </span>
-          ) : (
-            part
-          )}
-        </Fragment>
-      ))}
-    </span>
-  )
-}
-
-function PackageCard({ pkg }: { pkg: WorkPackage }) {
-  return (
-    <article className="flex flex-col rounded-2xl border border-border bg-background/40 p-5">
-      <header>
-        {pkg.code && <Eyebrow>Paket {pkg.code}</Eyebrow>}
-        <h5 className="mt-1 font-display text-base leading-snug font-semibold">{pkg.title}</h5>
-      </header>
-      <ol className="mt-4 flex flex-col gap-2.5 text-sm leading-relaxed text-foreground/90">
-        {pkg.steps.map((step, i) => (
-          <li key={step} className="flex gap-3">
-            <span className="font-display text-xs leading-6 text-subtle-foreground tabular-nums">
-              {i + 1}.
-            </span>
-            <Step text={step} />
-          </li>
-        ))}
-      </ol>
-      {pkg.note && (
-        <p className="mt-4 border-t border-border pt-3 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Dikkat: </span>
-          {pkg.note}
-        </p>
-      )}
-    </article>
-  )
-}
-
 function PhaseDetail({ phase }: { phase: Phase }) {
   return (
-    <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70">
+    <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:break-before-page print:border-0 print:bg-transparent">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-7 [&::-webkit-details-marker]:hidden">
         <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
           <Eyebrow>{phase.label}</Eyebrow>
           <span className="font-display text-lg font-semibold">{phase.title}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground">
+        <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground print:hidden">
           <span className="group-open:hidden">Detayları gör</span>
           <span className="hidden group-open:inline">Gizle</span>
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
@@ -355,35 +286,22 @@ function PhaseDetail({ phase }: { phase: Phase }) {
       <div className="flex flex-col gap-8 border-t border-border p-5 sm:p-7">
         <p className="max-w-3xl leading-relaxed text-muted-foreground">{phase.description}</p>
 
-        <dl className="grid gap-4 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="text-subtle-foreground">Başlangıç koşulu</dt>
-            <dd className="mt-1 font-medium">{phase.gate}</dd>
-          </div>
-          <div>
-            <dt className="text-subtle-foreground">Kapanış</dt>
-            <dd className="mt-1 font-medium">
-              {phase.delivery.title}: {phase.delivery.text}
-            </dd>
-          </div>
-          {phase.followUps?.map((f) => (
-            <div key={f.title}>
-              <dt className="text-subtle-foreground">Sonrasında</dt>
-              <dd className="mt-1 font-medium">
-                {f.title}: {f.text}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <PhaseMap phase={phase} />
 
-        <div>
-          <Eyebrow className="mb-3">İş paketleri</Eyebrow>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {phase.packages.map((pkg) => (
-              <PackageCard key={pkg.title} pkg={pkg} />
-            ))}
-          </div>
-        </div>
+        {phase.packages.some((p) => p.note) && (
+          <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
+            {phase.packages
+              .filter((p) => p.note)
+              .map((p) => (
+                <li key={p.code}>
+                  <span className="font-medium text-foreground">
+                    Paket {p.code} · {laneName(p.title)}:
+                  </span>{' '}
+                  {p.note}
+                </li>
+              ))}
+          </ul>
+        )}
 
         <div className="max-w-2xl">
           <Eyebrow className="mb-3">Kalemler</Eyebrow>
@@ -413,7 +331,26 @@ function PhaseDetail({ phase }: { phase: Phase }) {
   )
 }
 
+/** Open every detail panel while printing, then restore what the reader had open. */
+function usePrintOpenDetails() {
+  useEffect(() => {
+    let closed: HTMLDetailsElement[] = []
+    const before = () => {
+      closed = [...document.querySelectorAll<HTMLDetailsElement>('#roadmap details:not([open])')]
+      closed.forEach((d) => (d.open = true))
+    }
+    const after = () => closed.forEach((d) => (d.open = false))
+    window.addEventListener('beforeprint', before)
+    window.addEventListener('afterprint', after)
+    return () => {
+      window.removeEventListener('beforeprint', before)
+      window.removeEventListener('afterprint', after)
+    }
+  }, [])
+}
+
 export function Roadmap() {
+  usePrintOpenDetails()
   return (
     <section id="roadmap" className="py-section print:break-before-page">
       <div className="container-page">
@@ -440,10 +377,10 @@ export function Roadmap() {
           <YourPart />
         </Reveal>
 
-        <Reveal className="mt-20 print:hidden">
+        <Reveal className="mt-20">
           <BlockHeading
             title="Detaylar"
-            lead="İş paketleri, adımlar ve kalemler. Teknik terimler parantez içinde."
+            lead="Her aşamanın haritası: hangi işler aynı anda yürür, onayınız nerede gerekir, ödemeler ne zaman. Düğümlerin üzerine gelince açıklama çıkar."
           />
           <div className="flex flex-col gap-3">
             {phases.map((phase) => (
