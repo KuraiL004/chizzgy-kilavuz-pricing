@@ -291,7 +291,7 @@ function YourPart() {
 function PhaseDetail({ phase }: { phase: Phase }) {
   return (
     <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:border-0 print:bg-transparent print:not-first:break-before-page">
-      <summary className="bg-pattern flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none [--pattern-opacity:0.03] focus-visible:ring-2 focus-visible:ring-ring sm:px-7 sm:py-6 print:py-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-7 sm:py-6 print:py-3 [&::-webkit-details-marker]:hidden">
         <span className="flex flex-col items-start gap-3 print:gap-2">
           <Pill color={phase.characters[0]}>{phase.label}</Pill>
           <BrandTitle

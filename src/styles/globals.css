@@ -128,10 +128,9 @@
 }
 
 /* Chizzgy blob pattern (public/brand/pattern.svg, from the brand files).
-   One small copy, centred at the top, fading out downwards and towards the
-   sides, so it never ends on a hard edge. The artwork does not tile, so it
-   is never repeated. Only behind headings, never behind tables.
-   Tune with --pattern-size and --pattern-opacity. */
+   Full-bleed width, used only at the top (hero) and bottom (closing band +
+   footer) of the page. No side feather — only fades vertically so there are
+   no hard horizontal edges. Tune with --pattern-opacity. */
 @utility bg-pattern {
   position: relative;
   isolation: isolate;
@@ -139,19 +138,28 @@
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: var(--pattern-size, 640px);
-    height: min(100%, calc(var(--pattern-size, 640px) * 0.5625));
-    translate: -50% 0;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: url('/brand/pattern.svg') top center / var(--pattern-size, 640px) auto no-repeat;
-    opacity: var(--pattern-opacity, 0.035);
-    mask-image:
-      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    mask-composite: intersect;
+    background: url('/brand/pattern.svg') top center / cover no-repeat;
+    opacity: var(--pattern-opacity, 0.04);
+    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+  }
+}
+
+@utility bg-pattern-bottom {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/brand/pattern.svg') bottom center / cover no-repeat;
+    opacity: var(--pattern-opacity, 0.04);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.55) 45%, #000 100%);
   }
 }
 

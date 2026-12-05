@@ -1,6 +1,5 @@
 import { ArrowRight, AtSign, CalendarClock, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { motion } from 'motion/react'
 import { BrandTitle, Pill } from '@/components/common/Brand'
 import { ChizzgyLogo } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
@@ -117,79 +116,59 @@ export function NextSteps() {
         </div>
       </section>
 
-      <ClosingBand />
+      <div className="bg-pattern-bottom [--pattern-opacity:0.04]">
+        <ClosingBand />
 
-      <footer className="border-t border-border py-12">
-        <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-xs">
-            <ChizzgyLogo className="h-8" />
-            <p className="mt-3 text-sm text-muted-foreground">{agency.tagline}</p>
-            <p className="mt-6 text-sm">
-              <span className="text-foreground">{agency.contactPerson}</span>
-              <span className="text-subtle-foreground"> · {agency.contactRole}</span>
-            </p>
+        <footer className="border-t border-border py-12">
+          <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-xs">
+              <ChizzgyLogo className="h-8" />
+              <p className="mt-3 text-sm text-muted-foreground">{agency.tagline}</p>
+              <p className="mt-6 text-sm">
+                <span className="text-foreground">{agency.contactPerson}</span>
+                <span className="text-subtle-foreground"> · {agency.contactRole}</span>
+              </p>
+            </div>
+            <ul className="grid gap-3 text-sm sm:grid-cols-2 md:gap-x-10">
+              {contacts.map(({ icon: Icon, label, href }) => (
+                <li key={label} className="flex items-center gap-3 text-muted-foreground">
+                  <Icon className="size-4 shrink-0" aria-hidden />
+                  {href ? (
+                    <a href={href} className="transition-colors hover:text-foreground">
+                      {label}
+                    </a>
+                  ) : (
+                    <span>{label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid gap-3 text-sm sm:grid-cols-2 md:gap-x-10">
-            {contacts.map(({ icon: Icon, label, href }) => (
-              <li key={label} className="flex items-center gap-3 text-muted-foreground">
-                <Icon className="size-4 shrink-0" aria-hidden />
-                {href ? (
-                  <a href={href} className="transition-colors hover:text-foreground">
-                    {label}
-                  </a>
-                ) : (
-                  <span>{label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="container-page mt-10 flex flex-col justify-between gap-2 text-xs text-subtle-foreground sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {agency.name}. {client.name} için hazırlanmıştır.
-          </p>
-          <p>Gizlidir — yalnızca {client.name} içindir.</p>
-        </div>
-      </footer>
+          <div className="container-page mt-10 flex flex-col justify-between gap-2 text-xs text-subtle-foreground sm:flex-row">
+            <p>
+              © {new Date().getFullYear()} {agency.name}. {client.name} için hazırlanmıştır.
+            </p>
+            <p>Gizlidir — yalnızca {client.name} içindir.</p>
+          </div>
+        </footer>
+      </div>
     </>
   )
 }
 
-/** Brand sign-off: the deck's closing line with the three green mascots. */
+/** Brand sign-off: the deck's closing line. */
 function ClosingBand() {
   return (
-    <section
-      aria-label="Chizzgy"
-      className="bg-pattern overflow-hidden py-16 [--pattern-opacity:0.04] md:py-24 print:hidden"
-    >
-      <div className="container-page flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
-        <div>
-          <img src="/brand/wordmark.svg" alt="Chizzgy" className="mx-auto h-6 w-auto md:mx-0" />
-          {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}
-          <BrandTitle
-            lang="en"
-            lines={['Good stories', 'start here.']}
-            className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
-          />
-        </div>
-        <div aria-hidden className="flex shrink-0 items-end gap-3 sm:gap-5">
-          {MASCOTS.map((src, i) => (
-            <motion.img
-              key={src}
-              src={src}
-              alt=""
-              draggable={false}
-              className="h-20 w-auto select-none sm:h-28"
-              whileInView={{ y: [0, -10, 0] }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: 'easeOut' }}
-              whileHover={{ rotate: [0, -4, 4, -2, 0], transition: { duration: 0.6 } }}
-            />
-          ))}
-        </div>
+    <section aria-label="Chizzgy" className="overflow-hidden py-16 md:py-24 print:hidden">
+      <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
+        <img src="/brand/wordmark.svg" alt="Chizzgy" className="h-6 w-auto" />
+        {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}
+        <BrandTitle
+          lang="en"
+          lines={['Good stories', 'start here.']}
+          className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
+        />
       </div>
     </section>
   )
 }
-
-const MASCOTS = ['/brand/mascot-1.webp', '/brand/mascot-2.webp', '/brand/mascot-3.webp']

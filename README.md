@@ -67,13 +67,12 @@ The client logo lives in `public/logos/kilavuz.png` (with the white background r
 
 The page follows the Chizzgy brand file ("Chizzgy - edited for web.pdf"). The artwork in `public/brand/` was extracted from that file unchanged. Do not redraw, recolor or stretch it.
 
-| File                       | What it is                                                                        |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| `char-*.webp`              | Full-body characters (pink, purple, blue, orange, green)                          |
-| `avatar-*.webp`            | Head stickers, used at the start of each roadmap lane                             |
-| `mascot-1..3.webp`         | The three green mascots in the closing band                                       |
-| `pattern.svg`              | Blob pattern, used only in the hero, the phase header strips and the closing band |
-| `mark.svg`, `wordmark.svg` | White Chizzgy logo                                                                |
+| File                       | What it is                                                              |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `char-*.webp`              | Full-body characters (pink, purple, blue, orange, green)                |
+| `avatar-*.webp`            | Head stickers, used at the start of each roadmap lane                   |
+| `pattern.svg`              | Blob pattern, used only at the top (hero) and bottom (closing + footer) |
+| `mark.svg`, `wordmark.svg` | White Chizzgy logo                                                      |
 
 Each character stands for one kind of work. Set it with `character` on every work package and `characters` on every phase:
 
@@ -97,7 +96,7 @@ Colors come from the characters:
 - Each phase uses the color of its first character for its number, heading, amounts and pills.
 - Lime is kept for the total, approvals, payments and the closing band.
 
-The pattern is a single small copy (`--pattern-size`, default 640px) that fades out downward and toward the sides. The artwork does not tile, so it is never repeated. Characters are hidden in print.
+The pattern spans the full width at the top (hero, fading downward) and bottom (closing band and footer, fading in from the top) with vertical feathering only. Characters are hidden in print.
 
 ## Add a new preview page
 
