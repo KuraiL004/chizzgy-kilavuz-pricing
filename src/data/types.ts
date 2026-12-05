@@ -41,9 +41,12 @@ export interface AgencyInfo {
   tagline: string
   email: string
   phone: string
+  whatsapp?: string
   website: string
   address: string
+  addressUrl?: string
   instagram?: string
+  linkedin?: string
   /** Person signing the proposal. */
   contactPerson: string
   contactRole: string

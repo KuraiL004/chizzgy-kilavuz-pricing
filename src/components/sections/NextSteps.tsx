@@ -1,10 +1,39 @@
-import { ArrowRight, AtSign, CalendarClock, Globe, Mail, MapPin, Phone } from 'lucide-react'
+import {
+  ArrowRight,
+  AtSign,
+  CalendarClock,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BrandTitle, Pill } from '@/components/common/Brand'
 import { ChizzgyLogo, ChizzgyWordmark } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
 import { formatCurrency, formatDate } from '@/lib/format'
+import { cn } from '@/lib/utils'
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  )
+}
 
 const { client, agency } = project
 
@@ -41,13 +70,41 @@ export function NextSteps() {
     `Merhaba ${agency.name},\n\n${client.name} olarak "${client.projectName}" teklifini onaylıyoruz. Sonraki adımları konuşalım.\n\nSaygılarımızla,`,
   )}`
   const phoneHref = `tel:${agency.phone.replace(/[^\d+]/g, '')}`
+  const whatsappHref = agency.whatsapp
+    ? `https://wa.me/${agency.whatsapp.replace(/[^\d]/g, '')}`
+    : undefined
+  const instagramHref = agency.instagram
+    ? `https://www.instagram.com/${agency.instagram.replace(/^@/, '')}/`
+    : undefined
+  const linkedinLabel = agency.linkedin?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
   const contacts = [
-    { icon: Mail, label: agency.email, href: `mailto:${agency.email}` },
-    { icon: Phone, label: agency.phone, href: phoneHref },
-    { icon: Globe, label: agency.website, href: `https://${agency.website}` },
-    ...(agency.instagram ? [{ icon: AtSign, label: agency.instagram, href: undefined }] : []),
-    { icon: MapPin, label: agency.address, href: undefined },
+    { icon: Mail, label: agency.email, href: `mailto:${agency.email}`, external: false },
+    { icon: Phone, label: agency.phone, href: phoneHref, external: false },
+    { icon: Globe, label: agency.website, href: `https://${agency.website}`, external: true },
+    ...(agency.whatsapp && whatsappHref
+      ? [
+          {
+            icon: MessageCircle,
+            label: `${agency.whatsapp} (WhatsApp)`,
+            href: whatsappHref,
+            external: true,
+          },
+        ]
+      : []),
+    ...(agency.instagram && instagramHref
+      ? [{ icon: AtSign, label: agency.instagram, href: instagramHref, external: true }]
+      : []),
+    ...(agency.linkedin && linkedinLabel
+      ? [{ icon: LinkedinIcon, label: linkedinLabel, href: agency.linkedin, external: true }]
+      : []),
+    {
+      icon: MapPin,
+      label: agency.address,
+      href: agency.addressUrl,
+      external: Boolean(agency.addressUrl),
+      fullWidth: true,
+    },
   ]
 
   return (
@@ -130,11 +187,22 @@ export function NextSteps() {
               </p>
             </div>
             <ul className="grid gap-3 text-sm sm:grid-cols-2 md:gap-x-10">
-              {contacts.map(({ icon: Icon, label, href }) => (
-                <li key={label} className="flex items-center gap-3 text-muted-foreground">
+              {contacts.map(({ icon: Icon, label, href, external, fullWidth }) => (
+                <li
+                  key={label}
+                  className={cn(
+                    'flex items-center gap-3 text-muted-foreground',
+                    fullWidth && 'sm:col-span-2',
+                  )}
+                >
                   <Icon className="size-4 shrink-0" aria-hidden />
                   {href ? (
-                    <a href={href} className="transition-colors hover:text-foreground">
+                    <a
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      className="transition-colors hover:text-foreground"
+                    >
                       {label}
                     </a>
                   ) : (
