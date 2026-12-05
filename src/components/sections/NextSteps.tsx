@@ -231,7 +231,7 @@ function ClosingBand() {
       <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
         <ChizzgyWordmark className="text-2xl" />
         <BrandTitle
-          lines={['İyi hikâyeler', 'burada başlar.']}
+          lines={['Her proje', 'bir CHIZZGY ile başlar.']}
           className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
         />
       </div>
