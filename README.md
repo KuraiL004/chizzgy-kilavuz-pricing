@@ -61,33 +61,33 @@ Every color, radius, spacing value and font is a CSS variable in **`src/styles/t
 
 Fonts are self-hosted through `@fontsource-variable` (no CDN). Archivo (headings) and Inter (body) include every Turkish letter (ç, ğ, ı, İ, ö, ş, ü). Archivo stands in for the Chizzgy display face, Halyard Display, which is licensed and not bundled. To switch to Halyard, add its webfont files and change the one `--font-family-display` line in `tokens.css`. `index.html` sets `lang="tr"`, so uppercase labels render `i` as `İ`.
 
-Logos live in `public/logos/`: `chizzgy-mark.png` is a transparent mask (coloured with CSS, so it follows the tokens) and `kilavuz.png` is the client logo with the white background removed. `public/favicon.png` is the Chizzgy mark.
+The client logo lives in `public/logos/kilavuz.png` (with the white background removed). The Chizzgy mark and wordmark live in `public/brand/`, and `public/favicon.svg` is the vector Chizzgy mark.
 
 ### Chizzgy brand
 
 The page follows the Chizzgy brand file ("Chizzgy - edited for web.pdf"). The artwork in `public/brand/` was extracted from that file unchanged. Do not redraw, recolor or stretch it.
 
-| File | What it is |
-| --- | --- |
-| `char-*.webp` | Full-body characters (pink, purple, blue, orange, green) |
-| `avatar-*.webp` | Head stickers, used at the start of each roadmap lane |
-| `mascot-1..3.webp` | The three green mascots in the closing band |
-| `pattern.svg` | Blob pattern, used only in the hero, the phase header strips and the closing band |
-| `mark.svg`, `wordmark.svg` | White Chizzgy logo |
+| File                       | What it is                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| `char-*.webp`              | Full-body characters (pink, purple, blue, orange, green)                          |
+| `avatar-*.webp`            | Head stickers, used at the start of each roadmap lane                             |
+| `mascot-1..3.webp`         | The three green mascots in the closing band                                       |
+| `pattern.svg`              | Blob pattern, used only in the hero, the phase header strips and the closing band |
+| `mark.svg`, `wordmark.svg` | White Chizzgy logo                                                                |
 
 Each character stands for one kind of work. Set it with `character` on every work package and `characters` on every phase:
 
-| Character | Work |
-| --- | --- |
-| pink | Design (brandbook, UI/UX) |
-| purple | Strategy |
-| blue | Web and technical (sitemap, backend, launch) |
-| orange | Production (videos, shoots, monthly content) |
-| green | Growth (SEO, GEO, AIO, monthly contract) |
+| Character | Work                                         |
+| --------- | -------------------------------------------- |
+| pink      | Design (brandbook, UI/UX)                    |
+| purple    | Strategy                                     |
+| blue      | Web and technical (sitemap, backend, launch) |
+| orange    | Production (videos, shoots, monthly content) |
+| green     | Growth (SEO, GEO, AIO, monthly contract)     |
 
 Building blocks live in `src/components/common/Brand.tsx`:
 
-- `BrandTitle` is the two-line heading: line 1 white, line 2 lime. Each phase sets its two lines in `headline`.
+- `BrandTitle` is the two-line heading: line 1 white, line 2 in a character accent (lime by default). Each phase sets its two lines in `headline`.
 - `Pill` is the small rounded label.
 - `Figure` and `Avatar` show the characters.
 

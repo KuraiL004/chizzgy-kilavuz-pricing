@@ -6,7 +6,7 @@ import { Reveal } from './Reveal'
 interface SectionHeadingProps {
   index: string
   eyebrow: string
-  /** Two lines: line 1 white, line 2 lime and ending with a period. */
+  /** Two lines: line 1 white, line 2 accented (default lime) and ending with a period. */
   title: [string, string]
   /** Character colour for the second title line and the number pill. */
   accent?: Character
