@@ -116,7 +116,7 @@ export function NextSteps() {
         </div>
       </section>
 
-      <div className="bg-pattern-bottom [--pattern-opacity:0.04]">
+      <div className="bg-pattern-bottom">
         <ClosingBand />
 
         <footer className="border-t border-border py-12">

@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="bg-pattern relative overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 [--pattern-opacity:0.035] md:pt-[calc(var(--header-height)+5rem)] md:pb-28"
+      className="bg-pattern relative overflow-hidden pt-[calc(var(--header-height)+3rem)] pb-20 md:pt-[calc(var(--header-height)+5rem)] md:pb-28"
     >
       <div className="container-page">
         <motion.div

@@ -129,8 +129,8 @@
 
 /* Chizzgy blob pattern (public/brand/pattern.svg, from the brand files).
    Full-bleed width, used only at the top (hero) and bottom (closing band +
-   footer) of the page. No side feather — only fades vertically so there are
-   no hard horizontal edges. Tune with --pattern-opacity. */
+   footer) of the page. No side feather — only a long, eased vertical fade so
+   no transition line is visible. Tune with --pattern-opacity. */
 @utility bg-pattern {
   position: relative;
   isolation: isolate;
@@ -142,8 +142,15 @@
     z-index: -1;
     pointer-events: none;
     background: url('/brand/pattern.svg') top center / cover no-repeat;
-    opacity: var(--pattern-opacity, 0.04);
-    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+    opacity: var(--pattern-opacity, 0.02);
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      rgb(0 0 0 / 0.72) 22%,
+      rgb(0 0 0 / 0.35) 48%,
+      rgb(0 0 0 / 0.1) 74%,
+      transparent 95%
+    );
   }
 }
 
@@ -158,8 +165,15 @@
     z-index: -1;
     pointer-events: none;
     background: url('/brand/pattern.svg') bottom center / cover no-repeat;
-    opacity: var(--pattern-opacity, 0.04);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.55) 45%, #000 100%);
+    opacity: var(--pattern-opacity, 0.02);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 5%,
+      rgb(0 0 0 / 0.08) 26%,
+      rgb(0 0 0 / 0.28) 50%,
+      rgb(0 0 0 / 0.65) 76%,
+      #000 100%
+    );
   }
 }
 
