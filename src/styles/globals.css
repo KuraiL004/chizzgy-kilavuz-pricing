@@ -5,6 +5,14 @@
 @import '@fontsource-variable/inter';
 @import './tokens.css';
 
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('/fonts/Coolvetica-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* The proposal is dark-only; the `dark` variant is kept for shadcn/ui primitives. */
 @custom-variant dark (&:where(.dark, .dark *));
 

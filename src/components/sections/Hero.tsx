@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import { ArrowDownRight, CalendarDays, Clock, LayoutGrid, Wallet, X } from 'lucide-react'
+import { ArrowDownRight, Clock, LayoutGrid, Wallet, X } from 'lucide-react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
 import { ChizzgyLogo, ClientLogo } from '@/components/common/Logo'
 import { pricingSummary, project } from '@/data/project'
-import { formatCurrency, formatDate, formatWeeks } from '@/lib/format'
+import { formatCurrency, formatWeeks } from '@/lib/format'
 import { countPages, getTotalWeeks } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
 import { cn } from '@/lib/utils'
@@ -45,10 +45,6 @@ export function Hero() {
           className="flex flex-wrap items-center gap-3"
         >
           <Pill tone="light">Proje teklifi</Pill>
-          <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            <CalendarDays className="size-4" aria-hidden />
-            {formatDate(client.date)}
-          </span>
         </motion.div>
 
         <motion.div

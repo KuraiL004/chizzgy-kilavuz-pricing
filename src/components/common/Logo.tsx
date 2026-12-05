@@ -6,8 +6,9 @@ import { cn } from '@/lib/utils'
 export function ChizzgyWordmark({ className }: { className?: string }) {
   return (
     <span
+      style={{ fontFamily: "'Coolvetica', sans-serif", letterSpacing: '0.12em' }}
       className={cn(
-        "font-['Coolvetica',sans-serif] text-[22px] leading-none font-normal tracking-[0.04em] text-foreground select-none",
+        'text-[22px] leading-none font-normal text-foreground select-none',
         className,
       )}
     >
