@@ -1,0 +1,68 @@
+/*
+ * Design tokens — the single place to re-skin the proposal for a client.
+ * Change these values; every component reads them through Tailwind
+ * utilities (bg-background, text-brand, font-display, rounded-xl …).
+ */
+:root {
+  /* ── Brand palette ─────────────────────────────── */
+  --brand-navy-950: #070b16;
+  --brand-navy-900: #0b1120;
+  --brand-navy-850: #0e1628;
+  --brand-navy-800: #111a2e;
+  --brand-navy-700: #1a2540;
+  --brand-navy-600: #263252;
+  --brand-lime: #c6f432;
+  --brand-lime-soft: #d9f97a;
+  --brand-offwhite: #f2f4ee;
+  --brand-slate: #8b96ab;
+  --brand-slate-dark: #5b6780;
+  --brand-danger: #ff6b6b;
+
+  /* ── Semantic colors (consumed by shadcn/ui + sections) ── */
+  --background: var(--brand-navy-900);
+  --foreground: var(--brand-offwhite);
+  --surface: var(--brand-navy-850);
+  --surface-raised: var(--brand-navy-800);
+  --card: var(--brand-navy-850);
+  --card-foreground: var(--brand-offwhite);
+  --popover: var(--brand-navy-800);
+  --popover-foreground: var(--brand-offwhite);
+  --primary: var(--brand-lime);
+  --primary-foreground: var(--brand-navy-950);
+  --secondary: var(--brand-navy-700);
+  --secondary-foreground: var(--brand-offwhite);
+  --muted: var(--brand-navy-800);
+  --muted-foreground: var(--brand-slate);
+  --subtle-foreground: var(--brand-slate-dark);
+  --accent: var(--brand-navy-700);
+  --accent-foreground: var(--brand-offwhite);
+  --brand: var(--brand-lime);
+  --brand-foreground: var(--brand-navy-950);
+  --destructive: var(--brand-danger);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: var(--brand-lime);
+  --glow: rgb(198 244 50 / 0.16);
+
+  /* ── Preview mini-site palette (the client's future site) ── */
+  --preview-bg: #fafaf7;
+  --preview-surface: #ffffff;
+  --preview-muted: #f0f1ec;
+  --preview-fg: #12172a;
+  --preview-fg-muted: #5f6678;
+  --preview-border: #e3e5dd;
+  --preview-accent: #c6f432;
+  --preview-accent-fg: #0b1120;
+  --preview-dark: #0b1120;
+
+  /* ── Typography ─────────────────────────────────── */
+  --font-family-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Shape & spacing ────────────────────────────── */
+  --radius: 0.875rem;
+  --container-max: 76rem;
+  --section-space: clamp(5rem, 10vw, 9rem);
+  --header-height: 4rem;
+}
