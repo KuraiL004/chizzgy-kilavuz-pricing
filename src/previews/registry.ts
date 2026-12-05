@@ -17,7 +17,7 @@ import type { PreviewProps } from './types'
  * To add a page type: create `pages/MyPreview.tsx`, add its id to `PreviewId`
  * in `src/data/types.ts`, then register it here.
  */
-export const PREVIEWS: Record<PreviewId, ComponentType<PreviewProps>> = {
+const PREVIEWS: Record<PreviewId, ComponentType<PreviewProps>> = {
   home: HomePreview,
   corporate: CorporatePreview,
   portfolio: PortfolioPreview,
@@ -29,7 +29,7 @@ export const PREVIEWS: Record<PreviewId, ComponentType<PreviewProps>> = {
   contact: ContactPreview,
 }
 
-export function getPreviewComponent(page: SitemapPage): ComponentType<PreviewProps> {
+function getPreviewComponent(page: SitemapPage): ComponentType<PreviewProps> {
   return (page.previewId && PREVIEWS[page.previewId]) || GenericPreview
 }
 

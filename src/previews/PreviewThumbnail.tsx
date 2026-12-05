@@ -1,6 +1,6 @@
 import { useElementWidth } from '@/hooks/useElementWidth'
 import { cn } from '@/lib/utils'
-import { SitePreview } from './SitePreview'
+import { LazySitePreview } from './LazySitePreview'
 
 const BASE_WIDTH = 1280
 const BASE_HEIGHT = 800
@@ -23,7 +23,7 @@ export function PreviewThumbnail({ pageId, className }: { pageId: string; classN
           className="@container pointer-events-none absolute top-0 left-0 origin-top-left overflow-hidden select-none"
           style={{ width: BASE_WIDTH, height: BASE_HEIGHT, transform: `scale(${scale})` }}
         >
-          <SitePreview
+          <LazySitePreview
             pageId={pageId}
             navigate={noop}
             interactive={false}

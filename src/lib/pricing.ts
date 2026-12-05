@@ -2,7 +2,7 @@ import type { PaymentInstallment, Phase, PricingSummary, Sitemap, SitemapPage } 
 
 const roundMoney = (n: number) => Math.round(n * 100) / 100
 
-export function getPhaseTotal(phase: Phase): number {
+function getPhaseTotal(phase: Phase): number {
   return roundMoney(phase.payments.reduce((sum, item) => sum + item.price, 0))
 }
 
@@ -40,7 +40,6 @@ export function getPaymentSchedule(phases: Phase[]): PaymentInstallment[] {
       out.push({
         phaseId: phase.id,
         phaseLabel: phase.label,
-        phaseTitle: phase.title,
         ...part,
         index: out.length + 1,
       })

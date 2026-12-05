@@ -3,7 +3,7 @@ import type { SitemapPage } from '@/data/types'
 import { locatePage, pageTrail } from '@/lib/sitemap'
 
 /** Sitemap pages, so mockups can build menus and links from project.ts. */
-export const sitePages = project.sitemap.pages
+const sitePages = project.sitemap.pages
 
 /** Page by id or previewId. */
 export function findPage(idOrPreviewId: string): SitemapPage | undefined {

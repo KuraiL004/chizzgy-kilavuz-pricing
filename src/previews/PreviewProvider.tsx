@@ -17,7 +17,7 @@ import { locatePage } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 import { BrowserFrame, type Viewport } from './BrowserFrame'
 import { PreviewContext } from './preview-context'
-import { SitePreview } from './SitePreview'
+import { LazySitePreview } from './LazySitePreview'
 
 interface History {
   stack: string[]
@@ -185,7 +185,7 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
                     transition={{ duration: 0.18 }}
                     className="min-h-full"
                   >
-                    <SitePreview pageId={currentId} navigate={navigate} instanceId="dialog" />
+                    <LazySitePreview pageId={currentId} navigate={navigate} instanceId="dialog" />
                   </motion.div>
                 </AnimatePresence>
               )}

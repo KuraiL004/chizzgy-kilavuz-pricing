@@ -110,12 +110,10 @@
   }
 }
 
-@layer components {
-  /* Subtle film grain, layered over the page background. */
-  .bg-grain {
-    position: relative;
-  }
-  .bg-grain::before {
+/* Subtle film grain, layered over the page background. Hidden in print. */
+@utility bg-grain {
+  position: relative;
+  &::before {
     content: '';
     position: fixed;
     inset: 0;
@@ -124,26 +122,22 @@
     opacity: 0.06;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    @media print {
+      display: none;
+    }
   }
-  .glow-brand {
-    background: radial-gradient(closest-side, var(--glow), transparent);
-  }
-  .text-gradient-brand {
-    background: linear-gradient(100deg, var(--brand-offwhite) 10%, var(--brand-lime) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  /* Chizzgy blob pattern (public/brand/pattern.svg, from the brand files).
-     One small copy, centred at the top, fading out downwards and towards the
-     sides, so it never ends on a hard edge. The artwork does not tile, so it
-     is never repeated. Only behind headings, never behind tables. */
-  .bg-pattern {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-  .bg-pattern::before {
+}
+
+/* Chizzgy blob pattern (public/brand/pattern.svg, from the brand files).
+   One small copy, centred at the top, fading out downwards and towards the
+   sides, so it never ends on a hard edge. The artwork does not tile, so it
+   is never repeated. Only behind headings, never behind tables.
+   Tune with --pattern-size and --pattern-opacity. */
+@utility bg-pattern {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  &::before {
     content: '';
     position: absolute;
     top: 0;
@@ -159,12 +153,6 @@
       linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%),
       linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
     mask-composite: intersect;
-  }
-  .grid-lines {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
   }
 }
 
@@ -185,7 +173,7 @@
 /*
  * Print / PDF: A4 landscape, dark identity kept. The roadmap overview
  * (summary + three phases) fits on one page; payments and "Sizden
- * beklenenler" on the next. The detail panels are left out.
+ * beklenenler" on the next; then one page per phase with its map open.
  */
 @media print {
   @page {
@@ -200,9 +188,6 @@
     scroll-behavior: auto;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-  .bg-grain::before {
-    display: none;
   }
   /* Sections that never scrolled into view are still at their start state. */
   [data-reveal],

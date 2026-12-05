@@ -10,7 +10,6 @@
   --brand-ink-850: #0e1318;
   --brand-ink-800: #131920;
   --brand-ink-700: #1b222b;
-  --brand-ink-600: #262e38;
   --brand-olive: #191c10; /* alternate section background */
   --brand-lime: #b4df41;
   --brand-offwhite: #f4f5f0;
@@ -50,7 +49,6 @@
   --border-strong: rgb(255 255 255 / 0.16);
   --input: rgb(255 255 255 / 0.12);
   --ring: var(--brand-lime);
-  --glow: rgb(180 223 65 / 0.14);
 
   /* ── Preview mini-site palette (the client's future site) ── */
   --preview-bg: #fafaf7;

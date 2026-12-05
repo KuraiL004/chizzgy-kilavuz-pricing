@@ -225,7 +225,6 @@ export interface PricingSummary {
 export interface PaymentInstallment {
   phaseId: string
   phaseLabel: string
-  phaseTitle: string
   kind: 'advance' | 'delivery'
   /** Share of the phase total. */
   percent: number

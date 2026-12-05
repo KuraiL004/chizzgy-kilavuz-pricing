@@ -6,5 +6,3 @@ export const SECTIONS = [
   { id: 'investment', label: 'Yatırım' },
   { id: 'next-steps', label: 'Sonraki Adımlar' },
 ] as const
-
-export type SectionId = (typeof SECTIONS)[number]['id']

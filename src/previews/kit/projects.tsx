@@ -113,7 +113,7 @@ function Lightbox({
   )
 }
 
-export function ProjectCard({ project, onOpen }: { project: SampleProject; onOpen: () => void }) {
+function ProjectCard({ project, onOpen }: { project: SampleProject; onOpen: () => void }) {
   return (
     <button
       type="button"
