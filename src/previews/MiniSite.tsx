@@ -140,7 +140,11 @@ export function MiniSite({ brand, pages, activeTopId, navigate, children }: Mini
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
             {pages.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => go(p.id)} className="hover:text-preview-accent">
+                <button
+                  type="button"
+                  onClick={() => go(p.id)}
+                  className="hover:text-preview-accent"
+                >
                   {p.title}
                 </button>
               </li>

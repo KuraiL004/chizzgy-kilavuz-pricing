@@ -108,7 +108,9 @@ export function MiniPageHeader({
                   onClick={() => onCrumb(c.pageId!)}
                   className={cn(
                     'underline-offset-4 hover:underline',
-                    dark ? 'text-white/60 hover:text-white' : 'text-preview-fg-muted hover:text-preview-fg',
+                    dark
+                      ? 'text-white/60 hover:text-white'
+                      : 'text-preview-fg-muted hover:text-preview-fg',
                   )}
                 >
                   {c.label}

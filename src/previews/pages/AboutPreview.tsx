@@ -6,17 +6,49 @@ import { MiniButton, MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } fro
 import type { PreviewProps } from '../types'
 
 const values = [
-  { title: 'Clarity', text: 'Mürəkkəb məsələləri sadə və aydın dildə izah edirik.', icon: Lightbulb },
-  { title: 'Integrity', text: 'Hər tövsiyəmiz dürüstlüyə və şəffaflığa əsaslanır.', icon: HeartHandshake },
+  {
+    title: 'Clarity',
+    text: 'Mürəkkəb məsələləri sadə və aydın dildə izah edirik.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Integrity',
+    text: 'Hər tövsiyəmiz dürüstlüyə və şəffaflığa əsaslanır.',
+    icon: HeartHandshake,
+  },
   { title: 'Focus', text: 'Diqqətimiz həmişə sizin biznes nəticələrinizdədir.', icon: Target },
-  { title: 'Excellence', text: 'Hər layihədə yüksək keyfiyyət standartı tətbiq edirik.', icon: Award },
+  {
+    title: 'Excellence',
+    text: 'Hər layihədə yüksək keyfiyyət standartı tətbiq edirik.',
+    icon: Award,
+  },
 ]
 
 const team = [
-  { name: 'Elvin Hüseynov', role: 'Managing Partner', art: 0, bio: '15 il strateji konsaltinq təcrübəsi, 80-dən çox layihəyə rəhbərlik.' },
-  { name: 'Nigar Quliyeva', role: 'Head of Finance', art: 3, bio: 'ACCA sertifikatlı maliyyə məsləhətçisi, bank sektorunda 10 il.' },
-  { name: 'Tural Abbasov', role: 'Strategy Lead', art: 2, bio: 'Bazar araşdırmaları və rəqəmsal transformasiya üzrə ekspert.' },
-  { name: 'Aysel Kərimova', role: 'Training Director', art: 4, bio: 'Liderlik təlimləri və korporativ inkişaf proqramlarının müəllifi.' },
+  {
+    name: 'Elvin Hüseynov',
+    role: 'Managing Partner',
+    art: 0,
+    bio: '15 il strateji konsaltinq təcrübəsi, 80-dən çox layihəyə rəhbərlik.',
+  },
+  {
+    name: 'Nigar Quliyeva',
+    role: 'Head of Finance',
+    art: 3,
+    bio: 'ACCA sertifikatlı maliyyə məsləhətçisi, bank sektorunda 10 il.',
+  },
+  {
+    name: 'Tural Abbasov',
+    role: 'Strategy Lead',
+    art: 2,
+    bio: 'Bazar araşdırmaları və rəqəmsal transformasiya üzrə ekspert.',
+  },
+  {
+    name: 'Aysel Kərimova',
+    role: 'Training Director',
+    art: 4,
+    bio: 'Liderlik təlimləri və korporativ inkişaf proqramlarının müəllifi.',
+  },
 ]
 
 const milestones = [
@@ -40,7 +72,10 @@ function TeamGrid() {
             onClick={() => setOpen(isOpen ? null : m.name)}
             className="group relative overflow-hidden rounded-2xl text-left"
           >
-            <Art index={m.art} className="aspect-[3/4] transition-transform duration-500 group-hover:scale-105" />
+            <Art
+              index={m.art}
+              className="aspect-[3/4] transition-transform duration-500 group-hover:scale-105"
+            />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-preview-dark/90 to-transparent p-3 pt-10 text-white">
               <p className="font-display text-sm font-semibold @3xl:text-base">{m.name}</p>
               <p className="text-xs text-white/70">{m.role}</p>
@@ -149,7 +184,9 @@ export function AboutPreview({ page, parent, navigate, brand }: PreviewProps) {
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-preview-dark p-8 text-white @3xl:flex-row @3xl:items-center">
             <div>
               <h3 className="font-display text-2xl font-semibold">Meet the people</h3>
-              <p className="mt-1 text-sm text-white/60">Komandamızın üzvləri ilə yaxından tanış olun.</p>
+              <p className="mt-1 text-sm text-white/60">
+                Komandamızın üzvləri ilə yaxından tanış olun.
+              </p>
             </div>
             <MiniButton onClick={() => navigate('team')}>
               Our team <ArrowRight />

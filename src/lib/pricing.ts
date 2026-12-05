@@ -52,7 +52,9 @@ export function getTotalWeeks(phases: Phase[]): number {
 }
 
 /** Week ranges per phase, e.g. Discovery → { start: 1, end: 2 }. */
-export function getPhaseWeekRanges(phases: Phase[]): Record<string, { start: number; end: number }> {
+export function getPhaseWeekRanges(
+  phases: Phase[],
+): Record<string, { start: number; end: number }> {
   let cursor = 1
   const ranges: Record<string, { start: number; end: number }> = {}
   for (const phase of phases) {

@@ -101,9 +101,7 @@ export function Header() {
                     className="flex items-center justify-between rounded-lg px-3 py-3 font-display text-lg hover:bg-secondary"
                   >
                     {section.label}
-                    <span className="text-xs text-subtle-foreground tabular-nums">
-                      0{i + 2}
-                    </span>
+                    <span className="text-xs text-subtle-foreground tabular-nums">0{i + 2}</span>
                   </a>
                 </li>
               ))}

@@ -1,0 +1,160 @@
+import { ArrowRight, AtSign, CalendarClock, Globe, Mail, MapPin, Phone } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ChizzgyLogo } from '@/components/common/Logo'
+import { Reveal } from '@/components/common/Reveal'
+import { paymentSchedule, project } from '@/data/project'
+import { formatCurrency, formatDate } from '@/lib/format'
+
+const { client, agency } = project
+
+function daysUntil(iso: string): number {
+  const [y, m, d] = iso.split('-').map(Number)
+  const end = new Date(y, m - 1, d, 23, 59, 59)
+  return Math.ceil((end.getTime() - Date.now()) / 86_400_000)
+}
+
+const first = paymentSchedule[0]
+
+const steps = [
+  {
+    title: 'Approve the proposal',
+    text: 'Təklifi təsdiqləyin və ya suallarınızı bizə yazın.',
+  },
+  {
+    title: 'Sign & first payment',
+    text: first
+      ? `Müqavilə imzalanır və ${first.percent}% avans (${formatCurrency(first.amount, client.currency)}) ödənilir.`
+      : 'Müqavilə imzalanır.',
+  },
+  {
+    title: 'Kick-off meeting',
+    text: 'İlk görüşdə komandalar tanış olur və Discovery mərhələsi başlayır.',
+  },
+]
+
+export function NextSteps() {
+  const daysLeft = daysUntil(client.validUntil)
+  const approveHref = `mailto:${agency.email}?subject=${encodeURIComponent(
+    `Approve & Start — ${client.projectName} (${client.name})`,
+  )}&body=${encodeURIComponent(
+    `Salam ${agency.name},\n\n${client.name} olaraq "${client.projectName}" təklifini təsdiqləyirik. Növbəti addımları müzakirə edək.\n\nHörmətlə,`,
+  )}`
+  const phoneHref = `tel:${agency.phone.replace(/[^\d+]/g, '')}`
+
+  const contacts = [
+    { icon: Mail, label: agency.email, href: `mailto:${agency.email}` },
+    { icon: Phone, label: agency.phone, href: phoneHref },
+    { icon: Globe, label: agency.website, href: `https://${agency.website}` },
+    ...(agency.instagram ? [{ icon: AtSign, label: agency.instagram, href: undefined }] : []),
+    { icon: MapPin, label: agency.address, href: undefined },
+  ]
+
+  return (
+    <>
+      <section id="next-steps" className="relative py-section">
+        <div className="container-page">
+          <Reveal>
+            <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand/25 bg-surface px-6 py-14 sm:px-12 md:py-20">
+              <div
+                aria-hidden
+                className="glow-brand absolute -top-40 left-1/2 -z-10 size-[44rem] -translate-x-1/2"
+              />
+              <div
+                aria-hidden
+                className="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+              />
+
+              <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+                <p className="flex items-center gap-3 font-display text-xs font-medium tracking-[0.2em] text-brand uppercase">
+                  <span className="tabular-nums">06</span>
+                  <span className="h-px w-8 bg-brand/50" aria-hidden />
+                  Next Steps
+                </p>
+                <h2 className="mt-5 text-4xl font-semibold sm:text-6xl">Ready to start?</h2>
+                <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+                  Təklifi təsdiqlədiyiniz gün işə başlaya bilərik. Sualınız varsa, zəng edin və ya
+                  yazın — məmnuniyyətlə cavablandırarıq.
+                </p>
+                <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                  <Button
+                    asChild
+                    className="h-12 rounded-full px-7 text-base shadow-[0_10px_40px_-10px_var(--brand)]"
+                  >
+                    <a href={approveHref}>
+                      Approve &amp; Start <ArrowRight />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" className="h-12 rounded-full px-7 text-base">
+                    <a href={phoneHref}>
+                      <Phone /> Book a call
+                    </a>
+                  </Button>
+                </div>
+                <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+                  <CalendarClock className="size-4 text-brand" aria-hidden />
+                  Valid until {formatDate(client.validUntil)}
+                  {daysLeft > 0 && (
+                    <span className="text-subtle-foreground">
+                      · {daysLeft} {daysLeft === 1 ? 'day' : 'days'} left
+                    </span>
+                  )}
+                  {daysLeft <= 0 && <span className="text-destructive">· expired</span>}
+                </p>
+              </div>
+
+              <ol className="mx-auto mt-14 grid max-w-4xl gap-4 text-left md:grid-cols-3">
+                {steps.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="rounded-2xl border border-border bg-background/50 p-5 backdrop-blur"
+                  >
+                    <span className="grid size-8 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-brand-foreground">
+                      {i + 1}
+                    </span>
+                    <p className="mt-4 font-display text-lg font-medium">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {step.text}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <footer className="border-t border-border py-12">
+        <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-xs">
+            <ChizzgyLogo className="text-xl" />
+            <p className="mt-3 text-sm text-muted-foreground">{agency.tagline}</p>
+            <p className="mt-6 text-sm">
+              <span className="text-foreground">{agency.contactPerson}</span>
+              <span className="text-subtle-foreground"> · {agency.contactRole}</span>
+            </p>
+          </div>
+          <ul className="grid gap-3 text-sm sm:grid-cols-2 md:gap-x-10">
+            {contacts.map(({ icon: Icon, label, href }) => (
+              <li key={label} className="flex items-center gap-3 text-muted-foreground">
+                <Icon className="size-4 shrink-0 text-brand" aria-hidden />
+                {href ? (
+                  <a href={href} className="transition-colors hover:text-foreground">
+                    {label}
+                  </a>
+                ) : (
+                  <span>{label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="container-page mt-10 flex flex-col justify-between gap-2 text-xs text-subtle-foreground sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {agency.name}. Prepared for {client.name}.
+          </p>
+          <p>Confidential — for {client.name} only.</p>
+        </div>
+      </footer>
+    </>
+  )
+}

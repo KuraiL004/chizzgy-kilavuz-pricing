@@ -2,6 +2,8 @@ import { MotionConfig } from 'motion/react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
+import { Investment } from '@/components/sections/Investment'
+import { NextSteps } from '@/components/sections/NextSteps'
 import { PagePreviews } from '@/components/sections/PagePreviews'
 import { Roadmap } from '@/components/sections/Roadmap'
 import { Sitemap } from '@/components/sections/Sitemap'
@@ -19,6 +21,8 @@ export default function App() {
               <Roadmap />
               <Sitemap />
               <PagePreviews />
+              <Investment />
+              <NextSteps />
             </main>
           </div>
         </PreviewProvider>

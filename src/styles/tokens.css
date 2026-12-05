@@ -57,7 +57,8 @@
   --preview-dark: #0b1120;
 
   /* ── Typography ─────────────────────────────────── */
-  --font-family-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-family-display:
+    'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-family-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* ── Shape & spacing ────────────────────────────── */

@@ -13,7 +13,12 @@ interface SitePreviewProps {
 }
 
 /** The client's mini-site rendered on a given page. */
-export function SitePreview({ pageId, navigate, interactive = true, instanceId }: SitePreviewProps) {
+export function SitePreview({
+  pageId,
+  navigate,
+  interactive = true,
+  instanceId,
+}: SitePreviewProps) {
   const pages = project.sitemap.pages
   const located = locatePage(pages, pageId)
   if (!located) return null

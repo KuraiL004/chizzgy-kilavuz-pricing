@@ -68,7 +68,15 @@ const inputClass = (invalid?: boolean) =>
     invalid ? 'border-red-400' : 'border-preview-border',
   )
 
-function CopyRow({ icon: Icon, label, value }: { icon: typeof Mail; label: string; value: string }) {
+function CopyRow({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Mail
+  label: string
+  value: string
+}) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -131,7 +139,6 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
     timer.current = window.setTimeout(() => setStatus('sent'), 1400)
   }
 
-
   return (
     <>
       <MiniPageHeader
@@ -164,8 +171,8 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                   </motion.span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">Message sent!</h3>
                   <p className="mt-2 max-w-sm text-sm text-preview-fg-muted">
-                    Təşəkkür edirik, {values.name.split(' ')[0]}. Müraciətiniz qəbul olundu — tezliklə{' '}
-                    {values.email} ünvanına cavab yazacağıq.
+                    Təşəkkür edirik, {values.name.split(' ')[0]}. Müraciətiniz qəbul olundu —
+                    tezliklə {values.email} ünvanına cavab yazacağıq.
                   </p>
                   <MiniButton
                     variant="outline"
@@ -298,8 +305,14 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                   backgroundSize: '28px 28px',
                 }}
               />
-              <div aria-hidden className="absolute top-1/3 -left-4 h-3 w-[120%] -rotate-12 bg-white/80" />
-              <div aria-hidden className="absolute top-0 left-2/3 h-full w-3 rotate-6 bg-white/80" />
+              <div
+                aria-hidden
+                className="absolute top-1/3 -left-4 h-3 w-[120%] -rotate-12 bg-white/80"
+              />
+              <div
+                aria-hidden
+                className="absolute top-0 left-2/3 h-full w-3 rotate-6 bg-white/80"
+              />
               <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
                 <span className="rounded-full bg-preview-dark px-3 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg">
                   {brand} Office

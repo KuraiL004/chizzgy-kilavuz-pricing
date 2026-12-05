@@ -28,7 +28,6 @@ function walk(
  */
 export function locatePage(pages: SitemapPage[], idOrPreviewId: string): Located | undefined {
   return (
-    walk(pages, (p) => p.id === idOrPreviewId) ??
-    walk(pages, (p) => p.previewId === idOrPreviewId)
+    walk(pages, (p) => p.id === idOrPreviewId) ?? walk(pages, (p) => p.previewId === idOrPreviewId)
   )
 }

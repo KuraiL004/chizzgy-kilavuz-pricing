@@ -140,10 +140,15 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
                   size="lg"
                   aria-pressed={showInspiration}
                   onClick={() => setShowInspiration((v) => !v)}
-                  className={cn('hidden sm:inline-flex', showInspiration && 'border-brand/40 text-brand')}
+                  className={cn(
+                    'hidden sm:inline-flex',
+                    showInspiration && 'border-brand/40 text-brand',
+                  )}
                 >
                   <ImageIcon /> Inspiration
-                  <span className="text-xs text-muted-foreground tabular-nums">{screenshots.length}</span>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {screenshots.length}
+                  </span>
                 </Button>
               )}
               <DialogClose asChild>
@@ -189,7 +194,11 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
             {screenshots.length > 0 && showInspiration && (
               <>
                 <ScrollArea className="hidden w-64 shrink-0 lg:block">
-                  <InspirationGallery screenshots={screenshots} onZoom={setZoomed} className="pr-3" />
+                  <InspirationGallery
+                    screenshots={screenshots}
+                    onZoom={setZoomed}
+                    className="pr-3"
+                  />
                 </ScrollArea>
                 <div className="scrollbar-none shrink-0 overflow-x-auto px-1 lg:hidden">
                   <InspirationGallery screenshots={screenshots} onZoom={setZoomed} />
@@ -211,7 +220,9 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
                     alt={zoomed.alt}
                     className="max-h-[80%] max-w-full rounded-xl border border-border-strong shadow-2xl"
                   />
-                  {zoomed.caption && <p className="text-sm text-muted-foreground">{zoomed.caption}</p>}
+                  {zoomed.caption && (
+                    <p className="text-sm text-muted-foreground">{zoomed.caption}</p>
+                  )}
                   <Button
                     variant="secondary"
                     size="icon-lg"

@@ -23,9 +23,7 @@ function weekLabel(phase: Phase) {
 function PaymentChip({ phase, className }: { phase: Phase; className?: string }) {
   const installment = installmentByPhase.get(phase.id)
   if (!installment) {
-    return (
-      <span className={cn('text-xs text-subtle-foreground', className)}>No payment</span>
-    )
+    return <span className={cn('text-xs text-subtle-foreground', className)}>No payment</span>
   }
   return (
     <span
@@ -74,7 +72,9 @@ function PhaseDetails({ phase }: { phase: Phase }) {
           <div className="flex items-center gap-2 text-xs tracking-[0.18em] text-subtle-foreground uppercase">
             <Clock className="size-4" aria-hidden /> Duration
           </div>
-          <p className="mt-2 font-display text-2xl font-medium">{formatWeeks(phase.durationWeeks)}</p>
+          <p className="mt-2 font-display text-2xl font-medium">
+            {formatWeeks(phase.durationWeeks)}
+          </p>
           <p className="text-sm text-muted-foreground">{weekLabel(phase)}</p>
         </div>
         <div
@@ -104,9 +104,7 @@ function PhaseDetails({ phase }: { phase: Phase }) {
           ) : (
             <>
               <p className="mt-2 font-display text-2xl font-medium text-muted-foreground">—</p>
-              <p className="text-sm text-muted-foreground">
-                Bu mərhələdə ödəniş tələb olunmur.
-              </p>
+              <p className="text-sm text-muted-foreground">Bu mərhələdə ödəniş tələb olunmur.</p>
             </>
           )}
         </div>
@@ -142,7 +140,10 @@ function DesktopRoadmap({
           />
         </div>
 
-        <ol className="relative grid" style={{ gridTemplateColumns: `repeat(${phases.length}, 1fr)` }}>
+        <ol
+          className="relative grid"
+          style={{ gridTemplateColumns: `repeat(${phases.length}, 1fr)` }}
+        >
           {phases.map((phase, i) => {
             const isActive = phase.id === activeId
             const isDone = i < activeIndex
@@ -179,7 +180,9 @@ function DesktopRoadmap({
                   <span
                     className={cn(
                       'font-display text-lg font-medium transition-colors',
-                      isActive ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground',
+                      isActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground group-hover:text-foreground',
                     )}
                   >
                     {phase.title}

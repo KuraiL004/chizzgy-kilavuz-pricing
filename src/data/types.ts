@@ -6,7 +6,8 @@
 export type CurrencyCode = 'AZN' | 'USD' | 'EUR'
 
 /** Which mini-site mockup renders a sitemap page. See `src/previews/registry.ts`. */
-export type PreviewId = 'home' | 'about' | 'services' | 'service-detail' | 'portfolio' | 'blog' | 'contact'
+export type PreviewId =
+  'home' | 'about' | 'services' | 'service-detail' | 'portfolio' | 'blog' | 'contact'
 
 export interface ClientInfo {
   /** Legal / display name of the client, e.g. "Kılavuz MMC". */

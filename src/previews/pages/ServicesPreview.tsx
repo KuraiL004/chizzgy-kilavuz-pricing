@@ -149,7 +149,9 @@ export function ServicesPreview({ page, navigate }: PreviewProps) {
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-preview-fg-muted">{text}</p>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-preview-fg-muted">
+                  {text}
+                </p>
                 <button
                   type="button"
                   onClick={() => navigate('service-detail')}

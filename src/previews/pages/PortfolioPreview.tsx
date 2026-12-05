@@ -228,7 +228,7 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
                 )}
               >
                 {f}
-                <span className="ml-1.5 text-xs opacity-60 tabular-nums">
+                <span className="ml-1.5 text-xs tabular-nums opacity-60">
                   {f === 'All' ? projects.length : projects.filter((p) => p.category === f).length}
                 </span>
               </button>
