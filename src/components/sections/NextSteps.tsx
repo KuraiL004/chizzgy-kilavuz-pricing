@@ -23,12 +23,12 @@ const steps = [
   {
     title: 'Sözleşme & ilk ödeme',
     text: first
-      ? `Sözleşme imzalanır ve %${first.percent} avans (${formatCurrency(first.amount, client.currency)}) ödenir.`
+      ? `Sözleşme imzalanır ve ${first.phaseLabel} bedelinin %${first.percent}’si (${formatCurrency(first.amount, client.currency)}) avans olarak ödenir.`
       : 'Sözleşme imzalanır.',
   },
   {
     title: 'Başlangıç toplantısı',
-    text: 'İlk toplantıda ekipler tanışır ve Keşif aşaması başlar.',
+    text: `İlk toplantıda ekipler tanışır ve ${project.roadmap.phases[0]?.label ?? 'ilk aşama'} başlar.`,
   },
 ]
 

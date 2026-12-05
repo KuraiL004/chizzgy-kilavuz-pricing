@@ -5,10 +5,10 @@ Interactive client proposal and project delivery presentation template for Chizz
 It is a single page we send to a client before a website project starts. It shows:
 
 1. **Hero:** client × Chizzgy, project title, a short summary and key numbers.
-2. **Roadmap:** project phases with duration, deliverables and the payment tied to each phase.
+2. **Roadmap:** project phases, each with an entry gate ("Kapı"), work packages with approval checkpoints, a delivery meeting and the payments tied to it.
 3. **Sitemap:** the pages of the future website, shown as a tree.
 4. **Page previews:** clickable mini-website mockups inside a fake browser window.
-5. **Investment:** line items, discount, total, payment schedule, and what is or isn't included.
+5. **Investment:** line items grouped by phase, the total, the payment schedule, and what is or isn't included.
 6. **Next steps:** the "Onayla & Başla" (approve & start) button, contact details and the date the proposal expires.
 
 ## Run it
@@ -36,14 +36,14 @@ All content lives in **`src/data/project.ts`**. For a new proposal you only edit
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `client`  | `name`, `brandName` (used inside the mockups), `domain` (shown in the address bar), `projectName`, `summary`, `date`, `validUntil` (ISO `YYYY-MM-DD`), `currency` (`AZN` by default), optional `logo` (a file in `/public`, shown on a white tile in the hero and in the mockup header) |
 | `agency`  | Chizzgy contact details shown in the footer                                                                                                                                                                                                                                             |
-| `roadmap` | `phases[]`: `title`, `description`, `durationWeeks`, `deliverables[]`, `paymentPercent`, `paymentTrigger`                                                                                                                                                                               |
+| `roadmap` | `phases[]`: `label`, `title`, `description`, `gate`, `packages[]` (`code`, `title`, `steps[]`, `note`), `delivery`, optional `followUps[]`, `payments[]` (`title`, `description`, `price`, `note`), `advancePercent`, optional `durationWeeks`                                          |
 | `sitemap` | `pages[]`: `id`, `title`, `path`, `description`, `previewId`, `children[]` (any depth), optional `screenshots[]`, `navLabel` (short menu label), `featured` (highlighted), `template` (drawn dashed)                                                                                    |
-| `pricing` | `items[]` (`title`, `description`, `price`), optional `discount` (`percent` or `fixed`), `included[]`, `excluded[]`                                                                                                                                                                     |
+| `pricing` | `included[]`, `excluded[]`                                                                                                                                                                                                                                                              |
 
 Things to know:
 
-- **Totals and the payment schedule are calculated for you.** The subtotal, discount and total come from `pricing.items`. Every phase with `paymentPercent > 0` becomes one installment, and the last installment absorbs any rounding so the installments always add up to the exact total.
-- **`paymentPercent` values must add up to 100.** In dev mode the console warns if they don't, or if two sitemap pages share an `id`.
+- **Totals and the payment schedule are calculated for you.** A phase total is the sum of its `payments`; the project total is the sum of the phases. Each phase becomes two installments: `advancePercent` of its total at the gate and the rest at the delivery meeting (the rest absorbs rounding).
+- **Steps:** write sub-steps as `"a → b → ara görüşme: c onayı"`. Arrows are drawn between them and segments starting with "ara görüşme" show as approval checkpoints. `durationWeeks` is optional; weeks appear only when every phase has one. In dev mode the console warns about an invalid `advancePercent` or duplicate sitemap ids.
 - **Screenshots:** put image files in `public/inspiration/` and list them on a page:
   ```ts
   screenshots: [{ src: '/inspiration/ref-1.png', alt: 'Hero reference', caption: 'Böyük başlıq' }]
@@ -112,7 +112,7 @@ src/
     pages/      one mockup per page type
     kit/        shared mockup building blocks, sample projects, sitemap helpers
   data/         project.ts (content), types.ts
-  lib/          utils (cn), format (AZN, dates), pricing, sitemap helpers
+  lib/          utils (cn), format (money, dates), pricing, sitemap helpers
   hooks/        useActiveSection, useElementWidth
   styles/       tokens.css, globals.css
 ```

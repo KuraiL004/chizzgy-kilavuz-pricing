@@ -49,17 +49,46 @@ export interface AgencyInfo {
   contactRole: string
 }
 
+/** A work package inside a phase, e.g. "Paket A: 2 Brandbook". */
+export interface WorkPackage {
+  /** Short code shown as a badge, e.g. "A". Omit for unlettered work (e.g. "Yayın işleri"). */
+  code?: string
+  title: string
+  /**
+   * Ordered steps. Use " → " to chain sub-steps; a segment starting with
+   * "ara görüşme" is shown as an approval checkpoint.
+   */
+  steps: string[]
+  /** Optional warning / dependency, e.g. "Brandbook onayı olmadan başlamaz." */
+  note?: string
+}
+
+/** A meeting or agreement that closes a phase. */
+export interface Milestone {
+  title: string
+  text: string
+}
+
 export interface Phase {
   id: string
+  /** Short label, e.g. "Aşama 1". */
+  label: string
   title: string
-  /** Turkish description of what happens in this phase. */
+  /** Turkish summary of the phase. */
   description: string
-  durationWeeks: number
-  deliverables: string[]
-  /** Share of the total paid at this phase (0 if none). All phases must sum to 100. */
-  paymentPercent: number
-  /** When the payment is due (Turkish), e.g. "Sözleşme imzalandığında". */
-  paymentTrigger?: string
+  /** Optional duration; the roadmap shows weeks only when every phase has one. */
+  durationWeeks?: number
+  /** What must happen before work starts ("Kapı"), e.g. "Sözleşme imzası + %50 avans". */
+  gate: string
+  packages: WorkPackage[]
+  /** The meeting that closes the phase. */
+  delivery: Milestone
+  /** Extra agreements started at the end of the phase (e.g. monthly contract). */
+  followUps?: Milestone[]
+  /** Priced items of this phase. The phase total is their sum. */
+  payments: LineItem[]
+  /** Share of the phase total paid up front; the rest is paid at delivery. */
+  advancePercent: number
 }
 
 export interface Roadmap {
@@ -99,22 +128,14 @@ export interface Sitemap {
 
 export interface LineItem {
   title: string
-  /** Turkish description. */
-  description: string
-  price: number
-}
-
-export interface Discount {
-  label: string
   /** Turkish description, optional. */
   description?: string
-  type: 'percent' | 'fixed'
-  value: number
+  price: number
+  /** Optional split note, e.g. "Başta 500, teslimde 500". */
+  note?: string
 }
 
 export interface Pricing {
-  items: LineItem[]
-  discount?: Discount
   /** What is included in the price (Turkish). */
   included: string[]
   /** What is not included (Turkish). */
@@ -131,18 +152,26 @@ export interface ProjectConfig {
 
 /* ── Derived values (computed from the config, never edited by hand) ── */
 
+export interface PhaseTotal {
+  phaseId: string
+  total: number
+}
+
 export interface PricingSummary {
-  subtotal: number
-  discountAmount: number
+  phases: PhaseTotal[]
   total: number
 }
 
 export interface PaymentInstallment {
   phaseId: string
+  phaseLabel: string
   phaseTitle: string
+  kind: 'advance' | 'delivery'
+  /** Share of the phase total. */
   percent: number
   amount: number
-  trigger?: string
-  /** 1-based index among installments. */
+  /** When it is due, e.g. the phase gate or its delivery meeting. */
+  trigger: string
+  /** 1-based index among all installments. */
   index: number
 }

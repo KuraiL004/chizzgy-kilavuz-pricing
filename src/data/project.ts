@@ -4,7 +4,8 @@
  *
  *  Language: everything the client reads is Turkish.
  *  Money is entered as plain numbers in `client.currency` (default AZN).
- *  Roadmap `paymentPercent` values must add up to 100.
+ *  Each phase lists its priced items in `payments`; the phase total is their
+ *  sum and `advancePercent` of it is paid up front, the rest at delivery.
  * ─────────────────────────────────────────────────────────────────────────
  */
 import { getPaymentSchedule, summarizePricing, validateProject } from '@/lib/pricing'
@@ -34,10 +35,10 @@ export const project: ProjectConfig = {
     name: 'Kılavuz MMC',
     logo: '/logos/kilavuz.png',
     brandName: 'Kılavuz',
-    domain: 'kilavuz.az',
-    projectName: 'Kurumsal Web Sitesi',
+    domain: 'kilavuz.com.tr',
+    projectName: 'Marka, Strateji & Web',
     summary:
-      'Bayrak, dijital baskı ve taraftar ürünlerini tek çatı altında sergileyen; portfolyo odaklı, SEO uyumlu ve mobil uyumlu yeni Kılavuz web sitesi — stratejiden yayına kadar.',
+      'Kılavuz ve Duvar Kağıdı projesi için iki brandbook, iki pazarlama stratejisi, TR / AZ ve Wallpaper web siteleri ile test video prodüksiyonu — her biri teslim toplantısıyla kapanan üç aşamada.',
     date: '2026-12-05',
     validUntil: '2026-12-19',
     currency: 'AZN',
@@ -58,91 +59,144 @@ export const project: ProjectConfig = {
   roadmap: {
     phases: [
       {
-        id: 'discovery',
-        title: 'Keşif',
+        id: 'phase-1',
+        label: 'Aşama 1',
+        title: 'Marka & Strateji Temeli',
         description:
-          'İş hedeflerinizi, müşteri gruplarınızı (kulüpler, kurumlar, ajanslar) ve rakiplerinizi inceliyoruz. Site haritası ve içerik planı birlikte onaylanır.',
-        durationWeeks: 2,
-        deliverables: [
-          'Brief ve tanışma toplantısı',
-          'Rakip ve hedef kitle analizi',
-          'Site haritası ve portfolyo kategori yapısı',
-          'Proje takvimi ve sorumluluk dağılımı',
+          'İki marka için brandbook ve pazarlama stratejisi hazırlanır; web sitelerinin sitemap, wireframe ve metinleri bu temelin üzerine kurulur.',
+        gate: 'Sözleşme imzası + %50 avans',
+        packages: [
+          {
+            code: 'A',
+            title: '2 Brandbook (her biri için)',
+            steps: [
+              'Moodboard ve görsel yön → ara görüşme: moodboard onayı',
+              'Logo, renk, tipografi → ara görüşme: core identity onayı',
+              'Brand voice ve ton → grafik öğeler ve grid → mockup’lar → final brandbook',
+            ],
+          },
+          {
+            code: 'B',
+            title: '2 Marketing Strategy (her biri için)',
+            steps: [
+              'Pazar ve rakip analizi → hedef kitle ve persona → konumlandırma ve UVP → ara görüşme: konumlandırma onayı',
+              'Hedefler ve KPI’lar → kanal ve bütçe dağılımı → ara görüşme: bütçe onayı',
+              'Content pillar’lar → içerik takvimi → analitik ve raporlama',
+            ],
+          },
+          {
+            code: 'C',
+            title: 'Web sitesi temeli (TR, AZ, Wallpaper)',
+            steps: ['Final sitemap → SEO uyumlu URL yapısı', 'Wireframe’ler', 'Copywriting'],
+            note: 'Metinlerin son hali konumlandırma ve UVP onayından sonra yazılmalı.',
+          },
         ],
-        paymentPercent: 40,
-        paymentTrigger: 'Sözleşme imzalandığında (avans)',
+        delivery: { title: 'Aşama 1 Teslim Toplantısı', text: 'Teslim tutanağı + kalan %50' },
+        payments: [
+          { title: 'Brandbook 1', description: 'Kilavuz.com.tr', price: 2500 },
+          { title: 'Brandbook 2', description: 'Duvar kağıdı projesi', price: 2125 },
+          { title: 'Marketing Strategy 1', price: 1000 },
+          { title: 'Marketing Strategy 2', price: 850 },
+          { title: 'Web (Aşama 1)', description: 'Sitemap, wireframe ve copywriting', price: 850 },
+        ],
+        advancePercent: 50,
       },
       {
-        id: 'design',
-        title: 'Tasarım',
+        id: 'phase-2',
+        label: 'Aşama 2',
+        title: 'Tasarım, Altyapı & Prodüksiyon',
         description:
-          'Markanıza uygun görsel dil oluşturulur: önce wireframe’ler, ardından tüm sayfa şablonlarının yüksek çözünürlüklü tasarımı.',
-        durationWeeks: 3,
-        deliverables: [
-          'Wireframe’ler (masaüstü ve mobil)',
-          'UI tasarım sistemi: renkler, yazı tipleri, bileşenler',
-          'Ana sayfa, kategori ve proje detay şablonlarının Figma tasarımı',
-          '2 revizyon turu',
+          'Onaylanan marka kimliğiyle UI/UX tasarımı yapılır, sitenin altyapısı kurulur ve test videolarıyla görsel dil sahada denenir.',
+        gate: 'Aşama 2 için %50 avans',
+        packages: [
+          {
+            code: 'A',
+            title: 'UI/UX',
+            steps: ['Önce TR, sonra AZ ve Wallpaper'],
+            note: 'Brandbook onayı olmadan başlamaz.',
+          },
+          {
+            code: 'B',
+            title: 'Backend ve sitenin temelleri',
+            steps: [
+              'Domain, hosting, CMS seçimi ve sunucu kurulumu',
+              'Backend ve sitenin temelleri',
+            ],
+          },
+          {
+            code: 'C',
+            title: '2 × 4’lü standart paket (4 test video + poster)',
+            steps: [
+              'Video ve foto moodboard → senaryo ve hook’lar → çekim planı → ara görüşme: pre-production onayı',
+              'Çekim → montaj ve poster tasarımı → ara görüşme: final onay',
+              'Çekim gününde web sitesi için ürün ve mekân fotoğrafları da çekilir',
+            ],
+          },
+          {
+            code: 'D',
+            title: 'On-page SEO (UI/UX ile paralel)',
+            steps: ['Meta title ve description', 'Schema markup (JSON-LD)'],
+          },
+          {
+            code: 'E',
+            title: 'Visual & Motion Guidelines',
+            steps: ['Test videolarından çıkarılır'],
+            note: 'Aşama 2 bitmeden hazır olmalı.',
+          },
         ],
-        paymentPercent: 0,
+        delivery: {
+          title: 'Aşama 2 Teslim Toplantısı',
+          text: 'Teslim tutanağı + kalan %50 + aylık sözleşme anlaşması',
+        },
+        payments: [
+          { title: 'Draft Production 1', price: 1199 },
+          { title: 'Draft Production 2', price: 1079 },
+          { title: 'UI/UX', price: 1000, note: 'Başta 500, teslimde 500' },
+          { title: 'Developer', price: 1500, note: 'Başta 750, teslimde 750' },
+        ],
+        advancePercent: 50,
       },
       {
-        id: 'development',
-        title: 'Geliştirme',
+        id: 'phase-3',
+        label: 'Aşama 3',
+        title: 'Tamamlama & Yayın',
         description:
-          'Onaylanan tasarım hızlı, güvenli ve mobil uyumlu bir siteye dönüştürülür. Projeleri tek şablonla girip kategorilere dağıtan yönetim paneli kurulur.',
-        durationWeeks: 4,
-        deliverables: [
-          'Responsive arayüz (tüm ekranlar için)',
-          'Mega menü, sabit “Teklif Al” butonu ve WhatsApp bağlantısı',
-          'Etiket tabanlı portfolyo sistemi ve yönetim paneli',
-          'Test sunucusunda demo sürüm',
+          'Site tamamlanır, TR ve AZ sürümleri yayına alınır; ardından genişletilmiş aylık sözleşmeyle SEO, GEO ve AIO çalışmaları başlar.',
+        gate: '%50 avans + aylık sözleşme imzası',
+        packages: [
+          {
+            code: 'A',
+            title: 'Sitenin tamamlanması',
+            steps: [
+              'Frontend ve backend birleştirilir (AZ sitesi TR kodundan çıkar)',
+              'hreflang kurulumu (TR ve AZ)',
+              'Core Web Vitals optimizasyonu',
+            ],
+          },
+          {
+            title: 'Yayın işleri',
+            steps: [
+              'QA ve cihaz testleri',
+              'Canlıya alma ve SSL',
+              'GA4, GTM, Search Console ve XML sitemap',
+              'Yayın sonrası hız ve indeks kontrolü',
+            ],
+          },
         ],
-        paymentPercent: 30,
-        paymentTrigger: 'Tasarım onaylandığında, geliştirme başlarken',
-      },
-      {
-        id: 'content',
-        title: 'İçerik',
-        description:
-          'Metinler, ürün görselleri ve proje kayıtları siteye yerleştirilir. Her kategori sayfası için arama motorlarına uygun başlık ve açıklamalar hazırlanır.',
-        durationWeeks: 2,
-        deliverables: [
-          'Kurumsal ve kategori metinlerinin düzenlenmesi',
-          'İlk proje kayıtlarının girilmesi',
-          'Görsellerin optimize edilmesi',
-          'Temel SEO ayarları ve Google Analytics',
+        delivery: {
+          title: 'Aşama 3 Teslim Toplantısı',
+          text: 'Teslim tutanağı + kalan %50 + yayın planı',
+        },
+        followUps: [{ title: 'Genişletilmiş aylık sözleşme', text: 'SEO, GEO ve AIO başlangıcı' }],
+        payments: [
+          {
+            title: 'Sitenin tamamlanması ve yayın',
+            description:
+              'Frontend–backend birleştirme, hreflang, Core Web Vitals, QA ve yayın işleri',
+            price: 4997,
+          },
         ],
-        paymentPercent: 0,
-      },
-      {
-        id: 'launch',
-        title: 'Yayın',
-        description:
-          'Son kontrollerin ardından site alan adınızda yayına alınır. Ekibinize yönetim panelinin kullanımı üzerine eğitim verilir.',
-        durationWeeks: 1,
-        deliverables: [
-          'Son kalite kontrolü (QA)',
-          'Alan adı, hosting ve SSL bağlantısı',
-          'Yönetim paneli eğitimi',
-          'Tüm dosya ve erişimlerin teslimi',
-        ],
-        paymentPercent: 30,
-        paymentTrigger: 'Site yayına alındığında',
-      },
-      {
-        id: 'support',
-        title: 'Destek',
-        description:
-          'Yayından sonraki bir ay boyunca sitenin sorunsuz çalışmasını izliyor, küçük düzeltmeleri ücretsiz yapıyoruz.',
-        durationWeeks: 4,
-        deliverables: [
-          '1 ay teknik destek',
-          'Küçük metin ve görsel düzeltmeler',
-          'Performans ve güvenlik takibi',
-          'Kapanış raporu ve öneriler',
-        ],
-        paymentPercent: 0,
+        advancePercent: 50,
       },
     ],
   },
@@ -454,74 +508,30 @@ export const project: ProjectConfig = {
   },
 
   pricing: {
-    items: [
-      {
-        title: 'Keşif & Strateji',
-        description:
-          'Brief, hedef kitle ve rakip analizi, site haritası ve portfolyo kategori yapısı.',
-        price: 800,
-      },
-      {
-        title: 'UX/UI Tasarım',
-        description:
-          'Ana sayfa, kurumsal sayfalar, kategori ve proje detay şablonlarının masaüstü ve mobil tasarımı.',
-        price: 2400,
-      },
-      {
-        title: 'Web Geliştirme',
-        description:
-          'Responsive arayüz, mega menü, animasyonlar, sabit “Teklif Al” butonu ve WhatsApp bağlantısı.',
-        price: 3800,
-      },
-      {
-        title: 'Yönetim Paneli (CMS)',
-        description:
-          'Projeleri tek şablonla girip etiketlerine göre kategorilere otomatik dağıtan kolay yönetim paneli.',
-        price: 1200,
-      },
-      {
-        title: 'İçerik & SEO Kurulumu',
-        description:
-          'Kategori sayfalarının SEO metinleri, meta etiketler, görsel optimizasyonu ve ilk proje girişleri.',
-        price: 900,
-      },
-      {
-        title: 'Yayın & Destek',
-        description: 'Yayına alma, ekip eğitimi ve bir aylık teknik destek.',
-        price: 500,
-      },
-    ],
-    discount: {
-      label: 'Erken Onay',
-      description: 'Teklif geçerlilik süresi içinde onaylanırsa.',
-      type: 'percent',
-      value: 10,
-    },
     included: [
-      'Tüm sayfa şablonlarının tasarımı ve kodlanması',
-      'Mobil ve tablet uyumu',
-      'Yönetim paneli ve kullanım eğitimi',
-      'Teklif formu ve WhatsApp entegrasyonu',
-      'SSL sertifikası ve temel SEO ayarları',
-      '2 tasarım revizyon turu',
-      '1 ay ücretsiz teknik destek',
+      '2 brandbook (Kılavuz ve Duvar kağıdı projesi)',
+      '2 marketing strategy',
+      'TR, AZ ve Wallpaper siteleri için sitemap, wireframe ve copywriting',
+      'UI/UX tasarımı ve sitenin geliştirilmesi',
+      '2 × 4’lü standart paket: 4 test video + poster',
+      'Web sitesi için ürün ve mekân fotoğrafları',
+      'On-page SEO, schema markup ve hreflang',
+      'Visual & Motion Guidelines',
+      'GA4, GTM, Search Console ve XML sitemap kurulumu',
     ],
     excluded: [
-      'Alan adı ve hosting giderleri (yıllık)',
-      'Profesyonel ürün ve proje fotoğraf çekimi',
-      'Ücretli yazı tipleri ve stok görseller',
-      'Reklam kampanyaları (Google, Meta)',
-      'Tüm proje arşivinin girilmesi (ilk 20 proje dahil)',
-      'Kapsam dışındaki ek sayfalar ve diller',
+      'Aylık SEO, GEO ve AIO çalışmaları (ayrı aylık sözleşme)',
+      'Domain ve hosting ücretleri',
+      'Reklam bütçeleri (Google, Meta)',
     ],
   },
 }
 
 /* ── Derived values — computed automatically, do not edit ─────────────── */
 
-export const pricingSummary = summarizePricing(project.pricing)
+export const pricingSummary = summarizePricing(project.roadmap.phases)
 
-export const paymentSchedule = getPaymentSchedule(project.roadmap.phases, pricingSummary.total)
+export const paymentSchedule = getPaymentSchedule(project.roadmap.phases)
 
 if (import.meta.env.DEV) {
   for (const problem of validateProject(project.roadmap.phases, project.sitemap)) {

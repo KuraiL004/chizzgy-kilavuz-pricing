@@ -1,68 +1,58 @@
-import type {
-  Discount,
-  PaymentInstallment,
-  Phase,
-  Pricing,
-  PricingSummary,
-  Sitemap,
-  SitemapPage,
-} from '@/data/types'
+import type { PaymentInstallment, Phase, PricingSummary, Sitemap, SitemapPage } from '@/data/types'
 
 const roundMoney = (n: number) => Math.round(n * 100) / 100
 
-export function getDiscountAmount(subtotal: number, discount?: Discount): number {
-  if (!discount) return 0
-  const raw = discount.type === 'percent' ? (subtotal * discount.value) / 100 : discount.value
-  return roundMoney(Math.min(Math.max(raw, 0), subtotal))
+export function getPhaseTotal(phase: Phase): number {
+  return roundMoney(phase.payments.reduce((sum, item) => sum + item.price, 0))
 }
 
-export function summarizePricing(pricing: Pricing): PricingSummary {
-  const subtotal = roundMoney(pricing.items.reduce((sum, item) => sum + item.price, 0))
-  const discountAmount = getDiscountAmount(subtotal, pricing.discount)
-  return { subtotal, discountAmount, total: roundMoney(subtotal - discountAmount) }
+export function summarizePricing(phases: Phase[]): PricingSummary {
+  const totals = phases.map((p) => ({ phaseId: p.id, total: getPhaseTotal(p) }))
+  return { phases: totals, total: roundMoney(totals.reduce((sum, t) => sum + t.total, 0)) }
 }
 
 /**
- * Build the payment schedule from the roadmap. Each phase with a
- * `paymentPercent > 0` becomes an installment. The last installment absorbs
- * rounding so the installments always add up to the exact total.
+ * Two installments per phase: the advance (due at the phase gate) and the
+ * remainder (due at the delivery meeting). The remainder absorbs rounding,
+ * so each phase's installments add up to its exact total.
  */
-export function getPaymentSchedule(phases: Phase[], total: number): PaymentInstallment[] {
-  const paying = phases.filter((p) => p.paymentPercent > 0)
-  let allocated = 0
-  return paying.map((phase, i) => {
-    const isLast = i === paying.length - 1
-    const amount = isLast
-      ? roundMoney(total - allocated)
-      : roundMoney((total * phase.paymentPercent) / 100)
-    allocated = roundMoney(allocated + amount)
-    return {
-      phaseId: phase.id,
-      phaseTitle: phase.title,
-      percent: phase.paymentPercent,
-      amount,
-      trigger: phase.paymentTrigger,
-      index: i + 1,
-    }
-  })
-}
-
-export function getTotalWeeks(phases: Phase[]): number {
-  return phases.reduce((sum, p) => sum + p.durationWeeks, 0)
-}
-
-/** Week ranges per phase, e.g. Discovery → { start: 1, end: 2 }. */
-export function getPhaseWeekRanges(
-  phases: Phase[],
-): Record<string, { start: number; end: number }> {
-  let cursor = 1
-  const ranges: Record<string, { start: number; end: number }> = {}
+export function getPaymentSchedule(phases: Phase[]): PaymentInstallment[] {
+  const out: PaymentInstallment[] = []
   for (const phase of phases) {
-    const end = cursor + Math.max(phase.durationWeeks, 1) - 1
-    ranges[phase.id] = { start: cursor, end }
-    cursor = end + 1
+    const total = getPhaseTotal(phase)
+    const advance = roundMoney((total * phase.advancePercent) / 100)
+    const parts = [
+      {
+        kind: 'advance' as const,
+        percent: phase.advancePercent,
+        amount: advance,
+        trigger: phase.gate,
+      },
+      {
+        kind: 'delivery' as const,
+        percent: 100 - phase.advancePercent,
+        amount: roundMoney(total - advance),
+        trigger: phase.delivery.title,
+      },
+    ]
+    for (const part of parts) {
+      if (part.amount <= 0) continue
+      out.push({
+        phaseId: phase.id,
+        phaseLabel: phase.label,
+        phaseTitle: phase.title,
+        ...part,
+        index: out.length + 1,
+      })
+    }
   }
-  return ranges
+  return out
+}
+
+/** Total weeks, or undefined if any phase has no duration. */
+export function getTotalWeeks(phases: Phase[]): number | undefined {
+  if (phases.some((p) => !p.durationWeeks)) return undefined
+  return phases.reduce((sum, p) => sum + (p.durationWeeks ?? 0), 0)
 }
 
 export function flattenSitemap(pages: SitemapPage[]): SitemapPage[] {
@@ -76,9 +66,10 @@ export function countPages(sitemap: Sitemap): number {
 /** Dev-only sanity checks so a broken config is caught while editing. */
 export function validateProject(phases: Phase[], sitemap: Sitemap): string[] {
   const problems: string[] = []
-  const percentSum = phases.reduce((sum, p) => sum + p.paymentPercent, 0)
-  if (percentSum !== 100) {
-    problems.push(`roadmap: paymentPercent values add up to ${percentSum}%, expected 100%.`)
+  for (const p of phases) {
+    if (p.advancePercent < 0 || p.advancePercent > 100) {
+      problems.push(`roadmap: ${p.id} advancePercent must be between 0 and 100.`)
+    }
   }
   const ids = flattenSitemap(sitemap.pages).map((p) => p.id)
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)

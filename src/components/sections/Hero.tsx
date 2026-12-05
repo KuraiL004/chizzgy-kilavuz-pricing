@@ -12,7 +12,12 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Hero() {
   const { client, roadmap, sitemap } = project
   const facts = [
-    { icon: Clock, label: 'Süre', value: formatWeeks(getTotalWeeks(roadmap.phases)) },
+    (() => {
+      const weeks = getTotalWeeks(roadmap.phases)
+      return weeks
+        ? { icon: Clock, label: 'Süre', value: formatWeeks(weeks) }
+        : { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` }
+    })(),
     { icon: LayoutGrid, label: 'Sayfa', value: `${countPages(sitemap)} sayfa` },
     {
       icon: Wallet,

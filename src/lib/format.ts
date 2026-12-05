@@ -1,18 +1,19 @@
 import type { CurrencyCode } from '@/data/types'
 
+const SYMBOLS: Record<CurrencyCode, string> = { AZN: '₼', USD: '$', EUR: '€' }
+
 /**
- * Format money for display, e.g. 8640 → "8.640 ₼" (AZN, az-AZ locale).
- * Whole amounts drop the decimals; fractional amounts keep two.
+ * Format money for display, e.g. 3662.5 → "3.662,50 ₼". Uses Turkish number
+ * formatting with the symbol after the amount, the same in every browser
+ * (az-AZ currency data is missing in some). Whole amounts drop the decimals.
  */
 export function formatCurrency(amount: number, currency: CurrencyCode = 'AZN'): string {
   const isWhole = Number.isInteger(Math.round(amount * 100) / 100)
-  return new Intl.NumberFormat('az-AZ', {
-    style: 'currency',
-    currency,
-    currencyDisplay: 'narrowSymbol',
+  const number = new Intl.NumberFormat('tr-TR', {
     minimumFractionDigits: isWhole ? 0 : 2,
     maximumFractionDigits: isWhole ? 0 : 2,
   }).format(amount)
+  return `${number} ${SYMBOLS[currency]}`
 }
 
 /** "2026-12-05" → "5 Aralık 2026". */
