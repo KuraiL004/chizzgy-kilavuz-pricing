@@ -14,8 +14,8 @@ export function ChizzgyLogo({ className, compact }: { className?: string; compac
 }
 
 /**
- * Client logo from config, shown on a white tile so a full-colour logo reads
- * on the dark theme. Falls back to initials if no logo file is set.
+ * Client logo from config, shown on a crisp off-white tile so a full-colour
+ * logo reads cleanly on the dark theme. Falls back to initials if no logo is set.
  */
 export function ClientLogo({
   name,
@@ -30,7 +30,7 @@ export function ClientLogo({
     return (
       <span
         className={cn(
-          'inline-flex h-14 items-center rounded-xl bg-white px-3 py-1.5 shadow-lg shadow-black/20',
+          'inline-flex h-10 items-center rounded-[10px] bg-foreground px-3.5 py-1.5',
           className,
         )}
       >

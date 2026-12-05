@@ -55,11 +55,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease }}
-          className="mt-10 flex flex-wrap items-center gap-4 text-lg"
+          className="mt-8 inline-flex items-center rounded-xl border border-border-strong bg-surface/80 p-1.5 shadow-lg shadow-black/25 backdrop-blur-sm"
         >
           <ClientLogo name={client.name} logo={client.logo} />
-          <X className="size-4 text-subtle-foreground" aria-label="ve" />
-          <ChizzgyLogo />
+          <span className="grid w-8 place-items-center text-subtle-foreground" aria-label="ve">
+            <X className="size-3.5" aria-hidden />
+          </span>
+          <span className="inline-flex h-10 items-center pr-4 pl-1">
+            <ChizzgyLogo className="h-[22px]" />
+          </span>
         </motion.div>
 
         <motion.div
@@ -69,9 +73,9 @@ export function Hero() {
         >
           <BrandTitle
             as="h1"
-            lines={['Kılavuz MMC', 'Yol haritası.']}
+            lines={['Kılavuz', 'Görsel Çözümler.']}
             accent="pink"
-            className="mt-6 text-5xl sm:text-7xl lg:text-8xl xl:text-9xl"
+            className="mt-6 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl"
           />
         </motion.div>
         <div className="mt-6 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">

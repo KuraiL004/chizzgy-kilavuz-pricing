@@ -32,7 +32,7 @@ const PROMO = `${P}/promosyon-taraftar-urunleri`
 
 export const project: ProjectConfig = {
   client: {
-    name: 'Kılavuz MMC',
+    name: 'Kılavuz Görsel Çözümler',
     logo: '/logos/kilavuz.png',
     brandName: 'Kılavuz',
     domain: 'kilavuz.com.tr',
