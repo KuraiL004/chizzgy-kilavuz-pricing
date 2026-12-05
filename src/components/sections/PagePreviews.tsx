@@ -13,7 +13,7 @@ export function PagePreviews() {
   const { openPreview } = usePreview()
 
   return (
-    <section id="previews" className="relative py-section">
+    <section id="previews" className="relative overflow-x-clip py-section">
       <div
         aria-hidden
         className="glow-brand pointer-events-none absolute top-1/3 -left-60 -z-10 size-[40rem] opacity-50"

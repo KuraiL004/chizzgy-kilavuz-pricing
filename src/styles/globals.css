@@ -74,6 +74,7 @@
   }
   body {
     @apply min-h-dvh bg-background text-foreground;
+    overflow-x: clip;
     font-feature-settings: 'cv11', 'ss01';
   }
   h1,

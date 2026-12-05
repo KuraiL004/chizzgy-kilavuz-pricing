@@ -35,7 +35,10 @@ function NodeCard({ page, child = false }: { page: SitemapPage; child?: boolean 
             <PageIcon page={page} className={child ? 'size-3.5' : 'size-4'} />
           </span>
           <span
-            className={cn('truncate font-display font-medium', child ? 'text-sm' : 'text-base')}
+            className={cn(
+              'font-display font-medium',
+              child ? 'text-sm leading-tight break-words' : 'truncate text-base',
+            )}
           >
             {page.title}
           </span>
@@ -45,7 +48,15 @@ function NodeCard({ page, child = false }: { page: SitemapPage; child?: boolean 
           aria-hidden
         />
       </span>
-      <span className="font-mono text-[11px] text-subtle-foreground">{page.path}</span>
+      <span className="font-mono text-[11px] text-subtle-foreground">
+        {/* Allow line breaks only after slashes. */}
+        {page.path.split(/(?<=\/)/).map((part, i) => (
+          <span key={i}>
+            {part}
+            <wbr />
+          </span>
+        ))}
+      </span>
       {!child && (
         <span className="line-clamp-3 text-sm leading-snug text-muted-foreground">
           {page.description}
@@ -86,12 +97,12 @@ function DesktopTree() {
               <NodeCard page={page} />
             </Reveal>
             {page.children?.length ? (
-              <ul className="relative mt-3 ml-4 flex flex-col gap-3 border-l border-dashed border-border-strong pl-4">
+              <ul className="relative mt-3 ml-3 flex flex-col gap-3 border-l border-dashed border-border-strong pl-3">
                 {page.children.map((child) => (
                   <li key={child.id} className="relative">
                     <span
                       aria-hidden
-                      className="absolute top-1/2 -left-4 h-px w-4 border-t border-dashed border-border-strong"
+                      className="absolute top-1/2 -left-3 h-px w-3 border-t border-dashed border-border-strong"
                     />
                     <Reveal delay={i * 0.06 + 0.1} y={12}>
                       <NodeCard page={child} child />

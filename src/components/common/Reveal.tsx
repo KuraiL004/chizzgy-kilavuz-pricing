@@ -1,4 +1,4 @@
-import { motion, type HTMLMotionProps } from 'motion/react'
+import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 
 interface RevealProps extends HTMLMotionProps<'div'> {
   delay?: number
@@ -6,8 +6,13 @@ interface RevealProps extends HTMLMotionProps<'div'> {
   y?: number
 }
 
-/** Fades + slides children in once when they scroll into view. */
+/**
+ * Fades + slides children in once when they scroll into view.
+ * With prefers-reduced-motion, content is shown immediately.
+ */
 export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
+  const reduce = useReducedMotion()
+  if (reduce) return <motion.div {...props}>{children}</motion.div>
   return (
     <motion.div
       initial={{ opacity: 0, y }}

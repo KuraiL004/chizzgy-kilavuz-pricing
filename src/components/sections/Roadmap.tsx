@@ -28,7 +28,7 @@ function PaymentChip({ phase, className }: { phase: Phase; className?: string })
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full bg-brand/12 px-2.5 py-1 text-xs font-medium text-brand tabular-nums',
+        'inline-flex items-center gap-1.5 rounded-full bg-brand/12 px-2.5 py-1 font-display text-xs font-medium whitespace-nowrap text-brand tabular-nums',
         className,
       )}
     >

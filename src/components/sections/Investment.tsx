@@ -70,7 +70,9 @@ function TotalCard() {
       <dl className="relative flex flex-col gap-3 text-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-muted-foreground">Subtotal</dt>
-          <dd className="tabular-nums">{money(pricingSummary.subtotal)}</dd>
+          <dd className="font-display whitespace-nowrap tabular-nums">
+            {money(pricingSummary.subtotal)}
+          </dd>
         </div>
         {discount && pricingSummary.discountAmount > 0 && (
           <div className="flex justify-between gap-4">
@@ -86,7 +88,9 @@ function TotalCard() {
                 </span>
               )}
             </dt>
-            <dd className="text-brand tabular-nums">−{money(pricingSummary.discountAmount)}</dd>
+            <dd className="font-display whitespace-nowrap text-brand tabular-nums">
+              −{money(pricingSummary.discountAmount)}
+            </dd>
           </div>
         )}
         <Separator className="my-2" />
