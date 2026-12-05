@@ -25,6 +25,7 @@ export function PagePreviews() {
         <SectionHeading
           index="04"
           eyebrow="Önizlemeler"
+          accent="pink"
           title={['Sayfa', 'önizlemeleri.']}
           description="Her sayfa şablonunun nasıl görünebileceğini gösteren etkileşimli örnekler. Pencereyi açın, menüde gezinin; butonları, slaytı, filtreleri ve formları deneyin — sanki site yayındaymış gibi."
         />

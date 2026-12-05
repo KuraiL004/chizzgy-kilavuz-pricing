@@ -1,3 +1,4 @@
+import type { Character } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { BrandTitle, Pill } from './Brand'
 import { Reveal } from './Reveal'
@@ -7,6 +8,8 @@ interface SectionHeadingProps {
   eyebrow: string
   /** Two lines: line 1 white, line 2 lime and ending with a period. */
   title: [string, string]
+  /** Character colour for the second title line and the number pill. */
+  accent?: Character
   description?: string
   className?: string
   align?: 'left' | 'center'
@@ -16,6 +19,7 @@ export function SectionHeading({
   index,
   eyebrow,
   title,
+  accent,
   description,
   className,
   align = 'left',
@@ -29,10 +33,12 @@ export function SectionHeading({
       )}
     >
       <p className="flex items-center gap-2">
-        <Pill tone="light">{index}</Pill>
+        <Pill tone="light" color={accent}>
+          {index}
+        </Pill>
         <Pill>{eyebrow}</Pill>
       </p>
-      <BrandTitle lines={title} className="text-5xl md:text-6xl lg:text-7xl" />
+      <BrandTitle lines={title} accent={accent} className="text-5xl md:text-6xl lg:text-7xl" />
       {description && (
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
           {description}

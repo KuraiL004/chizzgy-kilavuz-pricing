@@ -1,9 +1,11 @@
 import { Check, Minus } from 'lucide-react'
+import { Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { paymentSchedule, pricingSummary, project } from '@/data/project'
+import { characterColor } from '@/lib/brand'
 import { formatCurrency, formatDate } from '@/lib/format'
 
 const { pricing, client } = project
@@ -31,11 +33,14 @@ function LineItems() {
             <tr className="bg-secondary/40">
               <th scope="rowgroup" className="px-5 py-3 text-left sm:px-7">
                 <span className="flex flex-wrap items-baseline gap-x-2.5">
-                  <span className="font-display text-sm font-semibold">{phase.label}</span>
+                  <Pill color={phase.characters[0]}>{phase.label}</Pill>
                   <span className="text-sm font-medium text-muted-foreground">{phase.title}</span>
                 </span>
               </th>
-              <td className="px-5 py-3 text-right font-display text-sm font-semibold whitespace-nowrap text-brand tabular-nums sm:px-7">
+              <td
+                className="px-5 py-3 text-right font-display text-sm font-bold whitespace-nowrap tabular-nums sm:px-7"
+                style={{ color: characterColor(phase.characters[0]) }}
+              >
                 {money(phaseTotal(phase.id))}
               </td>
             </tr>
@@ -152,6 +157,7 @@ export function Investment() {
         <SectionHeading
           index="05"
           eyebrow="Yatırım"
+          accent="green"
           title={['Toplam', 'yatırım.']}
           description="Projenin aşamalara göre bedeli. Tüm fiyatlar sabittir — anlaşılan kapsam içinde ek ücret çıkmaz."
         />

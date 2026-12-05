@@ -70,6 +70,7 @@ export function Hero() {
           <BrandTitle
             as="h1"
             lines={['Kılavuz MMC', 'Yol haritası.']}
+            accent="pink"
             className="mt-6 text-5xl sm:text-7xl lg:text-8xl xl:text-9xl"
           />
         </motion.div>

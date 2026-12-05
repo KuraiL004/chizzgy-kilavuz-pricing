@@ -59,11 +59,12 @@ export function NextSteps() {
             <div className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 sm:px-12 md:py-20">
               <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
                 <p className="flex items-center gap-2">
-                  <Pill tone="light">06</Pill>
+                  <Pill color="orange">06</Pill>
                   <Pill>Sonraki adımlar</Pill>
                 </p>
                 <BrandTitle
                   lines={['Başlamaya', 'hazır mısınız?']}
+                  accent="orange"
                   className="mt-5 text-5xl sm:text-6xl lg:text-7xl"
                 />
                 <p className="mt-5 max-w-xl text-lg text-muted-foreground">
@@ -164,7 +165,9 @@ function ClosingBand() {
       <div className="container-page flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
         <div>
           <img src="/brand/wordmark.svg" alt="Chizzgy" className="mx-auto h-6 w-auto md:mx-0" />
+          {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}
           <BrandTitle
+            lang="en"
             lines={['Good stories', 'start here.']}
             className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
           />

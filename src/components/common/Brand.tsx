@@ -10,28 +10,44 @@ import { cn } from '@/lib/utils'
  * recolour or stretch it.
  */
 
-/** Big two-line heading: line 1 white, line 2 lime (deck style "BEFORE IT / MOVES."). */
+/**
+ * Big two-line heading: line 1 white, line 2 in a brand colour (deck style
+ * "BEFORE IT / MOVES."). `accent` picks a character colour; default is lime.
+ */
 export function BrandTitle({
   lines,
   as: Tag = 'h2',
+  accent,
+  lang,
   className,
 }: {
   lines: [string, string]
+  lang?: string
   as?: 'h1' | 'h2' | 'h3'
+  accent?: Character
   className?: string
 }) {
   return (
     <Tag
+      lang={lang}
       className={cn(
         'font-display leading-[0.92] font-black tracking-[-0.02em] text-balance uppercase',
         className,
       )}
     >
       <span className="block">{lines[0]}</span>
-      <span className="block text-brand">{lines[1]}</span>
+      <span
+        className={cn('block', !accent && 'text-brand')}
+        style={accent ? { color: characterColor(accent) } : undefined}
+      >
+        {lines[1]}
+      </span>
     </Tag>
   )
 }
+
+/** Light character colours carry dark text, the deep ones white. */
+const DARK_TEXT: Character[] = ['green', 'blue', 'pink']
 
 /** Small rounded label (deck name-card style). */
 export function Pill({
@@ -53,8 +69,7 @@ export function Pill({
         !color && tone === 'neutral' && 'bg-secondary text-foreground',
         !color && tone === 'light' && 'bg-foreground text-background',
         !color && tone === 'lime' && 'bg-brand text-brand-foreground',
-        color === 'green' && 'text-brand-foreground',
-        color && color !== 'green' && 'text-white',
+        color && (DARK_TEXT.includes(color) ? 'text-brand-foreground' : 'text-white'),
         className,
       )}
       style={color ? { backgroundColor: characterColor(color) } : undefined}

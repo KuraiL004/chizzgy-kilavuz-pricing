@@ -91,7 +91,13 @@ Building blocks live in `src/components/common/Brand.tsx`:
 - `Pill` is the small rounded label.
 - `Figure` and `Avatar` show the characters.
 
-Lime is reserved for numbers, the active phase, approval points and the second line of headings. Characters are hidden in print.
+Colors come from the characters:
+
+- Each section heading has its own accent (`accent` on `SectionHeading`).
+- Each phase uses the color of its first character for its number, heading, amounts and pills.
+- Lime is kept for the total, approvals, payments and the closing band.
+
+The pattern is a single small copy (`--pattern-size`, default 640px) that fades out downward and toward the sides. The artwork does not tile, so it is never repeated. Characters are hidden in print.
 
 ## Add a new preview page
 

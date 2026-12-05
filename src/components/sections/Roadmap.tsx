@@ -8,6 +8,7 @@ import { PhaseMap } from '@/components/roadmap/PhaseMap'
 import { formatCurrency, formatWeeks } from '@/lib/format'
 import { getTotalWeeks } from '@/lib/pricing'
 import { approvalsOf, laneName } from '@/lib/phaseMap'
+import { characterColor } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 
 /*
@@ -29,6 +30,12 @@ const installment = (id: string, kind: 'advance' | 'delivery') =>
 const totalWeeks = getTotalWeeks(phases)
 /** Highlighted in lime: the phase the client is in (or about to start). */
 const activeId = roadmap.activePhaseId ?? phases[0]?.id
+
+/** Each phase carries the colour of its lead character everywhere on the page. */
+const phaseColor = (id: string) => {
+  const p = phases.find((ph) => ph.id === id)
+  return p ? characterColor(p.characters[0]) : undefined
+}
 
 const approvalCount = phases.reduce((n, p) => n + approvalsOf(p).length, 0)
 
@@ -57,8 +64,12 @@ function BlockHeading({ title, lead }: { title: string; lead?: string }) {
 function ExecSummary() {
   const facts = [
     { label: 'Toplam yatırım', value: money(pricingSummary.total) },
-    { label: 'Aşama', value: String(phases.length) },
-    { label: 'Ödeme noktası', value: String(paymentSchedule.length) },
+    { label: 'Aşama', value: String(phases.length), color: characterColor('blue') },
+    {
+      label: 'Ödeme noktası',
+      value: String(paymentSchedule.length),
+      color: characterColor('pink'),
+    },
     ...(totalWeeks ? [{ label: 'Süre', value: formatWeeks(totalWeeks) }] : []),
   ]
   return (
@@ -73,7 +84,10 @@ function ExecSummary() {
         {facts.map((f, i) => (
           <div key={f.label} className={cn('flex flex-col-reverse', i === 0 && 'col-span-2')}>
             <dt className="mt-1 text-sm text-muted-foreground">{f.label}</dt>
-            <dd className="font-display text-4xl leading-none font-semibold tracking-tight whitespace-nowrap text-brand tabular-nums md:text-5xl">
+            <dd
+              className="font-display text-4xl leading-none font-black tracking-tight whitespace-nowrap text-brand tabular-nums md:text-5xl"
+              style={'color' in f ? { color: f.color } : undefined}
+            >
               {f.value}
             </dd>
           </div>
@@ -93,18 +107,14 @@ function Overview() {
         return (
           <li
             key={phase.id}
-            className={cn(
-              'flex flex-col rounded-3xl border bg-surface/70 p-6 sm:p-7',
-              active ? 'border-brand/60' : 'border-border',
-            )}
+            className="flex flex-col rounded-3xl border border-border bg-surface/70 p-6 sm:p-7"
+            style={active ? { borderColor: phaseColor(phase.id) } : undefined}
           >
             <div className="flex items-end justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span
-                  className={cn(
-                    'font-display text-6xl leading-[0.8] font-black tabular-nums',
-                    active ? 'text-brand' : 'text-foreground/25',
-                  )}
+                  className="font-display text-6xl leading-[0.8] font-black tabular-nums"
+                  style={{ color: phaseColor(phase.id) }}
                   aria-hidden
                 >
                   {i + 1}
@@ -118,7 +128,12 @@ function Overview() {
               </span>
             </div>
             <Pill className="mt-6 self-start">{phase.label}</Pill>
-            <BrandTitle as="h3" lines={phase.headline} className="mt-3 text-3xl" />
+            <BrandTitle
+              as="h3"
+              lines={phase.headline}
+              accent={phase.characters[0]}
+              className="mt-3 text-3xl"
+            />
 
             <p className="mt-6 text-sm font-medium text-muted-foreground">
               Bu aşamanın sonunda elinizde
@@ -137,7 +152,10 @@ function Overview() {
 
             <div className="mt-6 flex items-baseline justify-between gap-3 border-t border-border pt-4">
               <span className="text-sm text-muted-foreground">Tutar</span>
-              <span className="font-display text-3xl font-black whitespace-nowrap text-brand tabular-nums">
+              <span
+                className="font-display text-3xl font-black whitespace-nowrap tabular-nums"
+                style={{ color: phaseColor(phase.id) }}
+              >
                 {money(phaseTotal(phase.id))}
               </span>
             </div>
@@ -166,21 +184,21 @@ function PaymentFlow() {
         <ol className="relative grid gap-6 md:grid-cols-6 md:gap-0">
           {paymentSchedule.map((p) => {
             const advance = p.kind === 'advance'
-            const active = p.phaseId === activeId
+            const color = phaseColor(p.phaseId)
             return (
               <li key={`${p.phaseId}-${p.kind}`} className="relative pl-8 md:pr-4 md:pl-0">
                 <span
                   aria-hidden
-                  className={cn(
-                    'absolute top-0.5 left-0 block size-3.5 rounded-full border-2 md:static',
-                    active ? 'border-brand' : 'border-foreground/40',
-                    advance ? 'bg-background' : active ? 'bg-brand' : 'bg-foreground/40',
-                  )}
+                  className="absolute top-0.5 left-0 block size-3.5 rounded-full border-2 bg-background md:static"
+                  style={{ borderColor: color, backgroundColor: advance ? undefined : color }}
                 />
                 <Eyebrow className="md:mt-5">
                   {p.phaseLabel} · {advance ? 'Başta' : 'Teslimde'}
                 </Eyebrow>
-                <p className="mt-1.5 font-display text-2xl font-semibold whitespace-nowrap text-brand tabular-nums">
+                <p
+                  className="mt-1.5 font-display text-2xl font-black whitespace-nowrap tabular-nums"
+                  style={{ color }}
+                >
                   {money(p.amount)}
                 </p>
                 <p className="mt-1 text-sm leading-snug text-muted-foreground">{p.trigger}</p>
@@ -238,7 +256,7 @@ function YourPart() {
             aria-label={`${phase.label}: sizden beklenenler`}
             className="rounded-3xl border border-border bg-surface/70 p-6"
           >
-            <Eyebrow>{phase.label}</Eyebrow>
+            <Pill color={phase.characters[0]}>{phase.label}</Pill>
             <h4 className="mt-1 text-lg font-semibold">{phase.title}</h4>
             <ul className="mt-4 divide-y divide-border">
               {expectationsOf(phase).map((item) => (
@@ -275,10 +293,11 @@ function PhaseDetail({ phase }: { phase: Phase }) {
     <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:border-0 print:bg-transparent print:not-first:break-before-page">
       <summary className="bg-pattern flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none [--pattern-opacity:0.03] focus-visible:ring-2 focus-visible:ring-ring sm:px-7 sm:py-6 print:py-3 [&::-webkit-details-marker]:hidden">
         <span className="flex flex-col items-start gap-3 print:gap-2">
-          <Pill tone={phase.id === activeId ? 'lime' : 'neutral'}>{phase.label}</Pill>
+          <Pill color={phase.characters[0]}>{phase.label}</Pill>
           <BrandTitle
             as="h3"
             lines={phase.headline}
+            accent={phase.characters[0]}
             className="text-2xl sm:text-3xl print:text-2xl"
           />
         </span>
@@ -326,7 +345,10 @@ function PhaseDetail({ phase }: { phase: Phase }) {
             ))}
             <div className="flex justify-between gap-4 py-2.5 font-semibold">
               <dt>Aşama toplamı</dt>
-              <dd className="font-display whitespace-nowrap text-brand tabular-nums">
+              <dd
+                className="font-display whitespace-nowrap tabular-nums"
+                style={{ color: phaseColor(phase.id) }}
+              >
                 {money(phaseTotal(phase.id))}
               </dd>
             </div>
@@ -363,6 +385,7 @@ export function Roadmap() {
         <SectionHeading
           index="02"
           eyebrow="Yol Haritası"
+          accent="purple"
           title={['Proje yol', 'haritası.']}
           description="Üç aşama, sırasıyla. Her aşama bir ödemeyle başlar ve teslim toplantısıyla kapanır."
           className="print:mb-6"

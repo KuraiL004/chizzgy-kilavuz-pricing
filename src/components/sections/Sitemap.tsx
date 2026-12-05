@@ -233,6 +233,7 @@ export function Sitemap() {
         <SectionHeading
           index="03"
           eyebrow="Site Haritası"
+          accent="blue"
           title={['Web sitenizin', 'yapısı.']}
           description={`Üst menü ${menu.length} ana bölümden oluşur ve site toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır. Herhangi bir sayfaya tıklayarak etkileşimli önizlemesini açabilirsiniz.`}
         />
