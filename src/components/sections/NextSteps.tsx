@@ -160,7 +160,7 @@ function ClosingBand() {
   return (
     <section
       aria-label="Chizzgy"
-      className="bg-pattern overflow-hidden bg-olive py-16 [--pattern-opacity:0.04] md:py-24 print:hidden"
+      className="bg-pattern overflow-hidden py-16 [--pattern-opacity:0.04] md:py-24 print:hidden"
     >
       <div className="container-page flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
         <div>

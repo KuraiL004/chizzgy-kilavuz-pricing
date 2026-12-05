@@ -152,7 +152,7 @@ function Scope() {
 
 export function Investment() {
   return (
-    <section id="investment" className="relative bg-olive py-section print:break-before-page">
+    <section id="investment" className="relative py-section print:break-before-page">
       <div className="container-page">
         <SectionHeading
           index="05"

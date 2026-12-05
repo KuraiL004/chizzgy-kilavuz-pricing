@@ -228,7 +228,7 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
 export function Sitemap() {
   const total = countPages(project.sitemap)
   return (
-    <section id="sitemap" className="relative bg-olive py-section">
+    <section id="sitemap" className="relative py-section">
       <div className="container-page">
         <SectionHeading
           index="03"
