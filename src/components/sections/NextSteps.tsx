@@ -2,7 +2,7 @@ import { ArrowRight, AtSign, CalendarClock, Globe, Mail, MapPin, Phone } from 'l
 import { Button } from '@/components/ui/button'
 import { motion } from 'motion/react'
 import { BrandTitle, Pill } from '@/components/common/Brand'
-import { ChizzgyLogo } from '@/components/common/Logo'
+import { ChizzgyLogo, ChizzgyWordmark } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
 import { formatCurrency, formatDate } from '@/lib/format'
@@ -164,7 +164,7 @@ function ClosingBand() {
     >
       <div className="container-page flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
         <div>
-          <img src="/brand/wordmark.svg" alt="Chizzgy" className="mx-auto h-6 w-auto md:mx-0" />
+          <ChizzgyWordmark className="mx-auto block text-2xl md:mx-0" />
           {/* English line: lang="en" keeps "i" from turning into "İ" in uppercase. */}
           <BrandTitle
             lang="en"

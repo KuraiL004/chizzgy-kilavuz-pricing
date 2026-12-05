@@ -1,21 +1,36 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Chizzgy Studio logo: mark + wordmark, white SVGs taken unchanged from the
- * brand file (public/brand/). Size it with a height class (default h-7).
+ * Chizzgy Studio wordmark rendered in Coolvetica.
  */
-export function ChizzgyLogo({ className, compact }: { className?: string; compact?: boolean }) {
+export function ChizzgyWordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex h-7 items-center gap-[0.35em]', className)}>
-      <img src="/brand/mark.svg" alt={compact ? 'Chizzgy' : ''} className="h-full w-auto" />
-      {!compact && <img src="/brand/wordmark.svg" alt="Chizzgy" className="h-[44%] w-auto" />}
+    <span
+      className={cn(
+        "font-['Coolvetica',sans-serif] text-[22px] leading-none font-normal tracking-[0.04em] text-foreground select-none",
+        className,
+      )}
+    >
+      CHIZZGY
     </span>
   )
 }
 
 /**
- * Client logo from config, shown on a white tile so a full-colour logo reads
- * on the dark theme. Falls back to initials if no logo file is set.
+ * Chizzgy Studio logo: mark + wordmark. Size it with a height class (default h-7).
+ */
+export function ChizzgyLogo({ className, compact }: { className?: string; compact?: boolean }) {
+  return (
+    <span className={cn('inline-flex h-7 items-center gap-[0.35em]', className)}>
+      <img src="/brand/mark.svg" alt={compact ? 'Chizzgy' : ''} className="h-full w-auto" />
+      {!compact && <ChizzgyWordmark />}
+    </span>
+  )
+}
+
+/**
+ * Client logo from config, rendered directly on the dark theme without a white
+ * background tile. Falls back to initials if no logo file is set.
  */
 export function ClientLogo({
   name,
@@ -27,14 +42,10 @@ export function ClientLogo({
   className?: string
 }) {
   if (logo) {
+    const darkThemeSrc = logo === '/logos/kilavuz.png' ? '/logos/kilavuz-white.png' : logo
     return (
-      <span
-        className={cn(
-          'inline-flex h-14 items-center rounded-xl bg-white px-3 py-1.5 shadow-lg shadow-black/20',
-          className,
-        )}
-      >
-        <img src={logo} alt={name} className="h-full w-auto" />
+      <span className={cn('inline-flex h-14 items-center', className)}>
+        <img src={darkThemeSrc} alt={name} className="h-full w-auto" />
       </span>
     )
   }

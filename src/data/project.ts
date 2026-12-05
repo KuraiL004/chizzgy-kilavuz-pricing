@@ -305,12 +305,6 @@ export const project: ProjectConfig = {
             ],
           },
           {
-            code: 'B',
-            character: 'orange',
-            title: 'Aylık içerik, 1. ay',
-            steps: [{ label: 'Örneğin 12 video ve 10 post', at: 3 }],
-          },
-          {
             code: 'C',
             character: 'blue',
             title: 'Yayın işleri',
@@ -329,7 +323,7 @@ export const project: ProjectConfig = {
             note: 'Site bitmeden yayın başlamaz.',
           },
         ],
-        map: { rows: [['A', 'C'], ['B']] },
+        map: { rows: [['A', 'C']] },
         delivery: {
           title: 'Aşama 3 teslim toplantısı',
           text: 'Teslim tutanağı + kalan %50 + yayın planı',
