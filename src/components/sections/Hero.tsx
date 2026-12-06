@@ -1,8 +1,7 @@
 import { motion } from 'motion/react'
-import { ArrowDownRight, Clock, LayoutGrid, Wallet, X } from 'lucide-react'
+import { ArrowDownRight, Clock, LayoutGrid, Wallet } from 'lucide-react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
-import { ChizzgyLogo, ClientLogo } from '@/components/common/Logo'
 import { pricingSummary, project } from '@/data/project'
 import { formatCurrency, formatWeeks } from '@/lib/format'
 import { countPages, getTotalWeeks } from '@/lib/pricing'
@@ -45,17 +44,6 @@ export function Hero() {
           className="flex flex-wrap items-center gap-3"
         >
           <Pill tone="light">Proje teklifi</Pill>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease }}
-          className="mt-8 inline-flex items-center gap-4 rounded-xl border border-border-strong bg-surface/80 px-4 py-2 shadow-lg shadow-black/25 backdrop-blur-sm"
-        >
-          <ClientLogo name={client.name} logo={client.logo} />
-          <X className="size-3.5 shrink-0 text-subtle-foreground" aria-label="ve" />
-          <ChizzgyLogo />
         </motion.div>
 
         <motion.div
