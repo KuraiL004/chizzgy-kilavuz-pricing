@@ -5,7 +5,6 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { paymentSchedule, pricingSummary, project } from '@/data/project'
-import { characterColor } from '@/lib/brand'
 import { formatCurrency, formatDate } from '@/lib/format'
 
 const { pricing, client } = project
@@ -33,14 +32,11 @@ function LineItems() {
             <tr className="bg-secondary/40">
               <th scope="rowgroup" className="px-5 py-3 text-left sm:px-7">
                 <span className="flex flex-wrap items-baseline gap-x-2.5">
-                  <Pill color={phase.characters[0]}>{phase.label}</Pill>
+                  <Pill color="green">{phase.label}</Pill>
                   <span className="text-sm font-medium text-muted-foreground">{phase.title}</span>
                 </span>
               </th>
-              <td
-                className="px-5 py-3 text-right font-display text-sm font-bold whitespace-nowrap tabular-nums sm:px-7"
-                style={{ color: characterColor(phase.characters[0]) }}
-              >
+              <td className="px-5 py-3 text-right font-display text-sm font-bold whitespace-nowrap text-char-green tabular-nums sm:px-7">
                 {money(phaseTotal(phase.id))}
               </td>
             </tr>
@@ -110,10 +106,16 @@ function Scope() {
   return (
     <Tabs defaultValue="included" className="gap-6">
       <TabsList className="h-11! rounded-full bg-surface p-1">
-        <TabsTrigger value="included" className="rounded-full px-5 data-active:bg-secondary!">
+        <TabsTrigger
+          value="included"
+          className="rounded-full px-5 data-active:bg-char-green! data-active:text-brand-foreground!"
+        >
           Dahil olanlar
         </TabsTrigger>
-        <TabsTrigger value="excluded" className="rounded-full px-5 data-active:bg-secondary!">
+        <TabsTrigger
+          value="excluded"
+          className="rounded-full px-5 data-active:bg-char-green! data-active:text-brand-foreground!"
+        >
           Dahil olmayanlar
         </TabsTrigger>
       </TabsList>
@@ -124,7 +126,7 @@ function Scope() {
               key={item}
               className="flex items-start gap-3 rounded-xl border border-border bg-surface/60 p-4 text-sm"
             >
-              <Check className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <Check className="mt-0.5 size-4 shrink-0 text-char-green" aria-hidden />
               {item}
             </li>
           ))}
