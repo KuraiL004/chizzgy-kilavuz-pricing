@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import type { Character } from '@/data/types'
+import { FlipText } from './FlipText'
 import { CHARACTER_NAME, FIGURE_SCALE, characterColor } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 
@@ -40,7 +41,7 @@ export function BrandTitle({
         className={cn('block', !accent && 'text-brand')}
         style={accent ? { color: characterColor(accent) } : undefined}
       >
-        {lines[1]}
+        {typeof lines[1] === 'string' ? <FlipText text={lines[1]} /> : lines[1]}
       </span>
     </Tag>
   )

@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { FlipText } from '@/components/common/FlipText'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
@@ -43,7 +44,7 @@ function phaseHeadline(phase: Phase): [ReactNode, ReactNode] {
   if (line1.startsWith('Tasarım')) {
     return [
       <>
-        <span className="text-char-pink">Tasarım</span>
+        <FlipText text="Tasarım" className="text-char-pink" />
         {line1.slice('Tasarım'.length)}
       </>,
       line2,
