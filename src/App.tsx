@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Header } from '@/components/layout/Header'
@@ -9,7 +10,15 @@ import { Roadmap } from '@/components/sections/Roadmap'
 import { Sitemap } from '@/components/sections/Sitemap'
 import { PreviewProvider } from '@/previews/PreviewProvider'
 
+type CubeRollWindow = Window & { CubeRoll?: { init: (scope?: ParentNode) => void } }
+
 export default function App() {
+  // public/cube-roll.js animates every [data-cube-roll] element; the page is
+  // rendered by React after the script has run, so start it once mounted.
+  useEffect(() => {
+    ;(window as CubeRollWindow).CubeRoll?.init()
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
       <TooltipProvider delayDuration={150}>

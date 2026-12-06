@@ -10,7 +10,6 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BrandTitle, Pill } from '@/components/common/Brand'
-import { FlipText } from '@/components/common/FlipText'
 import { ChizzgyLogo, ChizzgyWordmark } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
@@ -235,15 +234,13 @@ function ClosingBand() {
           <span className="block">Her proje</span>
           <span className="block">
             bir{' '}
-            <FlipText
-              text={[
-                { text: 'Ç', className: 'text-char-orange' },
-                { text: 'İ', className: 'text-char-blue' },
-                { text: 'Z', className: 'text-char-purple' },
-                { text: 'G', className: 'text-char-green' },
-                { text: 'İ', className: 'text-char-pink' },
-              ]}
-            />{' '}
+            <span data-cube-roll>
+              <span className="text-char-orange">Ç</span>
+              <span className="text-char-blue">İ</span>
+              <span className="text-char-purple">Z</span>
+              <span className="text-char-green">G</span>
+              <span className="text-char-pink">İ</span>
+            </span>{' '}
             ile başlar.
           </span>
         </h2>
