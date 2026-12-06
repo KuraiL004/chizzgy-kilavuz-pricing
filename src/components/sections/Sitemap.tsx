@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, MessageCircle, MousePointerClick } from 'lucide-react'
+import { ArrowDown, Eye, MessageCircle, MousePointerClick } from 'lucide-react'
 import { motion } from 'motion/react'
 import { Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
@@ -54,12 +54,12 @@ function NodeCard({ page, className }: { page: SitemapPage; className?: string }
           <PageIcon page={page} className="size-4 shrink-0 opacity-80" />
           <span className="font-display text-[15px] leading-tight font-semibold">{page.title}</span>
         </span>
-        <ArrowUpRight
+        <Eye
           className={cn(
             'size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
             page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-char-blue',
           )}
-          aria-hidden
+          aria-label="Önizle"
         />
       </span>
       <PathText path={page.path} />
@@ -81,9 +81,9 @@ function NodeRow({ page }: { page: SitemapPage }) {
       )}
     >
       <span className="text-foreground/90">{page.title}</span>
-      <ArrowUpRight
+      <Eye
         className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-char-blue group-hover:opacity-100"
-        aria-hidden
+        aria-label="Önizle"
       />
     </button>
   )
