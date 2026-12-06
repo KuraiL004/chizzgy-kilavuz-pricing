@@ -20,7 +20,7 @@ const listed = (p: SitemapPage) => (p.children ?? []).filter((c) => !c.template)
 /** Allow line breaks only after slashes. */
 function PathText({ path }: { path: string }) {
   return (
-    <span className="font-mono text-[11px] text-subtle-foreground group-[.is-featured]:text-background/60">
+    <span className="font-mono text-[11px] text-subtle-foreground group-[.is-featured]:text-brand-foreground/70">
       {path.split(/(?<=\/)/).map((part, i) => (
         <span key={i}>
           {part}
@@ -42,10 +42,10 @@ function NodeCard({ page, className }: { page: SitemapPage; className?: string }
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       aria-label={`${page.title} — önizlemeyi aç`}
       className={cn(
-        'group flex w-full flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'group flex w-full flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-char-blue',
         page.featured
-          ? 'is-featured border-foreground bg-foreground text-background hover:bg-foreground/90'
-          : 'border-border-strong bg-surface-raised hover:border-foreground/40',
+          ? 'is-featured border-char-blue bg-char-blue text-brand-foreground hover:bg-char-blue/90'
+          : 'border-border-strong bg-surface-raised hover:border-char-blue/60',
         className,
       )}
     >
@@ -57,7 +57,7 @@ function NodeCard({ page, className }: { page: SitemapPage; className?: string }
         <ArrowUpRight
           className={cn(
             'size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
-            page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-foreground',
+            page.featured ? 'opacity-70' : 'text-subtle-foreground group-hover:text-char-blue',
           )}
           aria-hidden
         />
@@ -76,13 +76,13 @@ function NodeRow({ page }: { page: SitemapPage }) {
       onClick={() => openPreview(page.id)}
       title={page.path}
       className={cn(
-        'group flex w-full items-center justify-between gap-2 border-l-[3px] bg-surface/70 px-3 py-2 text-left text-sm leading-snug transition-colors outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-ring',
-        page.featured ? 'border-foreground' : 'border-border-strong hover:border-foreground/50',
+        'group flex w-full items-center justify-between gap-2 border-l-[3px] bg-surface/70 px-3 py-2 text-left text-sm leading-snug transition-colors outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-char-blue',
+        page.featured ? 'border-char-blue' : 'border-border-strong hover:border-char-blue/60',
       )}
     >
       <span className="text-foreground/90">{page.title}</span>
       <ArrowUpRight
-        className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-foreground group-hover:opacity-100"
+        className="size-3.5 shrink-0 text-subtle-foreground opacity-0 transition-opacity group-hover:text-char-blue group-hover:opacity-100"
         aria-hidden
       />
     </button>
@@ -95,10 +95,10 @@ function TemplateNode({ page }: { page: SitemapPage }) {
     <button
       type="button"
       onClick={() => openPreview(page.id)}
-      className="group flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-foreground/40 px-8 py-4 text-center transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-char-blue/50 px-8 py-4 text-center transition-colors outline-none hover:border-char-blue hover:bg-char-blue/5 focus-visible:ring-2 focus-visible:ring-char-blue"
     >
       <span className="flex items-center gap-2 font-display font-semibold">
-        <PageIcon page={page} className="size-4" /> {page.title}
+        <PageIcon page={page} className="size-4 text-char-blue" /> {page.title}
       </span>
       <span className="max-w-sm text-xs text-muted-foreground">{page.description}</span>
     </button>
@@ -121,19 +121,19 @@ function Legend() {
   return (
     <ul className="mb-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
       <li className="flex items-center gap-2">
-        <span className="size-3.5 rounded bg-foreground" /> Öncelikli sayfa
+        <span className="size-3.5 rounded bg-char-blue" /> Öncelikli sayfa
       </li>
       <li className="flex items-center gap-2">
         <span className="size-3.5 rounded border border-border-strong bg-surface-raised" /> Ana
         bölüm / kategori
       </li>
       <li className="flex items-center gap-2">
-        <span className="size-3.5 rounded border-2 border-dashed border-foreground/40" /> Şablon
+        <span className="size-3.5 rounded border-2 border-dashed border-char-blue/60" /> Şablon
         sayfa
       </li>
       <li className="flex items-center gap-2">
-        <MousePointerClick className="size-4 text-muted-foreground" aria-hidden /> Tıklayınca
-        önizleme açılır
+        <MousePointerClick className="size-4 text-char-blue" aria-hidden /> Tıklayınca önizleme
+        açılır
       </li>
     </ul>
   )
@@ -165,7 +165,7 @@ function Overview() {
                 {hasGrandchildren(page) && (
                   <a
                     href={`#sitemap-${page.id}`}
-                    className="mt-2 flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+                    className="mt-2 flex items-center gap-1.5 text-sm font-medium text-char-blue underline-offset-4 hover:underline"
                   >
                     Detay aşağıda <ArrowDown className="size-3.5" aria-hidden />
                   </a>
@@ -186,9 +186,9 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
   return (
     <div id={`sitemap-${page.id}`} className="scroll-mt-24">
       <Reveal className="mb-8 max-w-3xl">
-        <Pill tone="light">03.{index + 1}</Pill>
+        <Pill color="blue">03.{index + 1}</Pill>
         <h3 className="mt-3 font-display text-3xl font-black tracking-[-0.01em] uppercase md:text-4xl">
-          {page.title} Yapısı
+          {page.title} <span className="text-char-blue">Yapısı</span>
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           {page.description} Projeler tek bir şablonla girilir ve etiketlerine göre ilgili
@@ -238,7 +238,7 @@ export function Sitemap() {
           description={`Üst menü ${menu.length} ana bölümden oluşur ve site toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır. Herhangi bir sayfaya tıklayarak etkileşimli önizlemesini açabilirsiniz.`}
         />
         <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface/70 px-5 py-4 text-sm">
-          <span className="rounded-full bg-foreground px-3 py-1 font-display text-xs font-semibold text-background">
+          <span className="rounded-full bg-char-blue px-3 py-1 font-display text-xs font-semibold text-brand-foreground">
             Teklif Al
           </span>
           <span className="flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-white">
