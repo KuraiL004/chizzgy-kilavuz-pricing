@@ -72,7 +72,7 @@ export const project: ProjectConfig = {
         characters: ['green'],
         description:
           'İki marka için brandbook ve pazarlama stratejisi hazırlanır; web sitelerinin sitemap, wireframe ve metinleri bu temelin üzerine kurulur.',
-        outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', '3 sitenin planı ve metinleri'],
+        outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', '1 sitenin planı ve metinleri'],
         gate: 'Sözleşme imzası + %50 avans',
         startEvent: 'Sözleşme imzası',
         packages: [
@@ -163,9 +163,9 @@ export const project: ProjectConfig = {
         description:
           'Onaylanan marka kimliğiyle UI/UX tasarımı yapılır, sitenin altyapısı kurulur ve test videolarıyla görsel dil sahada denenir.',
         outcomes: [
-          '3 sitenin tasarımı',
+          '1 sitenin tasarımı',
           'Sitenin altyapısı ve sunucusu',
-          '2 × 4’lü standart video paketi (paket başı 4 video + 2 post)',
+          '8 video ve 4 poster',
           'Görsel ve video kullanım rehberi',
         ],
         gate: 'Aşama 2 için %50 avans',
