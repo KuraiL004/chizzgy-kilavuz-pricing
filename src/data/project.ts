@@ -334,7 +334,6 @@ export const project: ProjectConfig = {
             description:
               'Frontend–backend birleştirme, hreflang, Core Web Vitals, QA ve yayın işleri',
             price: 4920,
-            note: 'Aşama 1’deki Web kalemine eklenen 77 ₼ bu aşamadan düşüldü.',
           },
         ],
         advancePercent: 50,
