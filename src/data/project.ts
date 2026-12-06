@@ -165,7 +165,7 @@ export const project: ProjectConfig = {
         outcomes: [
           '3 sitenin tasarımı',
           'Sitenin altyapısı ve sunucusu',
-          '8 test video ve posterleri',
+          '2 × 4’lü standart video paketi (paket başı 4 video + 2 post)',
           'Görsel ve video kullanım rehberi',
         ],
         gate: 'Aşama 2 için %50 avans',
@@ -196,7 +196,7 @@ export const project: ProjectConfig = {
           {
             code: 'C',
             character: 'orange',
-            title: '2 × 4’lü standart paket (4 test video + poster)',
+            title: '2 × 4’lü standart video paketi (paket başı 4 video + 2 post)',
             plainTitle: 'Test videoları',
             steps: [
               { label: 'Video ve foto moodboard' },
@@ -212,7 +212,7 @@ export const project: ProjectConfig = {
                 label: 'Çekim',
                 detail: 'Çekim gününde web sitesi için ürün ve mekân fotoğrafları da çekilir',
               },
-              { label: 'Montaj ve poster tasarımı' },
+              { label: 'Montaj ve post tasarımı' },
               {
                 id: 'p2-final',
                 label: 'Videoların son onayı',
@@ -283,12 +283,7 @@ export const project: ProjectConfig = {
         characters: ['blue'],
         description:
           'Site tamamlanır, TR ve AZ sürümleri yayına alınır; ardından genişletilmiş aylık sözleşmeyle SEO, GEO ve AIO çalışmaları başlar.',
-        outcomes: [
-          'TR ve AZ siteleri yayında',
-          '1. ayın içeriği (örn. 12 video, 10 post)',
-          'Ziyaretçi ölçümü ve Google kaydı',
-          'Yayın planı',
-        ],
+        outcomes: ['TR ve AZ siteleri yayında', 'Ziyaretçi ölçümü ve Google kaydı', 'Yayın planı'],
         gate: '%50 avans + aylık sözleşme imzası',
         startEvent: 'Aylık sözleşme imzası',
         packages: [
