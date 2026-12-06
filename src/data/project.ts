@@ -282,10 +282,10 @@ export const project: ProjectConfig = {
         headline: ['Tamamlama', 've yayın.'],
         characters: ['blue'],
         description:
-          'Site tamamlanır, TR ve AZ sürümleri yayına alınır; ardından genişletilmiş aylık sözleşmeyle SEO, GEO ve AIO çalışmaları başlar.',
+          'Site tamamlanır, test edilir ve yayına alınır; analitik ölçüm ve Google kaydı yapılarak teslim edilir.',
         outcomes: ['TR ve AZ siteleri yayında', 'Ziyaretçi ölçümü ve Google kaydı', 'Yayın planı'],
-        gate: '%50 avans + aylık sözleşme imzası',
-        startEvent: 'Aylık sözleşme imzası',
+        gate: 'Aşama 3 için %50 avans',
+        startEvent: 'Aşama 3 başlangıcı',
         packages: [
           {
             code: 'A',
@@ -319,7 +319,6 @@ export const project: ProjectConfig = {
           title: 'Aşama 3 teslim toplantısı',
           text: 'Teslim tutanağı + kalan %50 + yayın planı',
         },
-        followUps: [{ title: 'Genişletilmiş aylık sözleşme', text: 'SEO, GEO ve AIO başlangıcı' }],
         payments: [
           {
             title: 'Sitenin tamamlanması ve yayın',
