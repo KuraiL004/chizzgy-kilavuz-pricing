@@ -43,7 +43,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease }}
           className="flex flex-wrap items-center gap-3"
         >
-          <Pill tone="light">Proje teklifi</Pill>
+          <Pill color="pink">Proje teklifi</Pill>
         </motion.div>
 
         <motion.div
