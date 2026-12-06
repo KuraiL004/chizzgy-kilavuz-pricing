@@ -86,7 +86,7 @@ export function BrowserFrame({
       )}
     >
       {/* Chrome */}
-      <div className="flex shrink-0 items-center gap-2 border-b border-black/30 bg-[#1b2440] px-3 py-2 sm:gap-3 sm:px-4">
+      <div className="flex shrink-0 items-center gap-2 border-b border-black/30 bg-[var(--brand-ink-700)] px-3 py-2 sm:gap-3 sm:px-4">
         <div className="hidden items-center gap-1.5 sm:flex" aria-hidden>
           <span className="size-3 rounded-full bg-[#ff5f57]" />
           <span className="size-3 rounded-full bg-[#febc2e]" />

@@ -35,7 +35,7 @@ export function PagePreviews() {
               <li key={page.id}>
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
                   <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-2xl hover:shadow-black/40 has-focus-visible:ring-2 has-focus-visible:ring-ring">
-                    <div className="relative border-b border-border bg-[#1b2440] p-2 pt-0">
+                    <div className="relative border-b border-border bg-[var(--brand-ink-700)] p-2 pt-0">
                       <div className="flex h-7 items-center gap-1.5 px-1" aria-hidden>
                         <span className="size-2 rounded-full bg-[#ff5f57]" />
                         <span className="size-2 rounded-full bg-[#febc2e]" />
