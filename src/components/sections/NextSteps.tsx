@@ -230,10 +230,20 @@ function ClosingBand() {
     <section aria-label="Chizzgy" className="overflow-hidden py-12 md:py-16 print:hidden">
       <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
         <ChizzgyWordmark className="text-2xl" />
-        <BrandTitle
-          lines={['Her proje', 'bir CHIZZGY ile başlar.']}
-          className="mt-6 text-5xl sm:text-6xl lg:text-7xl"
-        />
+        <h2 className="mt-6 font-display text-5xl leading-[0.92] font-black tracking-[-0.02em] text-balance uppercase sm:text-6xl lg:text-7xl">
+          <span className="block">Her proje</span>
+          <span className="block">
+            bir{' '}
+            <span>
+              <span className="text-char-orange">Ç</span>
+              <span className="text-char-blue">İ</span>
+              <span className="text-char-purple">Z</span>
+              <span className="text-char-green">G</span>
+              <span className="text-char-pink">İ</span>
+            </span>{' '}
+            ile başlar.
+          </span>
+        </h2>
       </div>
     </section>
   )
