@@ -290,7 +290,7 @@ export const project: ProjectConfig = {
           {
             code: 'A',
             character: 'blue',
-            title: 'Sitenin tamamlanması',
+            title: 'Sitenin tamamlanması ve yayın',
             steps: [
               {
                 label: 'Frontend ve backend birleştirilir',
@@ -301,13 +301,6 @@ export const project: ProjectConfig = {
                 detail: 'TR ve AZ sitelerinin Google’da doğru ülkede çıkması (hreflang)',
               },
               { label: 'Sitenin hızı', detail: 'Core Web Vitals optimizasyonu' },
-            ],
-          },
-          {
-            code: 'C',
-            character: 'blue',
-            title: 'Yayın işleri',
-            steps: [
               { label: 'Test ve cihaz testleri', detail: 'Test (QA) ve cihaz testleri' },
               { label: 'Canlıya alma ve SSL' },
               {
@@ -319,10 +312,9 @@ export const project: ProjectConfig = {
                 detail: 'Yayın sonrası hız ve indeks kontrolü',
               },
             ],
-            note: 'Site bitmeden yayın başlamaz.',
           },
         ],
-        map: { rows: [['A', 'C']] },
+        map: { rows: [['A']] },
         delivery: {
           title: 'Aşama 3 teslim toplantısı',
           text: 'Teslim tutanağı + kalan %50 + yayın planı',
