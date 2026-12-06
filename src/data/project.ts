@@ -159,7 +159,7 @@ export const project: ProjectConfig = {
         label: 'Aşama 2',
         title: 'Tasarım, Altyapı & Prodüksiyon',
         headline: ['Tasarım, altyapı', 'prodüksiyon.'],
-        characters: ['orange'],
+        characters: ['orange', 'pink'],
         description:
           'Onaylanan marka kimliğiyle UI/UX tasarımı yapılır, sitenin altyapısı kurulur ve test videolarıyla görsel dil sahada denenir.',
         outcomes: [

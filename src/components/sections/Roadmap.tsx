@@ -37,6 +37,21 @@ const phaseColor = (id: string) => {
   return p ? characterColor(p.characters[0]) : undefined
 }
 
+/** Colour the word "Tasarım" pink when it opens a phase's first line. */
+function phaseHeadline(phase: Phase): [ReactNode, ReactNode] {
+  const [line1, line2] = phase.headline
+  if (line1.startsWith('Tasarım')) {
+    return [
+      <>
+        <span className="text-char-pink">Tasarım</span>
+        {line1.slice('Tasarım'.length)}
+      </>,
+      line2,
+    ]
+  }
+  return [line1, line2]
+}
+
 const approvalCount = phases.reduce((n, p) => n + approvalsOf(p).length, 0)
 
 /** Small label above a block, as a rounded pill (deck name-card style). */
@@ -130,7 +145,7 @@ function Overview() {
             <Pill className="mt-6 self-start">{phase.label}</Pill>
             <BrandTitle
               as="h3"
-              lines={phase.headline}
+              lines={phaseHeadline(phase)}
               accent={phase.characters[0]}
               className="mt-3 text-3xl"
             />
@@ -296,7 +311,7 @@ function PhaseDetail({ phase }: { phase: Phase }) {
           <Pill color={phase.characters[0]}>{phase.label}</Pill>
           <BrandTitle
             as="h3"
-            lines={phase.headline}
+            lines={phaseHeadline(phase)}
             accent={phase.characters[0]}
             className="text-2xl sm:text-3xl print:text-2xl"
           />

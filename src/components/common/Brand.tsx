@@ -21,7 +21,7 @@ export function BrandTitle({
   lang,
   className,
 }: {
-  lines: [string, string]
+  lines: [ReactNode, ReactNode]
   lang?: string
   as?: 'h1' | 'h2' | 'h3'
   accent?: Character
