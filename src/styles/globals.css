@@ -198,6 +198,10 @@
   .flip-word {
     display: inline-block;
     white-space: nowrap;
+  }
+  /* Untransformed letter box: measured by JS, gives the cube its perspective. */
+  .flip-letter {
+    display: inline-block;
     perspective: 6em;
   }
   .flip-cube {

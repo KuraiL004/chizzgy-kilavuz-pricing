@@ -88,7 +88,7 @@ Building blocks live in `src/components/common/Brand.tsx`:
 
 - `BrandTitle` is the two-line heading: line 1 white, line 2 in a character accent (lime by default). Each phase sets its two lines in `headline`.
 - `Pill` is the small rounded label.
-- `FlipText` makes highlighted text (heading line 2, "Tasarım", "ÇİZGİ") turn letter by letter like 3D cubes. On hover the letters turn up 90° and stay there; on leave they turn back. The turns run in JS with the Web Animations API, a running turn is never cut short, and nothing moves when the user prefers reduced motion. Its styles are the `.flip-*` classes in `globals.css`.
+- `FlipText` makes highlighted text (heading line 2, "Tasarım", "ÇİZGİ") turn letter by letter like 3D cubes. On hover the letters turn up 90° and stay there; on leave they turn back. Both moves ripple out from the letter nearest the pointer, 40 ms per letter of distance. The turns run in JS with the Web Animations API, a running turn is never cut short, and nothing moves when the user prefers reduced motion. Its styles are the `.flip-*` classes in `globals.css`.
 - `Figure` and `Avatar` show the characters.
 
 Colors come from the characters:
