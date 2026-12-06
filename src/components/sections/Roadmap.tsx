@@ -385,7 +385,7 @@ export function Roadmap() {
         <SectionHeading
           index="02"
           eyebrow="Yol Haritası"
-          accent="purple"
+          accent="green"
           title={['Proje yol', 'haritası.']}
           description="Üç aşama, sırasıyla. Her aşama bir ödemeyle başlar ve teslim toplantısıyla kapanır."
           className="print:mb-6"

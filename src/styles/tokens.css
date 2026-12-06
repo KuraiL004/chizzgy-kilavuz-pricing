@@ -18,10 +18,10 @@
 
   /* ── Character colours: one character per work area ── */
   --char-pink: #ff71ab; /* design: brandbook, UI/UX */
-  --char-purple: #8034fb; /* strategy */
+  --char-purple: #8034fb; /* cybersecurity */
   --char-blue: #21cbf9; /* web & tech */
   --char-orange: #ff4412; /* production */
-  --char-green: #b3df41; /* growth: SEO, GEO, AIO */
+  --char-green: #b3df41; /* marketing & growth: strategy, SEO, GEO, AIO */
 
   /* ── Semantic colors (consumed by shadcn/ui + sections) ── */
   --background: var(--brand-ink-900);

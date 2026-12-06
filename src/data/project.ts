@@ -69,7 +69,7 @@ export const project: ProjectConfig = {
         label: 'Aşama 1',
         title: 'Marka & Strateji Temeli',
         headline: ['Marka ve', 'strateji.'],
-        characters: ['purple', 'pink'],
+        characters: ['pink', 'green'],
         description:
           'İki marka için brandbook ve pazarlama stratejisi hazırlanır; web sitelerinin sitemap, wireframe ve metinleri bu temelin üzerine kurulur.',
         outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', '3 sitenin planı ve metinleri'],
@@ -98,7 +98,7 @@ export const project: ProjectConfig = {
           },
           {
             code: 'B',
-            character: 'purple',
+            character: 'green',
             title: '2 Marketing Strategy (her biri için)',
             plainTitle: 'Pazarlama stratejileri',
             steps: [

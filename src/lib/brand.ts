@@ -2,10 +2,10 @@ import type { Character } from '@/data/types'
 
 export const CHARACTER_NAME: Record<Character, string> = {
   pink: 'Tasarım',
-  purple: 'Strateji',
+  purple: 'Siber güvenlik',
   blue: 'Web ve teknik',
   orange: 'Prodüksiyon',
-  green: 'Büyüme',
+  green: 'Pazarlama ve büyüme',
 }
 
 /** CSS colour of each character (tokens.css). */

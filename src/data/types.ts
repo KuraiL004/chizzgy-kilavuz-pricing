@@ -54,8 +54,8 @@ export interface AgencyInfo {
 
 /**
  * Chizzgy characters, one per work area, always with the same meaning:
- * pink = design (brandbook, UI/UX), purple = strategy, blue = web & tech,
- * orange = production (video, shoots, content), green = growth (SEO/GEO/AIO).
+ * pink = design (brandbook, UI/UX), purple = cybersecurity, blue = web & tech,
+ * orange = production (video, shoots, content), green = marketing & growth (strategy, SEO/GEO/AIO).
  */
 export type Character = 'pink' | 'purple' | 'blue' | 'orange' | 'green'
 

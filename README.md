@@ -79,10 +79,10 @@ Each character stands for one kind of work. Set it with `character` on every wor
 | Character | Work                                         |
 | --------- | -------------------------------------------- |
 | pink      | Design (brandbook, UI/UX)                    |
-| purple    | Strategy                                     |
+| purple    | Cybersecurity                                |
 | blue      | Web and technical (sitemap, backend, launch) |
 | orange    | Production (videos, shoots, monthly content) |
-| green     | Growth (SEO, GEO, AIO, monthly contract)     |
+| green     | Marketing & growth (strategy, SEO, GEO, AIO) |
 
 Building blocks live in `src/components/common/Brand.tsx`:
 
