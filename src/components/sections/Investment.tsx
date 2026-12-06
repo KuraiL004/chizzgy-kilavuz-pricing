@@ -120,7 +120,7 @@ function Scope() {
         </TabsTrigger>
       </TabsList>
       <TabsContent value="included">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {pricing.included.map((item) => (
             <li
               key={item}
@@ -133,7 +133,7 @@ function Scope() {
         </ul>
       </TabsContent>
       <TabsContent value="excluded">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {pricing.excluded.map((item) => (
             <li
               key={item}

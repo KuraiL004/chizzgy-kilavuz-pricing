@@ -655,19 +655,14 @@ export const project: ProjectConfig = {
 
   pricing: {
     included: [
-      '2 brandbook (Kılavuz ve Duvar kağıdı projesi)',
-      '2 marketing strategy',
-      'TR, AZ ve Wallpaper siteleri için sitemap, wireframe ve copywriting',
-      'UI/UX tasarımı ve sitenin geliştirilmesi',
-      '2 × 4’lü standart paket: 4 test video + poster',
-      'Web sitesi için ürün ve mekân fotoğrafları',
-      'On-page SEO, schema markup ve hreflang',
-      'Visual & Motion Guidelines',
-      'GA4, GTM, Search Console ve XML sitemap kurulumu',
-      'Aylık içerik, 1. ay (örneğin 12 video ve 10 post)',
+      '2 kurumsal kimlik',
+      '2 marketing stratejisi',
+      '2 adet 4’lü standart video paketi (her pakette 4 video + 2 post tasarımı)',
+      '1 web sitesi',
     ],
     excluded: [
-      'Aylık SEO, GEO ve AIO çalışmaları (ayrı aylık sözleşme)',
+      'Aylık SEO ve GEO çalışmaları',
+      'Web sitesi için aylık bakım',
       'Domain ve hosting ücretleri',
       'Reklam bütçeleri (Google, Meta)',
     ],
