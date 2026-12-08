@@ -1,5 +1,12 @@
-import type { ReactNode } from 'react'
-import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
+import { Avatar, BrandTitle, Figure, Pill } from '@/components/common/Brand'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { project, type Phase } from '@/data/project'
@@ -10,8 +17,9 @@ import { characterColor } from '@/lib/brand'
 /*
  * Written for CEOs, in two layers:
  *   1. Overview — what do I get at the end of each phase?
- *   2. Details  — a horizontal work map per phase (data/roadmap.ts): which work
- *                 runs in parallel and where your approval is needed. No dates.
+ *   2. Details  — one collapsible row per phase (closed by default) that opens
+ *                 its work map (data/roadmap.ts): what runs in parallel and
+ *                 where your approval is needed. No dates.
  * Money lives only in the Investment section.
  */
 
@@ -113,25 +121,92 @@ function Overview() {
   )
 }
 
-/* ── 2. Detail layer: one horizontal work map per phase ───────────────── */
+/* ── 2. Detail layer: one collapsible row per phase, opening to its work map ── */
 
-function PhaseDetail({ phase }: { phase: Phase }) {
+function PhaseDetail({ phase, index }: { phase: Phase; index: number }) {
+  const map = phaseMaps[phase.id]
+  const approvals = map.lanes.reduce((n, l) => n + (l.approvals?.length ?? 0), 0)
+  const heads = [...new Set(map.lanes.map((l) => l.character))]
   return (
-    <article className="flex flex-col gap-4 print:break-inside-avoid print:not-first:break-before-page">
-      <div className="flex flex-col gap-2">
-        <h4 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-lg leading-snug font-bold sm:text-xl">
-          <span style={{ color: phaseColor(phase.id) }}>{phase.label}</span>
-          <span>
-            <span aria-hidden className="mr-2 text-subtle-foreground">
-              ·
+    <AccordionItem
+      value={phase.id}
+      className="border-b border-border first:border-t print:break-inside-avoid print:not-first:break-before-page"
+    >
+      <AccordionTrigger className="items-center gap-4 rounded-none py-5 hover:no-underline sm:gap-6 sm:py-6 [&>[data-slot=accordion-trigger-icon]]:size-5">
+        <span
+          aria-hidden
+          className="w-8 shrink-0 font-display text-4xl leading-none font-[1000] tabular-nums sm:w-10 sm:text-5xl"
+          style={{ color: phaseColor(phase.id) }}
+        >
+          {index + 1}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="flex flex-col font-display text-lg leading-snug font-bold sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:text-xl">
+            <span style={{ color: phaseColor(phase.id) }}>{phase.label}</span>
+            <span>
+              <span aria-hidden className="mr-2 text-subtle-foreground max-sm:hidden">
+                ·
+              </span>
+              {phase.title}
             </span>
-            {phase.title}
           </span>
-        </h4>
+          <span className="text-sm font-medium text-muted-foreground">
+            {map.lanes.length} iş kolu · {approvals ? `${approvals} onay noktası` : 'ara onay yok'}
+          </span>
+        </span>
+        <span aria-hidden className="hidden shrink-0 items-center -space-x-1.5 md:flex">
+          {heads.map((c) => (
+            <Avatar key={c} character={c} className="h-8" />
+          ))}
+        </span>
+        <span className="hidden shrink-0 text-sm font-medium text-muted-foreground sm:inline print:hidden">
+          <span className="group-aria-expanded/accordion-trigger:hidden">Haritayı gör</span>
+          <span className="hidden group-aria-expanded/accordion-trigger:inline">Gizle</span>
+        </span>
+      </AccordionTrigger>
+      {/* overflow-y clips the open/close animation; overflow-x stays visible so the
+          wide desktop map can break out of the column. */}
+      <AccordionContent
+        style={{ overflowX: 'visible', overflowY: 'clip' }}
+        className="flex h-auto flex-col gap-5 pt-1 pb-8 [&_p:not(:last-child)]:mb-0"
+      >
         <p className="max-w-3xl leading-relaxed text-muted-foreground">{phase.description}</p>
-      </div>
-      <PhaseMap phase={phase} map={phaseMaps[phase.id]} />
-    </article>
+        <PhaseMap phase={phase} map={map} />
+      </AccordionContent>
+    </AccordionItem>
+  )
+}
+
+/** Open every phase while printing, then restore what the reader had open. */
+function usePrintOpenAll(open: string[], setOpen: (v: string[]) => void) {
+  const beforePrint = useRef<string[] | null>(null)
+  useEffect(() => {
+    const onBefore = () => {
+      beforePrint.current ??= open
+      flushSync(() => setOpen(phases.map((p) => p.id)))
+    }
+    const onAfter = () => {
+      setOpen(beforePrint.current ?? [])
+      beforePrint.current = null
+    }
+    window.addEventListener('beforeprint', onBefore)
+    window.addEventListener('afterprint', onAfter)
+    return () => {
+      window.removeEventListener('beforeprint', onBefore)
+      window.removeEventListener('afterprint', onAfter)
+    }
+  }, [open, setOpen])
+}
+
+function PhaseDetails() {
+  const [open, setOpen] = useState<string[]>([])
+  usePrintOpenAll(open, setOpen)
+  return (
+    <Accordion type="multiple" value={open} onValueChange={setOpen}>
+      {phases.map((phase, i) => (
+        <PhaseDetail key={phase.id} phase={phase} index={i} />
+      ))}
+    </Accordion>
   )
 }
 
@@ -155,13 +230,9 @@ export function Roadmap() {
         <Reveal className="mt-14 print:mt-0 print:break-before-page print:pt-8">
           <BlockHeading
             title="Detaylar"
-            lead="Her aşamanın iş akışı soldan sağa okunur; alt alta duran işler aynı anda yürür. Çubukların konumu yalnızca sırayı gösterir. Onayınız olmadan bir sonraki adıma geçilmez (ayrıntı için adımların üzerine gelin)."
+            lead="Bir aşamaya tıklayın, iş akışı haritası açılır: alt alta duran işler aynı anda yürür, çubukların konumu yalnızca sırayı gösterir. Onayınız olmadan bir sonraki adıma geçilmez."
           />
-          <div className="flex flex-col gap-14">
-            {phases.map((phase) => (
-              <PhaseDetail key={phase.id} phase={phase} />
-            ))}
-          </div>
+          <PhaseDetails />
         </Reveal>
       </div>
     </section>

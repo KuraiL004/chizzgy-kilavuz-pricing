@@ -44,7 +44,7 @@ export function PagePreviews() {
             Tam ekran açılır; üst menüden tüm sayfalara geçebilirsiniz.
           </span>
         </Reveal>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {previewPages.map((page, i) => {
             return (
               <li key={page.id}>

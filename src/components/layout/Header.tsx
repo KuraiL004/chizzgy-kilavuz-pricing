@@ -41,7 +41,7 @@ export function Header() {
           <ChizzgyLogo />
         </a>
 
-        <nav aria-label="Bölümler" className="hidden md:block">
+        <nav aria-label="Bölümler" className="hidden xl:block">
           <ul className="flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1">
             {SECTIONS.map((section) => (
               <li key={section.id}>
@@ -49,7 +49,7 @@ export function Header() {
                   href={`#${section.id}`}
                   aria-current={active === section.id ? 'true' : undefined}
                   className={cn(
-                    'relative block rounded-full px-3.5 py-1.5 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground',
+                    'relative block rounded-full px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground',
                     active === section.id && 'text-foreground',
                   )}
                 >
@@ -71,7 +71,7 @@ export function Header() {
           <Button
             variant="outline"
             size="lg"
-            className="rounded-full px-3 md:max-lg:hidden lg:px-4"
+            className="rounded-full px-3 xl:px-4"
             aria-label={`Siteyi gezin: ${BRAND} için hazırlanan web sitesini açar`}
             title={`${BRAND} web sitesinde gezinin`}
             onClick={() => {
@@ -80,7 +80,7 @@ export function Header() {
             }}
           >
             <MonitorSmartphone />
-            <span className="hidden lg:inline">Siteyi gezin</span>
+            <span className="hidden xl:inline">Siteyi gezin</span>
           </Button>
           <Button asChild size="lg" className="hidden rounded-full px-4 sm:inline-flex">
             <a href="#next-steps">
@@ -90,7 +90,7 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon-lg"
-            className="md:hidden"
+            className="xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
@@ -110,7 +110,7 @@ export function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden md:hidden"
+            className="overflow-hidden xl:hidden"
           >
             <ul className="container-page flex flex-col gap-1 pb-5">
               {SECTIONS.map((section, i) => (

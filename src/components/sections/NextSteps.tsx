@@ -233,7 +233,7 @@ function ClosingBand() {
           <span className="block">Her proje</span>
           <span className="block">
             bir {/* White words at 700, the coloured word at 1000 (deck style). */}
-            <span data-cube-roll className="font-[1000]">
+            <span data-cube-roll className="inline-block font-[1000] whitespace-nowrap">
               <span className="text-char-orange">Ç</span>
               <span className="text-char-blue">İ</span>
               <span className="text-char-purple">Z</span>
