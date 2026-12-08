@@ -58,7 +58,7 @@ const steps = [
   },
   {
     title: 'Başlangıç toplantısı',
-    text: `İlk toplantıda ekipler tanışır ve ${project.roadmap.phases[0]?.label ?? 'ilk aşama'} başlar.`,
+    text: `Bu toplantıda ekipler tanışır ve ${project.roadmap.phases[0]?.label ?? 'ilk aşama'} başlar.`,
   },
 ]
 
