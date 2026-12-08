@@ -184,9 +184,9 @@ function CategoryGroup({ label, categories }: { label: string; categories: Sitem
   return (
     <>
       <Divider label={label} />
-      <div className="mt-6 gap-4 sm:columns-2 lg:columns-4">
+      <div className="mt-6 grid items-start gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((cat, i) => (
-          <Reveal key={cat.id} delay={(i % 4) * 0.05} y={12} className="mb-6 break-inside-avoid">
+          <Reveal key={cat.id} delay={(i % 4) * 0.05} y={12}>
             <NodeCard page={cat} />
             {cat.children?.length ? (
               <ul className="mt-2 flex flex-col gap-1.5">
