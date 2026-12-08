@@ -87,76 +87,8 @@ export const project: ProjectConfig = {
         characters: ['green'],
         description:
           'İki marka için marka kitabı ve pazarlama stratejisi hazırlanır. Web sitesinin site haritası, sayfa iskeletleri ve metinleri bu temelin üzerine kurulur.',
-        outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', 'Web sitesinin planı ve metinleri'],
         gate: 'Sözleşme imzası',
         startEvent: 'Sözleşme imzası',
-        packages: [
-          {
-            code: 'A',
-            character: 'pink',
-            title: '2 marka kitabı (her biri için)',
-            steps: [
-              { label: 'İlham panosu ve görsel yön' },
-              { label: 'Görsel yön', approval: true, detail: 'Ara görüşme: moodboard onayı' },
-              { label: 'Logo, renk, yazı tipi', detail: 'Logo, renk ve tipografi' },
-              {
-                label: 'Logo, renk ve yazı tipi',
-                approval: true,
-                detail: 'Ara görüşme: temel kimlik onayı',
-              },
-              { label: 'Marka sesi ve ton', detail: 'Markanın nasıl konuştuğu: ses ve ton' },
-              { label: 'Grafik öğeler ve grid' },
-              { label: 'Uygulama örnekleri' },
-              { label: 'Marka kitabının son hali' },
-            ],
-          },
-          {
-            code: 'B',
-            character: 'green',
-            title: '2 pazarlama stratejisi (her biri için)',
-            steps: [
-              { label: 'Pazar ve rakip analizi' },
-              { label: 'Hedef kitle ve persona' },
-              {
-                label: 'Konumlandırma ve markanın farkı',
-                detail: 'Markanın pazardaki yeri ve rakiplerden farkı',
-              },
-              {
-                id: 'p1-positioning',
-                label: 'Konumlandırma',
-                approval: true,
-                detail: 'Ara görüşme: konumlandırma onayı',
-              },
-              { label: 'Hedefler ve başarı ölçütleri' },
-              { label: 'Kanal ve bütçe dağılımı' },
-              { label: 'Bütçe', approval: true, detail: 'Ara görüşme: bütçe onayı' },
-              { label: 'İçerik temaları', detail: 'Paylaşımların dayanacağı ana konular' },
-              { label: 'İçerik takvimi' },
-              { label: 'Analitik ve raporlama' },
-            ],
-          },
-          {
-            code: 'C',
-            character: 'blue',
-            title: 'Web sitesi planı (TR ve AZ)',
-            steps: [
-              { label: 'Site haritasının son hali' },
-              { label: 'SEO uyumlu URL yapısı' },
-              { label: 'Sayfa iskeletleri' },
-              {
-                id: 'p1-copy',
-                label: 'Site metinleri',
-                at: 5,
-                detail: 'Metinlerin son hali konumlandırma onayından sonra yazılır.',
-              },
-            ],
-            note: 'Metinlerin son hali, konumlandırma onaylandıktan sonra yazılır.',
-          },
-        ],
-        map: {
-          rows: [['A'], ['B'], ['C']],
-          links: [{ from: 'p1-positioning', to: 'p1-copy', label: 'Metinler bu onayı bekler' }],
-        },
         delivery: { title: 'Aşama 1 teslim toplantısı', text: 'Teslim tutanağı' },
         payments: [
           { title: 'Marka Kitabı 1 — Kılavuz', price: 2689 },
@@ -179,109 +111,11 @@ export const project: ProjectConfig = {
         characters: ['orange', 'pink'],
         description:
           'Onaylanan marka kimliğiyle site tasarlanır ve altyapısı kurulur. Pilot videolarla da görsel dil sahada denenir.',
-        outcomes: [
-          'Web sitesinin tasarımı',
-          'Sitenin altyapısı ve sunucusu',
-          '2 pilot video paketi: 8 video + 4 post',
-          'Görsel ve video kullanım rehberi',
-        ],
         gate: 'Aşama 2 başlangıcı',
         startEvent: 'Aşama 2 başlangıcı',
-        packages: [
-          {
-            code: 'A',
-            character: 'pink',
-            title: 'Web sitesi tasarımı',
-            steps: [
-              { label: 'TR tasarımı', at: 1, detail: 'Önce TR sitesi tasarlanır' },
-              { id: 'p2-ui-rest', label: 'AZ tasarımı', at: 5 },
-            ],
-            note: 'Marka kitabı onaylanmadan başlamaz.',
-          },
-          {
-            code: 'B',
-            character: 'blue',
-            title: 'Sitenin altyapısı',
-            steps: [
-              {
-                label: 'Alan adı, sunucu ve yönetim paneli',
-                detail: 'Alan adı, sunucu ve içerik yönetim paneli seçimi; sunucu kurulumu',
-              },
-              { label: 'Sitenin arka plan altyapısı', at: 3 },
-            ],
-          },
-          {
-            code: 'C',
-            character: 'orange',
-            title: '2 pilot video paketi (toplam 8 video + 4 post)',
-            steps: [
-              { label: 'Video ve fotoğraf için görsel yön' },
-              { label: 'Senaryo ve dikkat çeken açılışlar' },
-              { label: 'Çekim planı' },
-              {
-                label: 'Çekim planı',
-                approval: true,
-                detail: 'Ara görüşme: çekim öncesi hazırlık onayı',
-              },
-              {
-                id: 'p2-shoot',
-                label: 'Çekim',
-                detail: 'Çekim gününde web sitesi için ürün ve mekân fotoğrafları da çekilir',
-              },
-              { label: 'Montaj ve post tasarımı' },
-              {
-                id: 'p2-final',
-                label: 'Videoların son onayı',
-                approval: true,
-                detail: 'Ara görüşme: final onay',
-              },
-            ],
-          },
-          {
-            code: 'D',
-            character: 'green',
-            title: 'Sayfa içi SEO (tasarımla paralel)',
-            steps: [
-              { label: 'Meta title ve description', at: 1 },
-              {
-                label: 'Google’ın şirketi doğru tanıması',
-                at: 3,
-                detail: 'Schema markup (JSON-LD)',
-              },
-            ],
-          },
-          {
-            code: 'E',
-            character: 'pink',
-            title: 'Görsel ve video kullanım rehberi',
-            steps: [
-              {
-                id: 'p2-guide',
-                label: 'Görsel ve video kullanım rehberi',
-                at: 6,
-                detail: 'Pilot videolardan çıkarılır',
-              },
-            ],
-            note: 'Aşama 2 bitmeden hazır olmalı.',
-          },
-        ],
-        map: {
-          rows: [['A'], ['D'], ['B'], ['C'], ['E']],
-          parallel: { codes: ['A', 'D'], label: 'Tasarımla paralel' },
-          entry: { code: 'A', label: 'Marka kitabı onaylandı' },
-          lateStart: ['E'],
-          links: [
-            {
-              from: 'p2-shoot',
-              to: 'p2-ui-rest',
-              label: 'Site için ürün ve mekân fotoğrafları',
-            },
-            { from: 'p2-final', to: 'p2-guide', label: 'Aşama 2 bitmeden hazır' },
-          ],
-        },
         delivery: {
           title: 'Aşama 2 teslim toplantısı',
-          text: 'Teslim tutanağı + aylık sözleşme anlaşması',
+          text: 'Teslim tutanağı',
         },
         payments: [
           { title: 'Pilot Video Paketi 1 — Kılavuz', price: 1290 },
@@ -299,48 +133,8 @@ export const project: ProjectConfig = {
         characters: ['blue'],
         description:
           'Site tamamlanır, test edilir ve yayına alınır. Ziyaretçi ölçümü ve Google kaydı yapılarak teslim edilir.',
-        outcomes: [
-          'Site Türkçe ve Azerbaycanca yayında',
-          'Ziyaretçi ölçümü ve Google kaydı',
-          'Yayın planı',
-        ],
         gate: 'Aşama 3 başlangıcı',
         startEvent: 'Aşama 3 başlangıcı',
-        packages: [
-          {
-            code: 'A',
-            character: 'blue',
-            title: 'Sitenin tamamlanması ve yayın',
-            steps: [
-              {
-                label: 'Tasarım ve altyapı birleştirilir',
-                detail: 'AZ sürümü, TR sürümünün üzerine kurulur',
-              },
-              {
-                label: 'Doğru ülkede Google',
-                detail: 'Sitenin TR ve AZ sürümlerinin Google’da doğru ülkede çıkması (hreflang)',
-              },
-              {
-                label: 'Sitenin hızı',
-                detail: 'Google’ın hız ölçütlerine göre iyileştirme (Core Web Vitals)',
-              },
-              {
-                label: 'Test ve cihaz testleri',
-                detail: 'Hata kontrolü; telefon, tablet ve bilgisayarda deneme',
-              },
-              { label: 'Yayına alma ve güvenlik sertifikası' },
-              {
-                label: 'Ziyaretçi ölçümü ve Google kaydı',
-                detail: 'Google Analytics, Tag Manager, Search Console ve XML site haritası',
-              },
-              {
-                label: 'Hız ve görünürlük kontrolü',
-                detail: 'Yayın sonrası hız ve Google’da görünürlük kontrolü',
-              },
-            ],
-          },
-        ],
-        map: { rows: [['A']] },
         delivery: {
           title: 'Aşama 3 teslim toplantısı',
           text: 'Teslim tutanağı + yayın planı',
@@ -692,11 +486,12 @@ export const project: ProjectConfig = {
       '2 pazarlama stratejisi (Kılavuz ve Duvar Kağıdı)',
       '2 pilot video paketi (toplam 8 video + 4 post)',
       '1 web sitesi (Türkçe ve Azerbaycanca)',
+      '1 yıllık hosting',
     ],
     excluded: [
       'Aylık SEO ve GEO çalışmaları',
       'Web sitesi için aylık bakım',
-      'Domain ve hosting ücretleri (hosting 1 yıllık dahildir)',
+      'Domain ücreti ve 2. yıldan itibaren hosting',
       'Reklam bütçeleri (Google, Meta)',
       'Duvar Kağıdı için ayrı bir web sitesi',
     ],

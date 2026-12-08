@@ -1,18 +1,17 @@
-import { useEffect, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { project, type Phase } from '@/data/project'
+import { phaseMaps } from '@/data/roadmap'
 import { PhaseMap } from '@/components/roadmap/PhaseMap'
-import { laneName } from '@/lib/phaseMap'
 import { characterColor } from '@/lib/brand'
 
 /*
  * Written for CEOs, in two layers:
  *   1. Overview — what do I get at the end of each phase?
- *   2. Details  — closed "Detayları gör" panels with each phase's map:
- *                 which work runs in parallel and where your approval is needed.
+ *   2. Details  — a horizontal work map per phase (data/roadmap.ts): which work
+ *                 runs in parallel and where your approval is needed. No dates.
  * Money lives only in the Investment section.
  */
 
@@ -97,7 +96,7 @@ function Overview() {
               Bu aşamanın sonunda elinizde
             </p>
             <ul className="mt-3 flex flex-1 flex-col gap-2">
-              {phase.outcomes.map((o) => (
+              {phaseMaps[phase.id].outcomes.map((o) => (
                 <li key={o} className="flex gap-3 leading-snug">
                   <span
                     aria-hidden
@@ -114,72 +113,29 @@ function Overview() {
   )
 }
 
-/* ── 2. Detail layer (closed by default) ──────────────────────────────── */
+/* ── 2. Detail layer: one horizontal work map per phase ───────────────── */
 
 function PhaseDetail({ phase }: { phase: Phase }) {
   return (
-    <details className="group rounded-3xl border border-border bg-surface/40 open:bg-surface/70 print:border-0 print:bg-transparent print:not-first:break-before-page">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-7 sm:py-6 print:py-3 [&::-webkit-details-marker]:hidden">
-        <span className="flex flex-col items-start gap-3 print:gap-2">
-          <Pill color={phase.characters[0]}>{phase.label}</Pill>
-          <BrandTitle
-            as="h3"
-            lines={phaseHeadline(phase)}
-            accent={phase.characters[0]}
-            className="text-2xl sm:text-3xl print:text-2xl"
-          />
-        </span>
-        <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground print:hidden">
-          <span className="group-open:hidden">Detayları gör</span>
-          <span className="hidden group-open:inline">Gizle</span>
-          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-        </span>
-      </summary>
-
-      <div className="flex flex-col gap-8 border-t border-border p-5 sm:p-7">
+    <article className="flex flex-col gap-4 print:break-inside-avoid print:not-first:break-before-page">
+      <div className="flex flex-col gap-2">
+        <h4 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-lg leading-snug font-bold sm:text-xl">
+          <span style={{ color: phaseColor(phase.id) }}>{phase.label}</span>
+          <span>
+            <span aria-hidden className="mr-2 text-subtle-foreground">
+              ·
+            </span>
+            {phase.title}
+          </span>
+        </h4>
         <p className="max-w-3xl leading-relaxed text-muted-foreground">{phase.description}</p>
-
-        <PhaseMap phase={phase} />
-
-        {phase.packages.some((p) => p.note) && (
-          <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
-            {phase.packages
-              .filter((p) => p.note)
-              .map((p) => (
-                <li key={p.code}>
-                  <span className="font-medium text-foreground">
-                    Paket {p.code} · {laneName(p.title)}:
-                  </span>{' '}
-                  {p.note}
-                </li>
-              ))}
-          </ul>
-        )}
       </div>
-    </details>
+      <PhaseMap phase={phase} map={phaseMaps[phase.id]} />
+    </article>
   )
 }
 
-/** Open every detail panel while printing, then restore what the reader had open. */
-function usePrintOpenDetails() {
-  useEffect(() => {
-    let closed: HTMLDetailsElement[] = []
-    const before = () => {
-      closed = [...document.querySelectorAll<HTMLDetailsElement>('#roadmap details:not([open])')]
-      closed.forEach((d) => (d.open = true))
-    }
-    const after = () => closed.forEach((d) => (d.open = false))
-    window.addEventListener('beforeprint', before)
-    window.addEventListener('afterprint', after)
-    return () => {
-      window.removeEventListener('beforeprint', before)
-      window.removeEventListener('afterprint', after)
-    }
-  }, [])
-}
-
 export function Roadmap() {
-  usePrintOpenDetails()
   return (
     <section id="roadmap" className="py-section print:break-before-page">
       <div className="container-page">
@@ -199,9 +155,9 @@ export function Roadmap() {
         <Reveal className="mt-14 print:mt-0 print:break-before-page print:pt-8">
           <BlockHeading
             title="Detaylar"
-            lead="Her aşamanın haritası: hangi işler aynı anda yürür, onayınız nerede alınır (ayrıntı için adımların üzerine gelin). Her adımda kontrol sizde; onayınız olmadan bir sonraki adıma geçilmez."
+            lead="Her aşamanın iş akışı soldan sağa okunur; alt alta duran işler aynı anda yürür. Çubukların konumu yalnızca sırayı gösterir. Onayınız olmadan bir sonraki adıma geçilmez (ayrıntı için adımların üzerine gelin)."
           />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-14">
             {phases.map((phase) => (
               <PhaseDetail key={phase.id} phase={phase} />
             ))}

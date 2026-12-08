@@ -3,8 +3,7 @@ import { ArrowDownRight, Clock, LayoutGrid } from 'lucide-react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
 import { project } from '@/data/project'
-import { formatWeeks } from '@/lib/format'
-import { getTotalWeeks, quotedPages } from '@/lib/pricing'
+import { quotedPages } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
 import { cn } from '@/lib/utils'
 
@@ -17,12 +16,7 @@ const MOBILE_HIDDEN: Character[] = ['orange', 'green']
 export function Hero() {
   const { client, roadmap, sitemap } = project
   const facts = [
-    (() => {
-      const weeks = getTotalWeeks(roadmap.phases)
-      return weeks
-        ? { icon: Clock, label: 'Süre', value: formatWeeks(weeks) }
-        : { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` }
-    })(),
+    { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` },
     { icon: LayoutGrid, label: 'Sayfa', value: `${quotedPages(sitemap)} sayfa` },
   ]
 

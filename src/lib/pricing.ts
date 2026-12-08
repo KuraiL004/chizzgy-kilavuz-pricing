@@ -48,12 +48,6 @@ export function getPaymentSchedule(phases: Phase[]): PaymentInstallment[] {
   return out
 }
 
-/** Total weeks, or undefined if any phase has no duration. */
-export function getTotalWeeks(phases: Phase[]): number | undefined {
-  if (phases.some((p) => !p.durationWeeks)) return undefined
-  return phases.reduce((sum, p) => sum + (p.durationWeeks ?? 0), 0)
-}
-
 export function flattenSitemap(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) => [page, ...flattenSitemap(page.children ?? [])])
 }

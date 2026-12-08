@@ -25,7 +25,3 @@ export function formatDate(iso: string): string {
     year: 'numeric',
   }).format(new Date(y, m - 1, d))
 }
-
-export function formatWeeks(weeks: number): string {
-  return `${weeks} hafta`
-}
