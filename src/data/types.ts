@@ -73,7 +73,7 @@ export interface Step {
   id?: string
 }
 
-/** A work package inside a phase, e.g. "Paket A: 2 Brandbook". */
+/** A work package inside a phase, e.g. "Paket A: 2 marka kitabı". */
 export interface WorkPackage {
   /** Short code shown as a badge, e.g. "A". */
   code: string
@@ -81,14 +81,9 @@ export interface WorkPackage {
   title: string
   /** Work area → the character shown at the start of the lane. */
   character: Character
-  /**
-   * Plain business name for the "Sizden beklenenler" checklist, e.g.
-   * "Marka kitapları". Only needed when the package has approval steps.
-   */
-  plainTitle?: string
   /** Ordered steps, drawn left to right on the package's lane. */
   steps: Step[]
-  /** Optional warning / dependency, e.g. "Brandbook onayı olmadan başlamaz." */
+  /** Optional warning / dependency, e.g. "Marka kitabı onaylanmadan başlamaz." */
   note?: string
 }
 
@@ -133,7 +128,8 @@ export interface Phase {
   outcomes: string[]
   /** Optional duration; the roadmap shows weeks only when every phase has one. */
   durationWeeks?: number
-  /** What must happen before work starts ("Kapı"), e.g. "Sözleşme imzası + %50 avans". */
+  /** What must happen before work starts ("Kapı"), e.g. "Sözleşme imzası". Keep money out of it:
+   *  payments are shown only in the Investment section. */
   gate: string
   /** The event that triggers the advance payment, e.g. "Sözleşme imzası". */
   startEvent: string
@@ -151,8 +147,6 @@ export interface Phase {
 }
 
 export interface Roadmap {
-  /** One-line project sentence for the executive summary. */
-  summary: string
   /** Phase highlighted as current / next. Defaults to the first phase. */
   activePhaseId?: string
   phases: Phase[]

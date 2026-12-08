@@ -1,9 +1,9 @@
 import { motion } from 'motion/react'
-import { ArrowDownRight, Clock, LayoutGrid, Wallet } from 'lucide-react'
+import { ArrowDownRight, Clock, LayoutGrid } from 'lucide-react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
-import { pricingSummary, project } from '@/data/project'
-import { formatCurrency, formatWeeks } from '@/lib/format'
+import { project } from '@/data/project'
+import { formatWeeks } from '@/lib/format'
 import { countPages, getTotalWeeks } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
 import { cn } from '@/lib/utils'
@@ -24,11 +24,6 @@ export function Hero() {
         : { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` }
     })(),
     { icon: LayoutGrid, label: 'Sayfa', value: `${countPages(sitemap)} sayfa` },
-    {
-      icon: Wallet,
-      label: 'Yatırım',
-      value: formatCurrency(pricingSummary.total, client.currency),
-    },
   ]
 
   return (
@@ -93,7 +88,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.32, ease }}
-          className="mt-12 grid max-w-3xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3"
+          className="mt-12 grid max-w-xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2"
         >
           {facts.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-4 bg-surface/90 px-5 py-4">

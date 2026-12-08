@@ -1,24 +1,19 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { Check, Flag, Repeat, Wallet } from 'lucide-react'
-import { paymentSchedule, project } from '@/data/project'
+import { Check, Flag, Play, Repeat } from 'lucide-react'
 import type { Character, Phase } from '@/data/types'
-import { formatCurrency } from '@/lib/format'
 import { laneName, layoutPhase, type Lane, type PhaseLayout, type PlacedStep } from '@/lib/phaseMap'
 import { characterColor } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 import { Avatar, Pill } from '@/components/common/Brand'
 
 /*
- * Visual map of one phase: payment gate → parallel package lanes → delivery.
+ * Visual map of one phase: start → parallel package lanes → delivery meeting.
+ * No money here: payments are shown only in the Investment section.
  * Desktop (xl): lanes left to right on a shared column grid so steps line up
  * and dependency arrows can be drawn with percentages (no measuring, so print
  * lays out the same). Below xl: a vertical timeline, lanes grouped.
  */
-
-const money = (n: number) => formatCurrency(n, project.client.currency)
-const installment = (id: string, kind: 'advance' | 'delivery') =>
-  paymentSchedule.find((p) => p.phaseId === id && p.kind === kind)
 
 /** Very dark, muted tint of a character colour for a lane band. */
 const laneTint = (c: Character) => `color-mix(in oklab, ${characterColor(c)} 9%, var(--surface))`
@@ -337,22 +332,13 @@ function Links({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
 }
 
 function StartNode({ phase }: { phase: Phase }) {
-  const pay = installment(phase.id, 'advance')
   return (
     <div className="relative pr-4">
       <div className="rounded-2xl border border-brand/50 bg-brand/[0.06] p-3.5">
         <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
-          <Wallet className="size-3.5" aria-hidden /> Başlangıç
-          <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
-            Ödeme
-          </Pill>
+          <Play className="size-3.5" aria-hidden /> Başlangıç
         </p>
         <p className="mt-2 text-[13px] leading-snug font-medium">{phase.gate}</p>
-        {pay && (
-          <p className="mt-2 font-display text-xl font-semibold whitespace-nowrap text-brand tabular-nums">
-            {money(pay.amount)}
-          </p>
-        )}
       </div>
       <span aria-hidden className="absolute top-1/2 right-0 h-px w-4 bg-foreground/30" />
     </div>
@@ -360,24 +346,15 @@ function StartNode({ phase }: { phase: Phase }) {
 }
 
 function EndNode({ phase, hasNext }: { phase: Phase; hasNext: boolean }) {
-  const pay = installment(phase.id, 'delivery')
   return (
     <div className={cn('relative pl-4', hasNext && 'pr-6')}>
       <span aria-hidden className="absolute top-1/2 left-0 h-px w-4 bg-foreground/30" />
       <div className="rounded-2xl border border-brand/50 bg-brand/[0.06] p-3.5">
         <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
           <Flag className="size-3.5" aria-hidden /> Bitiş
-          <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
-            Ödeme
-          </Pill>
         </p>
         <p className="mt-2 text-[13px] leading-snug font-semibold">{phase.delivery.title}</p>
         <p className="mt-1 text-xs leading-snug text-muted-foreground">{phase.delivery.text}</p>
-        {pay && (
-          <p className="mt-2 font-display text-xl font-semibold whitespace-nowrap text-brand tabular-nums">
-            {money(pay.amount)}
-          </p>
-        )}
       </div>
       {hasNext && (
         <span
@@ -416,7 +393,6 @@ function Legend() {
         <span className="size-2.5 rotate-45 rounded-[2px] border-[1.5px] border-brand" />,
         'Onay noktası',
       )}
-      {item(<span className="font-display text-xs font-semibold text-brand">₼</span>, 'Ödeme')}
       {item(<span className="w-5 border-t border-dashed border-foreground/50" />, 'Bağımlılık')}
     </div>
   )
@@ -486,40 +462,26 @@ function MobileCard({
   eyebrow,
   title,
   text,
-  amount,
 }: {
   icon: ReactNode
   eyebrow: string
   title: string
   text?: string
-  amount?: number
 }) {
   return (
     <div className="flex items-start justify-between gap-4 rounded-2xl border border-brand/50 bg-brand/[0.06] p-4">
       <div>
         <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand uppercase">
           {icon} {eyebrow}
-          {amount !== undefined && (
-            <Pill tone="lime" className="h-4 px-1.5 text-[8.5px]">
-              Ödeme
-            </Pill>
-          )}
         </p>
         <p className="mt-1.5 text-sm font-semibold">{title}</p>
         {text && <p className="mt-0.5 text-xs text-muted-foreground">{text}</p>}
       </div>
-      {amount !== undefined && (
-        <p className="font-display text-xl font-semibold whitespace-nowrap text-brand tabular-nums">
-          {money(amount)}
-        </p>
-      )}
     </div>
   )
 }
 
 function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
-  const start = installment(phase.id, 'advance')
-  const end = installment(phase.id, 'delivery')
   const incoming = new Map((phase.map.links ?? []).map((l) => [l.to, l]))
   const labelOf = (id: string) => layout.at.get(id)?.step.label ?? ''
   const followUp = phase.followUps?.[0]
@@ -527,10 +489,9 @@ function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
   return (
     <div className="flex flex-col gap-3 xl:hidden print:hidden">
       <MobileCard
-        icon={<Wallet className="size-3.5" aria-hidden />}
+        icon={<Play className="size-3.5" aria-hidden />}
         eyebrow="Başlangıç"
         title={phase.gate}
-        amount={start?.amount}
       />
       <p className="pl-4 text-xs text-subtle-foreground">Bu şeritler aynı anda yürür:</p>
       {layout.lanes.map((lane, li) => (
@@ -618,7 +579,6 @@ function MobileMap({ phase, layout }: { phase: Phase; layout: PhaseLayout }) {
         eyebrow="Bitiş"
         title={phase.delivery.title}
         text={phase.delivery.text}
-        amount={end?.amount}
       />
       {followUp && (
         <div className="rounded-2xl border border-dashed border-border-strong p-4">

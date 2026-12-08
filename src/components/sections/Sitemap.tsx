@@ -235,7 +235,7 @@ export function Sitemap() {
           eyebrow="Site Haritası"
           accent="blue"
           title={['Web sitenizin', 'yapısı.']}
-          description={`Üst menü ${menu.length} ana bölümden oluşur ve site toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır. Herhangi bir sayfaya tıklayarak etkileşimli önizlemesini açabilirsiniz.`}
+          description={`Site, üst menüdeki ${menu.length} ana bölüm altında toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır; bir sayfaya tıklayarak önizlemesini açabilirsiniz.`}
         />
         <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface/70 px-5 py-4 text-sm">
           <span className="rounded-full bg-char-blue px-3 py-1 font-display text-xs font-semibold text-brand-foreground">

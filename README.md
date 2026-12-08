@@ -4,11 +4,11 @@ Interactive client proposal and project delivery presentation template for Chizz
 
 It is a single page we send to a client before a website project starts. It shows:
 
-1. **Hero:** client × Chizzgy, project title, a short summary and key numbers.
-2. **Roadmap (written for CEOs):** an executive summary (one-line project sentence, total, phases, payments), the phases side by side with "Bu aşamanın sonunda elinizde" and the amount, the payment flow on one timeline, a "Sizden beklenenler" checklist (approval meetings, delivery meetings, payments), and the work packages in closed "Detayları gör" panels.
+1. **Hero:** client × Chizzgy, project title, a short summary and key numbers (phases, pages).
+2. **Page previews:** clickable mini-website mockups inside a fake browser window.
 3. **Sitemap:** the pages of the future website, shown as a tree.
-4. **Page previews:** clickable mini-website mockups inside a fake browser window.
-5. **Investment:** line items grouped by phase, the total, the payment schedule, and what is or isn't included.
+4. **Roadmap (written for CEOs):** the phases side by side with "Bu aşamanın sonunda elinizde", and the work packages in closed "Detayları gör" panels (phase maps with approval points). No money here.
+5. **Investment:** line items grouped by phase, the total, the payment flow (the only place payments are explained), and what is or isn't included.
 6. **Next steps:** the "Onayla & Başla" (approve & start) button, contact details and the date the proposal expires.
 
 ## Run it
@@ -43,8 +43,8 @@ All content lives in **`src/data/project.ts`**. For a new proposal you only edit
 Things to know:
 
 - **Totals and the payment schedule are calculated for you.** A phase total is the sum of its `payments`; the project total is the sum of the phases. Each phase becomes two installments: `advancePercent` of its total at the gate and the rest at the delivery meeting (the rest absorbs rounding).
-- **Phase maps:** each step is `{ label, detail?, approval?, at?, id? }`. `label` is 2–4 words under the node; `detail` appears on hover/tap and may keep technical terms; `approval: true` draws a lime "Sizin onayınız" milestone and adds it to the "Sizden beklenenler" checklist (named by the package's `plainTitle`). `at` pins a step to a map column so lanes line up. `map.rows` orders the lanes (`['A', 'C']` = C continues A on one line); `map.parallel`, `map.entry`, `map.lateStart` and `map.links` (dashed arrows between step `id`s) add the bracket, the entry badge, a lane fed by a link and dependencies. `durationWeeks` is optional; weeks appear only when every phase has one. In dev mode the console warns about an invalid `advancePercent` or duplicate sitemap ids. Keep technical terms out of `outcomes`.
-- **Print / PDF:** print the page in A4 landscape; the roadmap summary and the three phases fit on one page, payments and "Sizden beklenenler" on the next, then one page per phase map (detail panels print open, without animation).
+- **Phase maps:** each step is `{ label, detail?, approval?, at?, id? }`. `label` is 2–4 words under the node; `detail` appears on hover/tap and may keep technical terms; `approval: true` draws a lime "Sizin onayınız" milestone. `at` pins a step to a map column so lanes line up. `map.rows` orders the lanes (`['A', 'C']` = C continues A on one line); `map.parallel`, `map.entry`, `map.lateStart` and `map.links` (dashed arrows between step `id`s) add the bracket, the entry badge, a lane fed by a link and dependencies. `durationWeeks` is optional; weeks appear only when every phase has one. In dev mode the console warns about an invalid `advancePercent` or duplicate sitemap ids. Keep technical terms out of `outcomes`.
+- **Print / PDF:** print the page in A4 landscape; the three phases fit on one page, then one page per phase map (detail panels print open, without animation).
 - **Screenshots:** put image files in `public/inspiration/` and list them on a page:
   ```ts
   screenshots: [{ src: '/inspiration/ref-1.png', alt: 'Hero reference', caption: 'Böyük başlıq' }]

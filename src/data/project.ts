@@ -38,7 +38,7 @@ export const project: ProjectConfig = {
     domain: 'kilavuz.com.tr',
     projectName: 'Marka, Strateji & Web',
     summary:
-      'Kılavuz ve Duvar Kağıdı projesi için iki brandbook, iki pazarlama stratejisi, TR / AZ ve Wallpaper web siteleri ile test video prodüksiyonu — her biri teslim toplantısıyla kapanan üç aşamada.',
+      'Kılavuz ve Duvar Kağıdı için 2 marka kitabı, 2 pazarlama stratejisi, Türkçe ve Azerbaycanca 1 web sitesi ve 2 pilot video paketi. Hepsi, her biri teslim toplantısıyla kapanan 3 aşamada.',
     date: '2026-12-05',
     validUntil: '2026-12-19',
     currency: 'AZN',
@@ -61,8 +61,6 @@ export const project: ProjectConfig = {
   },
 
   roadmap: {
-    summary:
-      'Kılavuz ve Duvar kağıdı projesi için marka, strateji, web siteleri ve test videoları — 3 aşamada.',
     phases: [
       {
         id: 'phase-1',
@@ -71,42 +69,40 @@ export const project: ProjectConfig = {
         headline: ['Marka ve', 'strateji.'],
         characters: ['green'],
         description:
-          'İki marka için brandbook ve pazarlama stratejisi hazırlanır; web sitelerinin sitemap, wireframe ve metinleri bu temelin üzerine kurulur.',
-        outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', '1 sitenin planı ve metinleri'],
-        gate: 'Sözleşme imzası + %50 avans',
+          'İki marka için marka kitabı ve pazarlama stratejisi hazırlanır. Web sitesinin site haritası, sayfa iskeletleri ve metinleri bu temelin üzerine kurulur.',
+        outcomes: ['2 marka kitabı', '2 pazarlama stratejisi', 'Web sitesinin planı ve metinleri'],
+        gate: 'Sözleşme imzası',
         startEvent: 'Sözleşme imzası',
         packages: [
           {
             code: 'A',
             character: 'pink',
-            title: '2 Brandbook (her biri için)',
-            plainTitle: 'Marka kitapları',
+            title: '2 marka kitabı (her biri için)',
             steps: [
-              { label: 'Moodboard ve görsel yön' },
+              { label: 'İlham panosu ve görsel yön' },
               { label: 'Görsel yön', approval: true, detail: 'Ara görüşme: moodboard onayı' },
               { label: 'Logo, renk, yazı tipi', detail: 'Logo, renk ve tipografi' },
               {
                 label: 'Logo, renk ve yazı tipi',
                 approval: true,
-                detail: 'Ara görüşme: core identity onayı',
+                detail: 'Ara görüşme: temel kimlik onayı',
               },
-              { label: 'Marka sesi ve ton', detail: 'Brand voice ve ton' },
+              { label: 'Marka sesi ve ton', detail: 'Markanın nasıl konuştuğu: ses ve ton' },
               { label: 'Grafik öğeler ve grid' },
-              { label: 'Mockup’lar' },
-              { label: 'Final brandbook' },
+              { label: 'Uygulama örnekleri' },
+              { label: 'Marka kitabının son hali' },
             ],
           },
           {
             code: 'B',
             character: 'green',
-            title: '2 Marketing Strategy (her biri için)',
-            plainTitle: 'Pazarlama stratejileri',
+            title: '2 pazarlama stratejisi (her biri için)',
             steps: [
               { label: 'Pazar ve rakip analizi' },
               { label: 'Hedef kitle ve persona' },
               {
                 label: 'Konumlandırma ve markanın farkı',
-                detail: 'Konumlandırma ve markanın farkı (UVP)',
+                detail: 'Markanın pazardaki yeri ve rakiplerden farkı',
               },
               {
                 id: 'p1-positioning',
@@ -114,10 +110,10 @@ export const project: ProjectConfig = {
                 approval: true,
                 detail: 'Ara görüşme: konumlandırma onayı',
               },
-              { label: 'Hedefler ve KPI’lar' },
+              { label: 'Hedefler ve başarı ölçütleri' },
               { label: 'Kanal ve bütçe dağılımı' },
               { label: 'Bütçe', approval: true, detail: 'Ara görüşme: bütçe onayı' },
-              { label: 'İçerik temaları', detail: 'Content pillar’lar' },
+              { label: 'İçerik temaları', detail: 'Paylaşımların dayanacağı ana konular' },
               { label: 'İçerik takvimi' },
               { label: 'Analitik ve raporlama' },
             ],
@@ -125,32 +121,36 @@ export const project: ProjectConfig = {
           {
             code: 'C',
             character: 'blue',
-            title: 'Web sitesi temeli (TR, AZ, Wallpaper)',
+            title: 'Web sitesi planı (TR ve AZ)',
             steps: [
-              { label: 'Final sitemap' },
+              { label: 'Site haritasının son hali' },
               { label: 'SEO uyumlu URL yapısı' },
-              { label: 'Wireframe’ler' },
+              { label: 'Sayfa iskeletleri' },
               {
                 id: 'p1-copy',
-                label: 'Copywriting',
+                label: 'Site metinleri',
                 at: 5,
                 detail: 'Metinlerin son hali konumlandırma onayından sonra yazılır.',
               },
             ],
-            note: 'Metinlerin son hali konumlandırma ve markanın farkı (UVP) onaylandıktan sonra yazılmalı.',
+            note: 'Metinlerin son hali, konumlandırma onaylandıktan sonra yazılır.',
           },
         ],
         map: {
           rows: [['A'], ['B'], ['C']],
           links: [{ from: 'p1-positioning', to: 'p1-copy', label: 'Metinler bu onayı bekler' }],
         },
-        delivery: { title: 'Aşama 1 teslim toplantısı', text: 'Teslim tutanağı + kalan %50' },
+        delivery: { title: 'Aşama 1 teslim toplantısı', text: 'Teslim tutanağı' },
         payments: [
-          { title: 'Brandbook 1', description: 'Kilavuz.com.tr', price: 2689 },
-          { title: 'Brandbook 2', description: 'Duvar kağıdı projesi', price: 2285 },
-          { title: 'Marketing Strategy 1', price: 1075 },
-          { title: 'Marketing Strategy 2', price: 914 },
-          { title: 'Web (Aşama 1)', description: 'Sitemap, wireframe ve copywriting', price: 997 },
+          { title: 'Marka Kitabı 1 — Kılavuz', price: 2689 },
+          { title: 'Marka Kitabı 2 — Duvar Kağıdı', price: 2285 },
+          { title: 'Pazarlama Stratejisi 1 — Kılavuz', price: 1075 },
+          { title: 'Pazarlama Stratejisi 2 — Duvar Kağıdı', price: 914 },
+          {
+            title: 'Web Sitesi Planı',
+            description: 'Site haritası, sayfa iskeletleri ve metinler',
+            price: 997,
+          },
         ],
         advancePercent: 50,
       },
@@ -161,51 +161,50 @@ export const project: ProjectConfig = {
         headline: ['Tasarım, altyapı', 'prodüksiyon.'],
         characters: ['orange', 'pink'],
         description:
-          'Onaylanan marka kimliğiyle UI/UX tasarımı yapılır, sitenin altyapısı kurulur ve test videolarıyla görsel dil sahada denenir.',
+          'Onaylanan marka kimliğiyle site tasarlanır ve altyapısı kurulur. Pilot videolarla da görsel dil sahada denenir.',
         outcomes: [
-          '1 sitenin tasarımı',
+          'Web sitesinin tasarımı',
           'Sitenin altyapısı ve sunucusu',
-          '8 video ve 4 poster',
+          '2 pilot video paketi: 8 video + 4 post',
           'Görsel ve video kullanım rehberi',
         ],
-        gate: 'Aşama 2 için %50 avans',
+        gate: 'Aşama 2 başlangıcı',
         startEvent: 'Aşama 2 başlangıcı',
         packages: [
           {
             code: 'A',
             character: 'pink',
-            title: 'UI/UX',
+            title: 'Web sitesi tasarımı',
             steps: [
               { label: 'TR tasarımı', at: 1, detail: 'Önce TR sitesi tasarlanır' },
-              { id: 'p2-ui-rest', label: 'AZ ve Wallpaper tasarımı', at: 5 },
+              { id: 'p2-ui-rest', label: 'AZ tasarımı', at: 5 },
             ],
-            note: 'Brandbook onayı olmadan başlamaz.',
+            note: 'Marka kitabı onaylanmadan başlamaz.',
           },
           {
             code: 'B',
             character: 'blue',
-            title: 'Backend ve sitenin temelleri',
+            title: 'Sitenin altyapısı',
             steps: [
               {
-                label: 'Domain, hosting ve CMS',
-                detail: 'Domain, hosting, CMS seçimi ve sunucu kurulumu',
+                label: 'Alan adı, sunucu ve yönetim paneli',
+                detail: 'Alan adı, sunucu ve içerik yönetim paneli seçimi; sunucu kurulumu',
               },
-              { label: 'Backend ve sitenin temelleri', at: 3 },
+              { label: 'Sitenin arka plan altyapısı', at: 3 },
             ],
           },
           {
             code: 'C',
             character: 'orange',
-            title: '2 × 4’lü standart video paketi (paket başı 4 video + 2 post)',
-            plainTitle: 'Test videoları',
+            title: '2 pilot video paketi (toplam 8 video + 4 post)',
             steps: [
-              { label: 'Video ve foto moodboard' },
-              { label: 'Senaryo ve hook’lar' },
+              { label: 'Video ve fotoğraf için görsel yön' },
+              { label: 'Senaryo ve dikkat çeken açılışlar' },
               { label: 'Çekim planı' },
               {
                 label: 'Çekim planı',
                 approval: true,
-                detail: 'Ara görüşme: pre-production onayı',
+                detail: 'Ara görüşme: çekim öncesi hazırlık onayı',
               },
               {
                 id: 'p2-shoot',
@@ -224,7 +223,7 @@ export const project: ProjectConfig = {
           {
             code: 'D',
             character: 'green',
-            title: 'On-page SEO (UI/UX ile paralel)',
+            title: 'Sayfa içi SEO (tasarımla paralel)',
             steps: [
               { label: 'Meta title ve description', at: 1 },
               {
@@ -237,13 +236,13 @@ export const project: ProjectConfig = {
           {
             code: 'E',
             character: 'pink',
-            title: 'Visual & Motion Guidelines',
+            title: 'Görsel ve video kullanım rehberi',
             steps: [
               {
                 id: 'p2-guide',
-                label: 'Visual & Motion Guidelines',
+                label: 'Görsel ve video kullanım rehberi',
                 at: 6,
-                detail: 'Test videolarından çıkarılır',
+                detail: 'Pilot videolardan çıkarılır',
               },
             ],
             note: 'Aşama 2 bitmeden hazır olmalı.',
@@ -251,8 +250,8 @@ export const project: ProjectConfig = {
         ],
         map: {
           rows: [['A'], ['D'], ['B'], ['C'], ['E']],
-          parallel: { codes: ['A', 'D'], label: 'UI/UX ile paralel' },
-          entry: { code: 'A', label: 'Brandbook onaylandı' },
+          parallel: { codes: ['A', 'D'], label: 'Tasarımla paralel' },
+          entry: { code: 'A', label: 'Marka kitabı onaylandı' },
           lateStart: ['E'],
           links: [
             {
@@ -265,13 +264,13 @@ export const project: ProjectConfig = {
         },
         delivery: {
           title: 'Aşama 2 teslim toplantısı',
-          text: 'Teslim tutanağı + kalan %50 + aylık sözleşme anlaşması',
+          text: 'Teslim tutanağı + aylık sözleşme anlaşması',
         },
         payments: [
-          { title: 'Draft Production 1', price: 1290 },
-          { title: 'Draft Production 2', price: 1160 },
-          { title: 'UI/UX', price: 1076, note: 'Başta 538, teslimde 538' },
-          { title: 'Developer', price: 1614, note: 'Başta 807, teslimde 807' },
+          { title: 'Pilot Video Paketi 1 — Kılavuz', price: 1290 },
+          { title: 'Pilot Video Paketi 2 — Duvar Kağıdı', price: 1160 },
+          { title: 'Web Sitesi Tasarımı', price: 1076 },
+          { title: 'Web Sitesi Altyapısı', price: 1614 },
         ],
         advancePercent: 50,
       },
@@ -282,9 +281,13 @@ export const project: ProjectConfig = {
         headline: ['Tamamlama', 've yayın.'],
         characters: ['blue'],
         description:
-          'Site tamamlanır, test edilir ve yayına alınır; analitik ölçüm ve Google kaydı yapılarak teslim edilir.',
-        outcomes: ['TR ve AZ siteleri yayında', 'Ziyaretçi ölçümü ve Google kaydı', 'Yayın planı'],
-        gate: 'Aşama 3 için %50 avans',
+          'Site tamamlanır, test edilir ve yayına alınır. Ziyaretçi ölçümü ve Google kaydı yapılarak teslim edilir.',
+        outcomes: [
+          'Site Türkçe ve Azerbaycanca yayında',
+          'Ziyaretçi ölçümü ve Google kaydı',
+          'Yayın planı',
+        ],
+        gate: 'Aşama 3 başlangıcı',
         startEvent: 'Aşama 3 başlangıcı',
         packages: [
           {
@@ -293,23 +296,29 @@ export const project: ProjectConfig = {
             title: 'Sitenin tamamlanması ve yayın',
             steps: [
               {
-                label: 'Frontend ve backend birleştirilir',
-                detail: 'AZ sitesi TR kodundan çıkar',
+                label: 'Tasarım ve altyapı birleştirilir',
+                detail: 'AZ sürümü, TR sürümünün üzerine kurulur',
               },
               {
                 label: 'Doğru ülkede Google',
-                detail: 'TR ve AZ sitelerinin Google’da doğru ülkede çıkması (hreflang)',
-              },
-              { label: 'Sitenin hızı', detail: 'Core Web Vitals optimizasyonu' },
-              { label: 'Test ve cihaz testleri', detail: 'Test (QA) ve cihaz testleri' },
-              { label: 'Canlıya alma ve SSL' },
-              {
-                label: 'GA4, GTM, Search Console',
-                detail: 'GA4, GTM, Search Console ve XML sitemap',
+                detail: 'Sitenin TR ve AZ sürümlerinin Google’da doğru ülkede çıkması (hreflang)',
               },
               {
-                label: 'Hız ve indeks kontrolü',
-                detail: 'Yayın sonrası hız ve indeks kontrolü',
+                label: 'Sitenin hızı',
+                detail: 'Google’ın hız ölçütlerine göre iyileştirme (Core Web Vitals)',
+              },
+              {
+                label: 'Test ve cihaz testleri',
+                detail: 'Hata kontrolü; telefon, tablet ve bilgisayarda deneme',
+              },
+              { label: 'Yayına alma ve güvenlik sertifikası' },
+              {
+                label: 'Ziyaretçi ölçümü ve Google kaydı',
+                detail: 'Google Analytics, Tag Manager, Search Console ve XML site haritası',
+              },
+              {
+                label: 'Hız ve görünürlük kontrolü',
+                detail: 'Yayın sonrası hız ve Google’da görünürlük kontrolü',
               },
             ],
           },
@@ -317,13 +326,13 @@ export const project: ProjectConfig = {
         map: { rows: [['A']] },
         delivery: {
           title: 'Aşama 3 teslim toplantısı',
-          text: 'Teslim tutanağı + kalan %50 + yayın planı',
+          text: 'Teslim tutanağı + yayın planı',
         },
         payments: [
           {
-            title: 'Sitenin tamamlanması ve yayın',
+            title: 'Web Sitesinin Tamamlanması ve Yayını',
             description:
-              'Frontend–backend birleştirme, hreflang, Core Web Vitals, QA ve yayın işleri',
+              'Türkçe ve Azerbaycanca yayında, Google’da bulunabilen, telefonda hızlı açılan site; test ve yayın dahil.',
             price: 5290,
           },
         ],
@@ -640,16 +649,17 @@ export const project: ProjectConfig = {
 
   pricing: {
     included: [
-      '2 kurumsal kimlik',
-      '2 marketing stratejisi',
-      '2 adet 4’lü standart video paketi (her pakette 4 video + 2 post tasarımı)',
-      '1 web sitesi',
+      '2 marka kitabı (Kılavuz ve Duvar Kağıdı)',
+      '2 pazarlama stratejisi (Kılavuz ve Duvar Kağıdı)',
+      '2 pilot video paketi (toplam 8 video + 4 post)',
+      '1 web sitesi (Türkçe ve Azerbaycanca)',
     ],
     excluded: [
       'Aylık SEO ve GEO çalışmaları',
       'Web sitesi için aylık bakım',
       'Domain ve hosting ücretleri (hosting 1 yıllık dahildir)',
       'Reklam bütçeleri (Google, Meta)',
+      'Duvar Kağıdı için ayrı bir web sitesi',
     ],
   },
 }

@@ -23,7 +23,7 @@ export function PagePreviews() {
     <section id="previews" className="relative overflow-x-clip py-section">
       <div className="container-page">
         <SectionHeading
-          index="04"
+          index="02"
           eyebrow="Önizlemeler"
           accent="pink"
           title={['Sayfa', 'önizlemeleri.']}

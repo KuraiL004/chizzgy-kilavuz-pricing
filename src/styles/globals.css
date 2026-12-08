@@ -243,8 +243,8 @@
 
 /*
  * Print / PDF: A4 landscape, dark identity kept. The roadmap overview
- * (summary + three phases) fits on one page; payments and "Sizden
- * beklenenler" on the next; then one page per phase with its map open.
+ * (three phases) fits on one page, then one page per phase with its map
+ * open; payments print with the Investment section.
  */
 @media print {
   @page {

@@ -13,7 +13,7 @@ import { BrandTitle, Pill } from '@/components/common/Brand'
 import { ChizzgyLogo, ChizzgyWordmark } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
-import { formatCurrency, formatDate } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -53,7 +53,7 @@ const steps = [
   {
     title: 'Sözleşme & ilk ödeme',
     text: first
-      ? `Sözleşme imzalanır ve ${first.phaseLabel} bedelinin %${first.percent}’si (${formatCurrency(first.amount, client.currency)}) avans olarak ödenir.`
+      ? `Sözleşme imzalanır ve ${first.phaseLabel} avansı ödenir.`
       : 'Sözleşme imzalanır.',
   },
   {

@@ -24,7 +24,7 @@ export interface PhaseLayout {
   at: Map<string, { row: number; col: number; step: PlacedStep }>
 }
 
-/** "2 Brandbook (her biri için)" → "2 Brandbook". */
+/** "2 marka kitabı (her biri için)" → "2 marka kitabı". */
 export const laneName = (title: string) => title.replace(/\s*\([^)]*\)/g, '').trim()
 
 export function layoutPhase(phase: Phase): PhaseLayout {
@@ -67,16 +67,4 @@ export function layoutPhase(phase: Phase): PhaseLayout {
   })
 
   return { lanes, cols, at }
-}
-
-/** Approval steps of a phase, for the "Sizden beklenenler" checklist. */
-export function approvalsOf(phase: Phase) {
-  return phase.packages.flatMap((pkg) =>
-    pkg.steps
-      .filter((s) => s.approval)
-      .map((s) => ({
-        text: /onay/i.test(s.label) ? s.label : `${s.label} onayı`,
-        context: pkg.plainTitle ?? laneName(pkg.title),
-      })),
-  )
 }

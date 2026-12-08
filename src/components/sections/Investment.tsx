@@ -6,11 +6,17 @@ import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { paymentSchedule, pricingSummary, project } from '@/data/project'
 import { formatCurrency, formatDate } from '@/lib/format'
+import { characterColor } from '@/lib/brand'
 
 const { pricing, client } = project
 const phases = project.roadmap.phases
 const money = (n: number) => formatCurrency(n, client.currency)
 const phaseTotal = (id: string) => pricingSummary.phases.find((p) => p.phaseId === id)?.total ?? 0
+/** Each phase carries the colour of its lead character. */
+const phaseColor = (id: string) => {
+  const p = phases.find((ph) => ph.id === id)
+  return p ? characterColor(p.characters[0]) : undefined
+}
 
 function LineItems() {
   return (
@@ -58,6 +64,57 @@ function LineItems() {
           </tbody>
         ))}
       </table>
+    </div>
+  )
+}
+
+/** The only place payments are explained: every installment on one line. */
+function PaymentFlow() {
+  return (
+    <div id="payment-flow" className="scroll-mt-24">
+      <div className="mb-8 max-w-2xl">
+        <h3 className="font-display text-2xl font-black tracking-[-0.01em] uppercase md:text-3xl">
+          Ödeme akışı
+        </h3>
+        <p className="mt-2 text-muted-foreground">
+          Her aşamanın yarısı başlarken, kalan yarısı teslim toplantısında ödenir. Toplam{' '}
+          {paymentSchedule.length} ödeme.
+        </p>
+      </div>
+      <div className="relative">
+        {/* Line: vertical on mobile, horizontal from md */}
+        <span
+          aria-hidden
+          className="absolute top-2 bottom-2 left-[6px] w-px bg-border-strong md:top-[6px] md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
+        />
+        <ol className="relative grid gap-6 md:grid-cols-6 md:gap-0">
+          {paymentSchedule.map((p) => {
+            const advance = p.kind === 'advance'
+            const color = phaseColor(p.phaseId)
+            return (
+              <li key={`${p.phaseId}-${p.kind}`} className="relative pl-8 md:pr-4 md:pl-0">
+                <span
+                  aria-hidden
+                  className="absolute top-0.5 left-0 block size-3.5 rounded-full border-2 bg-background md:static"
+                  style={{ borderColor: color, backgroundColor: advance ? undefined : color }}
+                />
+                <p className="leading-none md:mt-5">
+                  <Pill>
+                    {p.phaseLabel} · {advance ? 'Başta' : 'Teslimde'}
+                  </Pill>
+                </p>
+                <p
+                  className="mt-1.5 font-display text-2xl font-black whitespace-nowrap tabular-nums"
+                  style={{ color }}
+                >
+                  {money(p.amount)}
+                </p>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">{p.trigger}</p>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
     </div>
   )
 }
@@ -174,6 +231,10 @@ export function Investment() {
         </div>
 
         <Reveal className="mt-14">
+          <PaymentFlow />
+        </Reveal>
+
+        <Reveal className="mt-14 print:break-before-page print:pt-8">
           <h3 className="mb-6 font-display text-2xl font-black tracking-[-0.01em] uppercase md:text-3xl">
             Kapsam
           </h3>
