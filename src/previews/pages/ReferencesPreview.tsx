@@ -41,15 +41,15 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
                 className={cn(
                   'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                   sector === s
-                    ? 'border-preview-fg bg-preview-fg text-white'
-                    : 'border-preview-border text-preview-fg-muted hover:border-preview-fg hover:text-preview-fg',
+                    ? 'border-kv-red bg-kv-red text-white'
+                    : 'border-kv-border text-kv-text-muted hover:border-kv-blue-dark hover:text-kv-text',
                 )}
               >
                 {s}
               </button>
             ))}
           </div>
-          <p className="text-sm text-preview-fg-muted tabular-nums">{visible.length} referans</p>
+          <p className="text-sm text-kv-text-muted tabular-nums">{visible.length} referans</p>
         </div>
 
         <motion.ul layout className="grid grid-cols-2 gap-3 @2xl:grid-cols-3 @4xl:grid-cols-4">
@@ -62,30 +62,30 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.25 }}
-                className="group flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-2xl border border-preview-border bg-preview-surface p-4 grayscale transition-all hover:border-preview-fg/30 hover:shadow-lg hover:grayscale-0"
+                className="group flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-2xl border border-kv-border bg-kv-bg p-4 grayscale transition-all hover:border-kv-blue-dark/30 hover:shadow-lg hover:grayscale-0"
               >
-                <span className="grid size-12 place-items-center rounded-full bg-preview-dark font-display text-sm font-semibold text-preview-accent">
+                <span className="grid size-12 place-items-center rounded-full bg-kv-red-soft font-display text-sm font-semibold text-kv-red-dark">
                   {initials(r.name)}
                 </span>
                 <span className="text-center font-display text-sm font-semibold">{r.name}</span>
-                <span className="text-[11px] text-preview-fg-muted">{r.sector}</span>
+                <span className="text-[11px] text-kv-text-muted">{r.sector}</span>
               </motion.li>
             ))}
           </AnimatePresence>
         </motion.ul>
       </MiniSection>
 
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <MiniEyebrow>Müşteri yorumları</MiniEyebrow>
         <MiniHeading>Onların cümleleriyle</MiniHeading>
         <div className="mt-8 grid gap-4 @3xl:grid-cols-3">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-3xl bg-preview-surface p-6">
-              <Quote className="size-7 text-preview-fg/15" />
+            <figure key={t.name} className="flex flex-col rounded-3xl bg-kv-bg p-6">
+              <Quote className="size-7 text-kv-navy/15" />
               <blockquote className="mt-3 flex-1 text-sm leading-relaxed">“{t.quote}”</blockquote>
               <figcaption className="mt-5 text-sm">
                 <span className="block font-semibold">{t.name}</span>
-                <span className="text-xs text-preview-fg-muted">{t.role}</span>
+                <span className="text-xs text-kv-text-muted">{t.role}</span>
               </figcaption>
             </figure>
           ))}
@@ -93,7 +93,7 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
       </MiniSection>
 
       <MiniSection>
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-preview-dark p-8 text-white @3xl:flex-row @3xl:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-kv-navy p-8 text-white @3xl:flex-row @3xl:items-center">
           <div>
             <h3 className="font-display text-2xl font-semibold">Projelerimizi yakından görün</h3>
             <p className="mt-1 text-sm text-white/60">

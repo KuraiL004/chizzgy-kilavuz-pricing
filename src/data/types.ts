@@ -177,6 +177,12 @@ export interface SitemapPage {
   featured?: boolean
   /** One template that renders many entries (e.g. the project detail page). Drawn dashed. */
   template?: boolean
+  /**
+   * Portfolio categories only: `products` answers "what are you looking for?",
+   * `sectors` answers "which field are you in?". The mini-site mega menu and the
+   * sitemap tree split the portfolio into these two groups.
+   */
+  group?: 'products' | 'sectors'
 }
 
 export interface Sitemap {

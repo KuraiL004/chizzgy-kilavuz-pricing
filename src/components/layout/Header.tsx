@@ -1,18 +1,24 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, MonitorSmartphone, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ChizzgyLogo } from '@/components/common/Logo'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { project } from '@/data/project'
 import { SECTIONS } from '@/lib/sections'
+import { usePreview } from '@/previews/preview-context'
 import { cn } from '@/lib/utils'
 
 const SECTION_IDS = SECTIONS.map((s) => s.id)
+/** The mock site opens on its home page; from there the client browses freely. */
+const HOME_ID = project.sitemap.pages[0]?.id ?? ''
+const BRAND = project.client.brandName
 
 export function Header() {
   const active = useActiveSection(SECTION_IDS)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { openPreview } = usePreview()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -62,6 +68,20 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="lg"
+            className="rounded-full px-3 md:max-lg:hidden lg:px-4"
+            aria-label={`Siteyi gezin: ${BRAND} için hazırlanan web sitesini açar`}
+            title={`${BRAND} web sitesinde gezinin`}
+            onClick={() => {
+              setOpen(false)
+              openPreview(HOME_ID)
+            }}
+          >
+            <MonitorSmartphone />
+            <span className="hidden lg:inline">Siteyi gezin</span>
+          </Button>
           <Button asChild size="lg" className="hidden rounded-full px-4 sm:inline-flex">
             <a href="#next-steps">
               Onayla &amp; Başla <ArrowRight />

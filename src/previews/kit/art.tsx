@@ -5,13 +5,16 @@ import { cn } from '@/lib/utils'
  * Placeholder "imagery" for mockups: token-driven gradients so the previews
  * need no external images and re-skin with the client palette.
  */
+// Mostly red (the brand signature), a few navy ones for variety.
+// Navy: 0, 5, 6 (the home hero slides use these). Red: 1–4.
 const GRADIENTS = [
-  'linear-gradient(135deg, var(--preview-dark) 0%, #1f2b4a 55%, var(--preview-accent) 140%)',
-  'linear-gradient(160deg, #e9ecdf 0%, #cfd6bd 50%, var(--preview-accent) 130%)',
-  'linear-gradient(120deg, #1f2b4a 0%, #3c4a70 60%, #8b96ab 120%)',
-  'linear-gradient(200deg, var(--preview-accent) -20%, #9fc22a 40%, #2f3d14 130%)',
-  'linear-gradient(140deg, #f4efe6 0%, #e4d6bd 60%, #b79a6b 140%)',
-  'linear-gradient(150deg, #10172a 0%, #0b1120 50%, #2b3a5c 120%)',
+  'linear-gradient(135deg, var(--kv-navy) 0%, var(--kv-blue-dark) 140%)',
+  'linear-gradient(135deg, var(--kv-red) 0%, var(--kv-red-dark) 100%)',
+  'linear-gradient(200deg, var(--kv-red) -10%, var(--kv-red-dark) 90%)',
+  'linear-gradient(160deg, var(--kv-red-dark) 0%, var(--kv-red) 120%)',
+  'linear-gradient(120deg, var(--kv-red) 20%, var(--kv-red-dark) 140%)',
+  'linear-gradient(150deg, var(--kv-text) 0%, var(--kv-navy) 50%, var(--kv-blue-dark) 120%)',
+  'linear-gradient(120deg, var(--kv-navy) 0%, var(--kv-blue-dark) 60%, var(--kv-blue) 120%)',
 ] as const
 
 function artBackground(index: number) {

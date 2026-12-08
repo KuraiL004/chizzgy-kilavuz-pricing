@@ -80,19 +80,19 @@ export function FaqPreview({ page, navigate }: PreviewProps) {
         <div className="mx-auto max-w-3xl">
           <label className="relative block">
             <span className="sr-only">Sorularda ara</span>
-            <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-preview-fg-muted" />
+            <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-kv-text-muted" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Sorularda ara… (ör. kumaş, kargo)"
-              className="w-full rounded-full border border-preview-border bg-preview-surface py-3 pr-11 pl-11 text-sm outline-none focus:border-preview-fg focus:ring-2 focus:ring-preview-accent/60"
+              className="w-full rounded-full border border-kv-border bg-kv-bg py-3 pr-11 pl-11 text-sm outline-none focus:border-kv-red focus:ring-2 focus:ring-kv-red/60"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Aramayı temizle"
                 onClick={() => setQuery('')}
-                className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full hover:bg-preview-muted"
+                className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full hover:bg-kv-bg-alt"
               >
                 <X className="size-4" />
               </button>
@@ -109,8 +109,8 @@ export function FaqPreview({ page, navigate }: PreviewProps) {
                 className={cn(
                   'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                   topic === t
-                    ? 'border-preview-fg bg-preview-fg text-white'
-                    : 'border-preview-border text-preview-fg-muted hover:border-preview-fg hover:text-preview-fg',
+                    ? 'border-kv-red bg-kv-red text-white'
+                    : 'border-kv-border text-kv-text-muted hover:border-kv-blue-dark hover:text-kv-text',
                 )}
               >
                 {t}
@@ -121,47 +121,39 @@ export function FaqPreview({ page, navigate }: PreviewProps) {
           {visible.length ? (
             <Accordion type="single" collapsible className="mt-6">
               {visible.map((f) => (
-                <AccordionItem
-                  key={f.q}
-                  value={f.q}
-                  className="border-preview-border not-last:border-b"
-                >
-                  <AccordionTrigger className="py-4 font-display text-base text-preview-fg hover:no-underline">
+                <AccordionItem key={f.q} value={f.q} className="border-kv-border not-last:border-b">
+                  <AccordionTrigger className="py-4 font-display text-base text-kv-text hover:no-underline">
                     <span>
-                      <span className="mr-2 rounded-full bg-preview-muted px-2 py-0.5 text-[11px] font-medium text-preview-fg-muted">
+                      <span className="mr-2 rounded-full bg-kv-blue-soft px-2 py-0.5 text-[11px] font-medium text-kv-text-muted">
                         {f.topic}
                       </span>
                       {f.q}
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-relaxed text-preview-fg-muted">
+                  <AccordionContent className="pb-4 text-sm leading-relaxed text-kv-text-muted">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
           ) : (
-            <p className="mt-6 rounded-2xl border border-dashed border-preview-border p-8 text-center text-sm text-preview-fg-muted">
+            <p className="mt-6 rounded-2xl border border-dashed border-kv-border p-8 text-center text-sm text-kv-text-muted">
               “{query}” için sonuç bulunamadı.
             </p>
           )}
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-preview-muted p-6 @2xl:flex-row @2xl:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-kv-bg-alt p-6 @2xl:flex-row @2xl:items-center">
             <div>
               <p className="font-display text-lg font-semibold">
                 Sorunuzun cevabını bulamadınız mı?
               </p>
-              <p className="text-sm text-preview-fg-muted">
-                Ekibimiz WhatsApp’ta hemen yanıtlasın.
-              </p>
+              <p className="text-sm text-kv-text-muted">Ekibimiz WhatsApp’ta hemen yanıtlasın.</p>
             </div>
             <div className="flex gap-2">
               <MiniButton variant="outline">
                 <MessageCircle /> WhatsApp
               </MiniButton>
-              <MiniButton variant="dark" onClick={() => navigate('contact')}>
-                Bize yazın
-              </MiniButton>
+              <MiniButton onClick={() => navigate('contact')}>Bize yazın</MiniButton>
             </div>
           </div>
         </div>

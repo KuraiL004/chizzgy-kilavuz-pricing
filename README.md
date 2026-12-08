@@ -57,7 +57,7 @@ Things to know:
 
 ### Re-skinning for a client
 
-Every color, radius, spacing value and font is a CSS variable in **`src/styles/tokens.css`**. `globals.css` maps those variables onto Tailwind classes, so you never need to edit it to re-skin. The `--preview-*` variables control the look of the client's mini-site mockups, separately from the proposal's own look.
+Every color, radius, spacing value and font is a CSS variable in **`src/styles/tokens.css`**. `globals.css` maps those variables onto Tailwind classes, so you never need to edit it to re-skin. The `--kv-*` variables (Kılavuz red + blue, scoped to `[data-kv-preview]`) control the look of the client's mini-site mockups, separately from the proposal's own look.
 
 Fonts are self-hosted through `@fontsource-variable` (no CDN). Archivo (headings) and Inter (body) include every Turkish letter (ç, ğ, ı, İ, ö, ş, ü). Archivo stands in for the Chizzgy display face, Halyard Display, which is licensed and not bundled. To switch to Halyard, add its webfont files and change the one `--font-family-display` line in `tokens.css`. `index.html` sets `lang="tr"`, so uppercase labels render `i` as `İ`.
 
@@ -130,7 +130,7 @@ The pattern spans the full width at the top (hero, fading downward) and bottom (
 Tips for preview components:
 
 - They render inside `<BrowserFrame>`, which is a CSS **container**. For responsive layouts, use container-query variants (`@2xl:`, `@3xl:`, `@4xl:`), not viewport ones (`md:`, `lg:`). That way the mockup reacts to the frame's width and to the desktop/mobile toggle.
-- Use the light `preview-*` colors (`bg-preview-bg`, `text-preview-fg`, `bg-preview-accent`) and the kit in `src/previews/kit/` (`MiniButton`, `MiniSection`, `MiniHeading`, `Art` for placeholder images).
+- Use the `kv-*` colors (`bg-kv-bg`, `text-kv-text`, `bg-kv-red`; `text-kv-blue-dark` for blue text on white, plain `kv-blue` only on dark backgrounds) and the kit in `src/previews/kit/` (`MiniButton`, `MiniSection`, `MiniHeading`, `Art` for placeholder images).
 - `navigate('contact')` moves the mini-site to another page. It accepts a page `id` or a `previewId` (so `navigate('contact')` finds the page `iletisim`), and the browser's back/forward buttons work.
 - Overlays such as lightboxes should be portaled into `useFrameOverlay()` so they stay pinned to the frame (see `kit/projects.tsx` and the blog reader in `BlogPreview.tsx`).
 - The mini-site shell (`MiniSite.tsx`) adds the fixed "Teklif Al" button and the floating WhatsApp button to every page.

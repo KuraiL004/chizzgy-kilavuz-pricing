@@ -49,17 +49,6 @@
   --input: rgb(255 255 255 / 0.12);
   --ring: var(--brand-lime);
 
-  /* ── Preview mini-site palette (the client's future site) ── */
-  --preview-bg: #fafaf7;
-  --preview-surface: #ffffff;
-  --preview-muted: #f0f1ec;
-  --preview-fg: #12172a;
-  --preview-fg-muted: #5f6678;
-  --preview-border: #e3e5dd;
-  --preview-accent: #c6f432;
-  --preview-accent-fg: #0b1120;
-  --preview-dark: #0b1120;
-
   /* ── Typography ─────────────────────────────────── */
   /* Brand display face is Halyard Display (licensed). Archivo is the open
      stand-in until the webfont files are added; change this one line then. */
@@ -71,4 +60,25 @@
   --container-max: 76rem;
   --section-space: clamp(2.75rem, 5vw, 4.5rem);
   --header-height: 4rem;
+}
+
+/*
+ * Kılavuz mini-site palette (the client's future website in the previews).
+ * Scoped to [data-kv-preview], so the proposal's own colours never see it.
+ * Blue (#1FA2E0) is for icons, lines and accents on dark backgrounds only:
+ * on white use --kv-blue-dark for text (contrast 2.9 vs 5.4).
+ */
+[data-kv-preview] {
+  --kv-red: #e31e24; /* main CTA, "Teklif Al", accent, active menu */
+  --kv-red-dark: #c8161d; /* hover, pressed */
+  --kv-red-soft: #fdecec; /* badge / highlighted box background */
+  --kv-blue: #1fa2e0; /* icons, lines, labels; accent on dark backgrounds */
+  --kv-blue-dark: #0e6fa8; /* links, secondary buttons, blue text on white */
+  --kv-blue-soft: #e8f5fc; /* section / card background */
+  --kv-navy: #0b2545; /* header/footer, large headings, hero overlay */
+  --kv-text: #1a1d23;
+  --kv-text-muted: #5b6472;
+  --kv-border: #e3e7ed;
+  --kv-bg: #ffffff;
+  --kv-bg-alt: #f5f7fa;
 }

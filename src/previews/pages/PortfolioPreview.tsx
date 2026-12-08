@@ -36,7 +36,7 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
                 key={c.id}
                 type="button"
                 onClick={() => navigate(c.id)}
-                className="group overflow-hidden rounded-2xl border border-preview-border bg-preview-surface text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-preview-fg/5"
+                className="group overflow-hidden rounded-2xl border border-kv-border bg-kv-bg text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-kv-navy/5"
               >
                 <div className="relative overflow-hidden">
                   <Art
@@ -44,19 +44,19 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
                     className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105"
                   />
                   {c.featured && (
-                    <span className="absolute top-3 left-3 rounded-full bg-preview-accent px-2.5 py-1 text-[11px] font-semibold text-preview-accent-fg">
+                    <span className="absolute top-3 left-3 rounded-full bg-kv-red px-2.5 py-1 text-[11px] font-semibold text-white">
                       Öne çıkan
                     </span>
                   )}
                 </div>
                 <div className="p-4">
                   <p className="font-display leading-snug font-semibold">{c.title}</p>
-                  <p className="mt-2 flex items-center justify-between text-xs text-preview-fg-muted">
+                  <p className="mt-2 flex items-center justify-between text-xs text-kv-text-muted">
                     <span className="flex items-center gap-1.5">
                       <Layers className="size-3.5" />
                       {c.children?.length ? `${c.children.length} alt kategori` : `${count} proje`}
                     </span>
-                    <ArrowRight className="size-4 text-preview-fg transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="size-4 text-kv-text transition-transform group-hover:translate-x-1" />
                   </p>
                 </div>
               </button>
@@ -65,13 +65,13 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
         </div>
       </MiniSection>
 
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <MiniEyebrow>Projeler</MiniEyebrow>
             <MiniHeading>Tüm projeler</MiniHeading>
           </div>
-          <p className="text-sm text-preview-fg-muted tabular-nums">{visible.length} proje</p>
+          <p className="text-sm text-kv-text-muted tabular-nums">{visible.length} proje</p>
         </div>
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Projeleri filtrele">
           {[{ id: 'all', title: 'Tümü' }, ...categories].map((c) => (
@@ -83,8 +83,8 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
               className={cn(
                 'rounded-full border px-4 py-2 text-sm font-medium transition-all',
                 filter === c.id
-                  ? 'border-preview-fg bg-preview-fg text-white'
-                  : 'border-preview-border bg-preview-surface text-preview-fg-muted hover:border-preview-fg hover:text-preview-fg',
+                  ? 'border-kv-red bg-kv-red text-white'
+                  : 'border-kv-border bg-kv-bg text-kv-text-muted hover:border-kv-blue-dark hover:text-kv-text',
               )}
             >
               {c.title}
@@ -94,7 +94,7 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
         {visible.length ? (
           <ProjectGallery items={visible} navigate={navigate} />
         ) : (
-          <p className="rounded-2xl border border-dashed border-preview-border p-8 text-center text-sm text-preview-fg-muted">
+          <p className="rounded-2xl border border-dashed border-kv-border p-8 text-center text-sm text-kv-text-muted">
             Bu kategoriye ait projeler eklendiğinde burada otomatik olarak görünecek.
           </p>
         )}

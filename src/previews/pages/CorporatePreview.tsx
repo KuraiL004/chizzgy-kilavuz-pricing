@@ -130,34 +130,34 @@ function About({ brand }: { brand: string }) {
           <div>
             <MiniEyebrow>Hikâyemiz</MiniEyebrow>
             <MiniHeading>30 yıldır gökyüzünde</MiniHeading>
-            <p className="mt-4 text-sm leading-relaxed text-preview-fg-muted">
+            <p className="mt-4 text-sm leading-relaxed text-kv-text-muted">
               {brand} küçük bir bayrak atölyesi olarak başladı. Bugün kulüplere, kurumlara ve
               ajanslara bayrak, dijital baskı ve promosyon ürünlerinde uçtan uca hizmet veriyor.
             </p>
-            <ol className="mt-6 flex flex-col gap-3 border-l border-preview-border pl-5">
+            <ol className="mt-6 flex flex-col gap-3 border-l border-kv-border pl-5">
               {milestones.map((m) => (
                 <li key={m.year} className="relative text-sm">
-                  <span className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-preview-bg bg-preview-fg" />
+                  <span className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-kv-bg bg-kv-red" />
                   <span className="font-display font-semibold">{m.year}</span>
-                  <span className="text-preview-fg-muted"> — {m.text}</span>
+                  <span className="text-kv-text-muted"> — {m.text}</span>
                 </li>
               ))}
             </ol>
           </div>
         </div>
       </MiniSection>
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <MiniEyebrow>Değerlerimiz</MiniEyebrow>
         <MiniHeading>Bizi farklı kılanlar</MiniHeading>
         <div className="mt-8 grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-4">
           {values.map(({ title, text, icon: Icon }) => (
             <div
               key={title}
-              className="group rounded-2xl bg-preview-surface p-5 transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-2xl bg-kv-bg p-5 transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <Icon className="size-6" />
               <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-preview-fg-muted">{text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-kv-text-muted">{text}</p>
             </div>
           ))}
         </div>
@@ -173,7 +173,7 @@ function Production({ interactive }: { interactive: boolean }) {
         <div>
           <MiniEyebrow>Tesis</MiniEyebrow>
           <MiniHeading>6.000 m² kapalı üretim alanı</MiniHeading>
-          <p className="mt-4 text-sm leading-relaxed text-preview-fg-muted">
+          <p className="mt-4 text-sm leading-relaxed text-kv-text-muted">
             Makine parkımız sayesinde acil siparişleri 48 saatte, büyük projeleri ise planlanan
             tarihte teslim ediyoruz.
           </p>
@@ -184,15 +184,15 @@ function Production({ interactive }: { interactive: boolean }) {
               ['5 m', 'Maks. baskı eni'],
               ['7/24', 'Vardiya düzeni'],
             ].map(([v, l]) => (
-              <div key={l} className="rounded-2xl bg-preview-muted p-4">
+              <div key={l} className="rounded-2xl bg-kv-blue-soft p-4">
                 <dt className="sr-only">{l}</dt>
                 <dd className="font-display text-2xl font-semibold">{v}</dd>
-                <dd className="text-xs text-preview-fg-muted">{l}</dd>
+                <dd className="text-xs text-kv-text-muted">{l}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="flex flex-col gap-4 rounded-3xl border border-preview-border p-6">
+        <div className="flex flex-col gap-4 rounded-3xl border border-kv-border p-6">
           <p className="flex items-center gap-2 font-display font-semibold">
             <Factory className="size-5" /> Günlük kapasite kullanımı
           </p>
@@ -200,11 +200,11 @@ function Production({ interactive }: { interactive: boolean }) {
             <div key={m.name}>
               <div className="flex justify-between text-sm">
                 <span>{m.name}</span>
-                <span className="text-preview-fg-muted">{m.unit}</span>
+                <span className="text-kv-text-muted">{m.unit}</span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-preview-muted">
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-kv-blue-soft">
                 <motion.div
-                  className="h-full rounded-full bg-preview-dark"
+                  className="h-full rounded-full bg-kv-red"
                   initial={{ width: interactive ? 0 : `${m.value}%` }}
                   animate={{ width: `${m.value}%` }}
                   transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -229,13 +229,13 @@ function Certificates() {
             key={code}
             type="button"
             onClick={() => setOpen(code)}
-            className="group flex flex-col rounded-2xl border border-preview-border bg-preview-surface p-5 text-left transition-all hover:-translate-y-1 hover:shadow-lg"
+            className="group flex flex-col rounded-2xl border border-kv-border bg-kv-bg p-5 text-left transition-all hover:-translate-y-1 hover:shadow-lg"
           >
-            <div className="grid aspect-[3/4] place-items-center rounded-xl bg-preview-muted">
-              <Icon className="size-12 text-preview-fg/70" strokeWidth={1.25} />
+            <div className="grid aspect-[3/4] place-items-center rounded-xl bg-kv-blue-soft">
+              <Icon className="size-12 text-kv-text/70" strokeWidth={1.25} />
             </div>
             <p className="mt-4 font-display text-lg font-semibold">{code}</p>
-            <p className="text-sm text-preview-fg-muted">{title}</p>
+            <p className="text-sm text-kv-text-muted">{title}</p>
             <span className="mt-3 text-xs font-medium group-hover:underline">
               Belgeyi görüntüle · {year}
             </span>
@@ -248,14 +248,14 @@ function Certificates() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="mt-6 flex items-start gap-5 rounded-3xl bg-preview-dark p-6 text-white"
+            className="mt-6 flex items-start gap-5 rounded-3xl border border-kv-border bg-kv-bg p-6"
           >
-            <active.icon className="size-10 shrink-0 text-preview-accent" />
+            <active.icon className="size-10 shrink-0 text-kv-red" />
             <div className="flex-1">
               <p className="font-display text-xl font-semibold">
                 {active.code} — {active.title}
               </p>
-              <p className="mt-1 text-sm text-white/60">
+              <p className="mt-1 text-sm text-kv-text-muted">
                 Belge geçerlilik yılı {active.year}. Gerçek sitede PDF olarak büyütülüp
                 indirilebilecek.
               </p>
@@ -285,21 +285,21 @@ function Process() {
                 className={cn(
                   'flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors',
                   step === i
-                    ? 'border-preview-dark bg-preview-dark text-white'
-                    : 'border-preview-border hover:border-preview-fg/40',
+                    ? 'border-kv-red bg-kv-red text-white'
+                    : 'border-kv-border hover:border-kv-blue-dark/40',
                 )}
               >
                 <span
                   className={cn(
                     'grid size-9 shrink-0 place-items-center rounded-full font-display text-sm',
-                    step === i ? 'bg-preview-accent text-preview-accent-fg' : 'bg-preview-muted',
+                    step === i ? 'bg-kv-red text-white' : 'bg-kv-blue-soft',
                   )}
                 >
                   0{i + 1}
                 </span>
                 <span className="flex-1 font-display font-semibold">{s.title}</span>
                 <span
-                  className={cn('text-xs', step === i ? 'text-white/60' : 'text-preview-fg-muted')}
+                  className={cn('text-xs', step === i ? 'text-white/60' : 'text-kv-text-muted')}
                 >
                   {s.time}
                 </span>
@@ -314,16 +314,14 @@ function Process() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -12 }}
             transition={{ duration: 0.25 }}
-            className="rounded-3xl bg-preview-muted p-6"
+            className="rounded-3xl bg-kv-bg-alt p-6"
           >
             <Art index={step} className="aspect-[16/9] rounded-2xl" />
-            <p className="mt-5 text-xs font-semibold tracking-[0.18em] text-preview-fg-muted uppercase">
+            <p className="mt-5 text-xs font-semibold tracking-[0.18em] text-kv-red-dark uppercase">
               Adım 0{step + 1} · {process[step].time}
             </p>
             <h3 className="mt-2 font-display text-2xl font-semibold">{process[step].title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-preview-fg-muted">
-              {process[step].text}
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-kv-text-muted">{process[step].text}</p>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -340,7 +338,7 @@ function Careers({ navigate }: { navigate: (id: string) => void }) {
         {jobs.map((j) => {
           const isOpen = open === j.title
           return (
-            <li key={j.title} className="rounded-2xl border border-preview-border">
+            <li key={j.title} className="rounded-2xl border border-kv-border">
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -352,8 +350,8 @@ function Careers({ navigate }: { navigate: (id: string) => void }) {
                   <span className="font-display text-lg font-semibold">{j.title}</span>
                 </span>
                 <span className="flex gap-2 text-xs">
-                  <span className="rounded-full bg-preview-muted px-2.5 py-1">{j.type}</span>
-                  <span className="flex items-center gap-1 rounded-full bg-preview-muted px-2.5 py-1">
+                  <span className="rounded-full bg-kv-blue-soft px-2.5 py-1">{j.type}</span>
+                  <span className="flex items-center gap-1 rounded-full bg-kv-blue-soft px-2.5 py-1">
                     <MapPin className="size-3" /> {j.place}
                   </span>
                 </span>
@@ -366,12 +364,12 @@ function Careers({ navigate }: { navigate: (id: string) => void }) {
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden"
                   >
-                    <div className="flex flex-wrap items-end justify-between gap-4 border-t border-preview-border p-5">
-                      <p className="max-w-lg text-sm leading-relaxed text-preview-fg-muted">
+                    <div className="flex flex-wrap items-end justify-between gap-4 border-t border-kv-border p-5">
+                      <p className="max-w-lg text-sm leading-relaxed text-kv-text-muted">
                         Pozisyon tanımı, aranan nitelikler ve yan haklar burada yer alacak.
                         Başvurular özgeçmiş ile birlikte form üzerinden alınır.
                       </p>
-                      <MiniButton variant="dark" onClick={() => navigate('contact')}>
+                      <MiniButton onClick={() => navigate('contact')}>
                         Başvur <ArrowRight />
                       </MiniButton>
                     </div>
@@ -414,7 +412,7 @@ export function CorporatePreview({ page, navigate, brand, interactive }: Preview
       {subPages.length > 0 && (
         <nav
           aria-label={`${section?.title} alt menüsü`}
-          className="sticky top-16 z-20 scrollbar-none overflow-x-auto border-b border-preview-border bg-preview-bg/95 px-5 backdrop-blur @3xl:px-12"
+          className="sticky top-16 z-20 scrollbar-none overflow-x-auto border-b border-kv-border bg-kv-bg/95 px-5 backdrop-blur @3xl:px-12"
         >
           <ul className="mx-auto flex max-w-6xl gap-1 py-2">
             {subPages.map((s) => (
@@ -426,8 +424,8 @@ export function CorporatePreview({ page, navigate, brand, interactive }: Preview
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors',
                     activeSub === s.id
-                      ? 'bg-preview-dark text-white'
-                      : 'text-preview-fg-muted hover:bg-preview-muted hover:text-preview-fg',
+                      ? 'bg-kv-red text-white'
+                      : 'text-kv-text-muted hover:bg-kv-bg-alt hover:text-kv-text',
                   )}
                 >
                   {s.title}

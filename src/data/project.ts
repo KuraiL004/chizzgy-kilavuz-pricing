@@ -429,6 +429,7 @@ export const project: ProjectConfig = {
             'Bayraklar',
             'Tüm bayrak türleri: ofisten stadyuma, masadan dev tribün bayraklarına.',
             {
+              group: 'products',
               featured: true,
               children: [
                 category(
@@ -505,30 +506,7 @@ export const project: ProjectConfig = {
             'bayrak-direkleri',
             'Bayrak Direkleri (Fiberglass)',
             'Fiberglass, çelik ve alüminyum direkler; montaj ve aksesuarlar.',
-          ),
-          category(
-            P,
-            'stadyum-projeleri',
-            'Stadyum Projeleri',
-            'Stadyumlar için dev bayraklar, tribün giydirme ve saha içi ürünler.',
-            {
-              featured: true,
-            },
-          ),
-          category(
-            P,
-            'kulup-projeleri',
-            'Kulüp Projeleri',
-            'Spor kulüplerine özel bayrak, baskı ve taraftar ürünü projeleri.',
-            {
-              featured: true,
-            },
-          ),
-          category(
-            P,
-            'kurumsal-projeler',
-            'Kurumsal Projeler',
-            'Şirket, kamu kurumu ve markalar için bayrak ve baskı çözümleri.',
+            { group: 'products' },
           ),
           category(
             P,
@@ -536,6 +514,7 @@ export const project: ProjectConfig = {
             'Reklam & Dijital Baskı',
             'Büyük format dijital baskı, tabela ve giydirme uygulamaları.',
             {
+              group: 'products',
               children: [
                 category(
                   BASKI,
@@ -572,16 +551,11 @@ export const project: ProjectConfig = {
           ),
           category(
             P,
-            'organizasyon-fuar',
-            'Organizasyon & Fuar',
-            'Fuar standı, etkinlik alanı ve organizasyon baskıları.',
-          ),
-          category(
-            P,
             'promosyon-taraftar-urunleri',
             'Promosyon & Taraftar Ürünleri',
             'Kulüp ve kurumlar için atkı, tekstil ve promosyon ürünleri.',
             {
+              group: 'products',
               children: [
                 category(
                   PROMO,
@@ -604,12 +578,46 @@ export const project: ProjectConfig = {
               ],
             },
           ),
+          category(
+            P,
+            'stadyum-projeleri',
+            'Stadyum Projeleri',
+            'Stadyumlar için dev bayraklar, tribün giydirme ve saha içi ürünler.',
+            {
+              group: 'sectors',
+              featured: true,
+            },
+          ),
+          category(
+            P,
+            'kulup-projeleri',
+            'Kulüp Projeleri',
+            'Spor kulüplerine özel bayrak, baskı ve taraftar ürünü projeleri.',
+            {
+              group: 'sectors',
+              featured: true,
+            },
+          ),
+          category(
+            P,
+            'kurumsal-projeler',
+            'Kurumsal Projeler',
+            'Şirket, kamu kurumu ve markalar için bayrak ve baskı çözümleri.',
+            { group: 'sectors' },
+          ),
+          category(
+            P,
+            'organizasyon-fuar',
+            'Organizasyon & Fuar',
+            'Fuar standı, etkinlik alanı ve organizasyon baskıları.',
+            { group: 'sectors' },
+          ),
           {
             id: 'proje-detay',
             title: 'Proje Detay (şablon)',
             path: `${P}/proje/arena-dev-tribun-bayragi`,
             description:
-              'Projeler tek bir şablonla girilir ve etiketlerine göre ilgili kategorilerde otomatik görünür.',
+              'Projeler tek bir şablonla girilir ve etiketlerine göre hem ürün hem sektör sayfalarında otomatik görünür.',
             previewId: 'project-detail',
             template: true,
           },

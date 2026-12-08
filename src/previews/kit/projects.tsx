@@ -37,14 +37,14 @@ function Lightbox({
   }, [index, items.length, onClose, onIndex])
 
   const arrow =
-    'absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white hover:text-preview-dark'
+    'absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white hover:text-kv-navy'
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="absolute inset-0 flex items-center justify-center bg-preview-dark/85 p-4 backdrop-blur-sm @3xl:p-10"
+      className="absolute inset-0 flex items-center justify-center bg-kv-navy/85 p-4 backdrop-blur-sm @3xl:p-10"
       onClick={onClose}
       role="dialog"
       aria-label={item.title}
@@ -55,18 +55,18 @@ function Lightbox({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-preview-surface text-preview-fg shadow-2xl"
+        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-kv-bg text-kv-text shadow-2xl"
       >
         <Art index={item.art} icon={item.icon} label={item.title} className="aspect-[16/8]" />
         <div className="flex flex-col gap-4 p-5 @3xl:flex-row @3xl:items-end @3xl:justify-between @3xl:p-6">
           <div>
-            <p className="text-xs text-preview-fg-muted">
+            <p className="text-xs text-kv-text-muted">
               {item.client} · {primaryCategory(item)} · {item.year}
             </p>
             <h3 className="mt-1 font-display text-2xl font-semibold">{item.title}</h3>
-            <p className="mt-2 max-w-md text-sm text-preview-fg-muted">{item.text}</p>
+            <p className="mt-2 max-w-md text-sm text-kv-text-muted">{item.text}</p>
           </div>
-          <MiniButton variant="dark" onClick={onDetail} className="shrink-0">
+          <MiniButton onClick={onDetail} className="shrink-0">
             Proje detayı <ArrowRight />
           </MiniButton>
         </div>
@@ -76,7 +76,7 @@ function Lightbox({
         type="button"
         aria-label="Kapat"
         onClick={onClose}
-        className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white hover:text-preview-dark"
+        className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white hover:text-kv-navy"
       >
         <X className="size-5" />
       </button>
@@ -126,18 +126,18 @@ function ProjectCard({ project, onOpen }: { project: SampleProject; onOpen: () =
           icon={project.icon}
           className="aspect-[4/3] transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute top-3 right-3 grid size-9 scale-75 place-items-center rounded-full bg-white text-preview-dark opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+        <span className="absolute top-3 right-3 grid size-9 scale-75 place-items-center rounded-full bg-white text-kv-navy opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
           <Maximize2 className="size-4" />
         </span>
-        <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-preview-fg backdrop-blur">
+        <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-kv-text backdrop-blur">
           {primaryCategory(project)}
         </span>
       </div>
       <span className="flex items-baseline justify-between gap-3 px-1 pt-3">
         <span className="font-display text-base leading-snug font-semibold">{project.title}</span>
-        <span className="text-xs text-preview-fg-muted">{project.year}</span>
+        <span className="text-xs text-kv-text-muted">{project.year}</span>
       </span>
-      <span className="block px-1 text-sm text-preview-fg-muted">{project.client}</span>
+      <span className="block px-1 text-sm text-kv-text-muted">{project.client}</span>
     </button>
   )
 }

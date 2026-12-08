@@ -40,8 +40,8 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
               className={cn(
                 'grid size-10 place-items-center rounded-full border transition-colors',
                 liked
-                  ? 'border-red-200 bg-red-50 text-red-500'
-                  : 'border-preview-border hover:border-preview-fg',
+                  ? 'border-kv-red/30 bg-kv-red-soft text-kv-red'
+                  : 'border-kv-border hover:border-kv-blue-dark',
               )}
             >
               <Heart
@@ -53,22 +53,22 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
                 key={label}
                 type="button"
                 aria-label={label}
-                className="grid size-10 place-items-center rounded-full border border-preview-border transition-colors hover:border-preview-fg hover:bg-preview-muted"
+                className="grid size-10 place-items-center rounded-full border border-kv-border transition-colors hover:border-kv-blue-dark hover:bg-kv-bg-alt"
               >
                 <Icon className="size-4" />
               </button>
             ))}
           </div>
-          <article className="text-[15px] leading-relaxed text-preview-fg/85">
-            <h2 className="font-display text-2xl font-semibold text-preview-fg">Konu</h2>
+          <article className="text-[15px] leading-relaxed text-kv-text/85">
+            <h2 className="font-display text-2xl font-semibold text-kv-text">Konu</h2>
             <p className="mt-3">
               Bu bölümde sayfanın ana konusu anlatılır. Gerçek içerik hazır olduğunda metin,
               görseller ve alıntılar bu şablona yerleştirilecek.
             </p>
-            <blockquote className="my-8 border-l-4 border-preview-accent pl-5 font-display text-xl text-preview-fg">
+            <blockquote className="my-8 border-l-4 border-kv-red pl-5 font-display text-xl text-kv-text">
               “Doğru rehberle her yol daha net görünür.”
             </blockquote>
-            <h2 className="font-display text-2xl font-semibold text-preview-fg">Yaklaşımımız</h2>
+            <h2 className="font-display text-2xl font-semibold text-kv-text">Yaklaşımımız</h2>
             <p className="mt-3">
               Okunaklı tipografi, rahat satır uzunluğu ve net başlıklar sayesinde uzun metinler de
               kolayca okunur. Görsel, tablo ve video da eklenebilir.
@@ -80,7 +80,7 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
             </ul>
           </article>
         </div>
-        <div className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-preview-border pt-6">
+        <div className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-kv-border pt-6">
           {parent ? (
             <MiniButton variant="outline" onClick={() => navigate(parent.id)}>
               <ArrowLeft /> {parent.title} sayfasına dön
@@ -88,7 +88,7 @@ export function GenericPreview({ page, parent, navigate }: PreviewProps) {
           ) : (
             <span />
           )}
-          <MiniButton variant="dark" onClick={() => navigate('contact')}>
+          <MiniButton onClick={() => navigate('contact')}>
             Teklif Al <ArrowRight />
           </MiniButton>
         </div>

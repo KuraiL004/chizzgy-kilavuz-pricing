@@ -179,26 +179,11 @@ function Overview() {
   )
 }
 
-/** Structure of a section with sub-categories (e.g. Portfolyo). */
-function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
-  const categories = listed(page)
-  const templates = (page.children ?? []).filter((c) => c.template)
+/** One labelled row of categories, each with its sub-pages underneath. */
+function CategoryGroup({ label, categories }: { label: string; categories: SitemapPage[] }) {
   return (
-    <div id={`sitemap-${page.id}`} className="scroll-mt-24">
-      <Reveal className="mb-8 max-w-3xl">
-        <Pill color="blue">03.{index + 1}</Pill>
-        <h3 className="mt-3 font-display text-3xl font-black tracking-[-0.01em] uppercase md:text-4xl">
-          {page.title} <span className="text-char-blue">Yapısı</span>
-        </h3>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          {page.description} Projeler tek bir şablonla girilir ve etiketlerine göre ilgili
-          kategorilerde otomatik görünür.
-        </p>
-      </Reveal>
-      <Reveal className="flex justify-center">
-        <NodeCard page={page} className="max-w-xs" />
-      </Reveal>
-      <Divider label={`${categories.length} kategori`} />
+    <>
+      <Divider label={label} />
       <div className="mt-6 gap-4 sm:columns-2 lg:columns-4">
         {categories.map((cat, i) => (
           <Reveal key={cat.id} delay={(i % 4) * 0.05} y={12} className="mb-6 break-inside-avoid">
@@ -215,6 +200,45 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
           </Reveal>
         ))}
       </div>
+    </>
+  )
+}
+
+/** Structure of a section with sub-categories (e.g. Portfolyo), split into products and sectors. */
+function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
+  const categories = listed(page)
+  const products = categories.filter((c) => c.group === 'products')
+  const sectors = categories.filter((c) => c.group === 'sectors')
+  const ungrouped = categories.filter((c) => !c.group)
+  const grouped = products.length > 0 || sectors.length > 0
+  const templates = (page.children ?? []).filter((c) => c.template)
+  return (
+    <div id={`sitemap-${page.id}`} className="scroll-mt-24">
+      <Reveal className="mb-8 max-w-3xl">
+        <Pill color="blue">03.{index + 1}</Pill>
+        <h3 className="mt-3 font-display text-3xl font-black tracking-[-0.01em] uppercase md:text-4xl">
+          {page.title} <span className="text-char-blue">Yapısı</span>
+        </h3>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          {grouped
+            ? 'Ziyaretçi portfolyoya ya ürün grubundan ya da kendi sektöründen girer. Projeler tek şablonla girilir ve etiketlerine göre hem ürün hem sektör sayfalarında otomatik görünür.'
+            : `${page.description} Projeler tek bir şablonla girilir ve etiketlerine göre ilgili kategorilerde otomatik görünür.`}
+        </p>
+      </Reveal>
+      <Reveal className="flex justify-center">
+        <NodeCard page={page} className="max-w-xs" />
+      </Reveal>
+      {grouped ? (
+        <>
+          <CategoryGroup label={`Ürünler · ${products.length} grup`} categories={products} />
+          <CategoryGroup label={`Sektörler · ${sectors.length} alan`} categories={sectors} />
+          {ungrouped.length > 0 && (
+            <CategoryGroup label={`${ungrouped.length} kategori`} categories={ungrouped} />
+          )}
+        </>
+      ) : (
+        <CategoryGroup label={`${categories.length} kategori`} categories={categories} />
+      )}
       {templates.map((t) => (
         <Reveal key={t.id} className="mt-4 flex flex-col items-center">
           <span aria-hidden className="h-8 w-0.5 bg-border-strong" />

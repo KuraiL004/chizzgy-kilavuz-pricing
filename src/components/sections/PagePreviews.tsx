@@ -1,4 +1,5 @@
-import { ArrowUpRight, MousePointerClick } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MonitorSmartphone, MousePointerClick } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { PageIcon } from '@/components/common/PageIcon'
@@ -28,7 +29,21 @@ export function PagePreviews() {
           accent="pink"
           title={['Sayfa', 'önizlemeleri.']}
           description="Her sayfa şablonunun nasıl görünebileceğini gösteren etkileşimli örnekler. Pencereyi açın, menüde gezinin; butonları, slaytı, filtreleri ve formları deneyin — sanki site yayındaymış gibi."
+          className="mb-7 md:mb-8"
         />
+        {/* One big way in: the whole mock site from its home page, full screen. */}
+        <Reveal className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-3 md:mb-12 print:hidden">
+          <Button
+            size="lg"
+            className="h-12 rounded-full bg-char-pink px-7 text-base text-primary-foreground shadow-[0_10px_40px_-10px_var(--char-pink)] hover:bg-char-pink/85 focus-visible:ring-char-pink/50"
+            onClick={() => openPreview(project.sitemap.pages[0]?.id ?? '')}
+          >
+            <MonitorSmartphone /> Siteyi gezin <ArrowRight />
+          </Button>
+          <span className="text-sm text-muted-foreground">
+            Tam ekran açılır; üst menüden tüm sayfalara geçebilirsiniz.
+          </span>
+        </Reveal>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {previewPages.map((page, i) => {
             return (

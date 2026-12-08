@@ -115,6 +115,12 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
               e.preventDefault()
               setZoomed(null)
             }
+            // An open menu inside the mini-site closes first (its header handles Esc).
+            if (
+              document.querySelector('[data-kv-preview] [data-nav-trigger][aria-expanded="true"]')
+            ) {
+              e.preventDefault()
+            }
           }}
           className="flex h-dvh max-h-dvh w-full max-w-none flex-col gap-0 overflow-hidden rounded-none bg-background p-0 ring-border-strong sm:h-[min(920px,calc(100dvh-2rem))] sm:max-w-[min(1320px,calc(100vw-2rem))] sm:rounded-2xl"
         >

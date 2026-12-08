@@ -88,8 +88,8 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
                   aria-pressed={shot === i}
                   onClick={() => setShot(i)}
                   className={cn(
-                    'overflow-hidden rounded-xl ring-2 ring-offset-2 ring-offset-preview-bg transition',
-                    shot === i ? 'ring-preview-fg' : 'ring-transparent hover:ring-preview-border',
+                    'overflow-hidden rounded-xl ring-2 ring-offset-2 ring-offset-kv-bg transition',
+                    shot === i ? 'ring-kv-red' : 'ring-transparent hover:ring-kv-border',
                   )}
                 >
                   <Art index={project.art + i} className="aspect-[4/3]" />
@@ -100,7 +100,7 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
             <div className="mt-10 flex flex-col gap-8">
               {story.map((s, i) => (
                 <div key={s.title} className="grid gap-2 @3xl:grid-cols-[10rem_1fr]">
-                  <p className="font-display text-sm font-semibold text-preview-fg-muted">
+                  <p className="font-display text-sm font-semibold text-kv-text-muted">
                     0{i + 1} · {s.title}
                   </p>
                   <p className="text-[15px] leading-relaxed">{s.text}</p>
@@ -110,22 +110,22 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
           </div>
 
           <aside className="flex h-fit flex-col gap-4 @4xl:sticky @4xl:top-20">
-            <div className="rounded-3xl bg-preview-muted p-6">
+            <div className="rounded-3xl bg-kv-bg-alt p-6">
               <MiniEyebrow>Proje bilgileri</MiniEyebrow>
-              <dl className="divide-y divide-preview-border text-sm">
+              <dl className="divide-y divide-kv-border text-sm">
                 {info.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-preview-fg-muted">{k}</dt>
+                    <dt className="text-kv-text-muted">{k}</dt>
                     <dd className="text-right font-medium">{v}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <div className="rounded-3xl border border-preview-border p-6">
-              <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-preview-fg-muted uppercase">
+            <div className="rounded-3xl border border-kv-border p-6">
+              <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-kv-red-dark uppercase">
                 <Tag className="size-3.5" /> Etiketler
               </p>
-              <p className="mt-1 text-xs text-preview-fg-muted">
+              <p className="mt-1 text-xs text-kv-text-muted">
                 Proje bu kategorilerde otomatik görünür.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -134,14 +134,14 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
                     key={t.id}
                     type="button"
                     onClick={() => navigate(t.id)}
-                    className="rounded-full border border-preview-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-preview-fg hover:bg-preview-fg hover:text-white"
+                    className="rounded-full border border-kv-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-kv-blue-dark hover:bg-kv-blue-dark hover:text-white"
                   >
                     {t.title}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl bg-preview-dark p-6 text-white">
+            <div className="rounded-3xl bg-kv-navy p-6 text-white">
               <p className="font-display text-lg font-semibold">
                 Benzer bir proje mi planlıyorsunuz?
               </p>
@@ -159,7 +159,7 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
         </div>
       </MiniSection>
 
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <MiniEyebrow>İlgili projeler</MiniEyebrow>

@@ -14,7 +14,8 @@ export function PreviewThumbnail({ pageId, className }: { pageId: string; classN
   return (
     <div
       ref={ref}
-      className={cn('relative aspect-[16/10] overflow-hidden bg-preview-bg', className)}
+      data-kv-preview
+      className={cn('relative aspect-[16/10] overflow-hidden bg-kv-bg', className)}
       aria-hidden
     >
       {width > 0 && (

@@ -52,15 +52,19 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-preview-bg: var(--preview-bg);
-  --color-preview-surface: var(--preview-surface);
-  --color-preview-muted: var(--preview-muted);
-  --color-preview-fg: var(--preview-fg);
-  --color-preview-fg-muted: var(--preview-fg-muted);
-  --color-preview-border: var(--preview-border);
-  --color-preview-accent: var(--preview-accent);
-  --color-preview-accent-fg: var(--preview-accent-fg);
-  --color-preview-dark: var(--preview-dark);
+  /* Kılavuz preview palette; values live under [data-kv-preview] in tokens.css. */
+  --color-kv-red: var(--kv-red);
+  --color-kv-red-dark: var(--kv-red-dark);
+  --color-kv-red-soft: var(--kv-red-soft);
+  --color-kv-blue: var(--kv-blue);
+  --color-kv-blue-dark: var(--kv-blue-dark);
+  --color-kv-blue-soft: var(--kv-blue-soft);
+  --color-kv-navy: var(--kv-navy);
+  --color-kv-text: var(--kv-text);
+  --color-kv-text-muted: var(--kv-text-muted);
+  --color-kv-border: var(--kv-border);
+  --color-kv-bg: var(--kv-bg);
+  --color-kv-bg-alt: var(--kv-bg-alt);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);

@@ -63,7 +63,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-xs font-semibold text-preview-fg">
+      <label htmlFor={htmlFor} className="text-xs font-semibold text-kv-text">
         {label}
       </label>
       {children}
@@ -73,7 +73,7 @@ function Field({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="text-xs text-red-600"
+            className="text-xs text-kv-red-dark"
             role="alert"
           >
             {error}
@@ -86,8 +86,8 @@ function Field({
 
 const inputClass = (invalid?: boolean) =>
   cn(
-    'w-full rounded-xl border bg-preview-surface px-3.5 py-2.5 text-sm text-preview-fg transition-colors outline-none placeholder:text-preview-fg-muted/60 focus:border-preview-fg focus:ring-2 focus:ring-preview-accent/60',
-    invalid ? 'border-red-400' : 'border-preview-border',
+    'w-full rounded-xl border bg-kv-bg px-3.5 py-2.5 text-sm text-kv-text transition-colors outline-none placeholder:text-kv-text-muted/80 focus:border-kv-red focus:ring-2 focus:ring-kv-red/60',
+    invalid ? 'border-kv-red' : 'border-kv-border',
   )
 
 function CopyRow({
@@ -118,18 +118,18 @@ function CopyRow({
     <button
       type="button"
       onClick={copy}
-      className="group flex w-full items-center gap-3 rounded-2xl border border-preview-border bg-preview-surface p-4 text-left transition-colors hover:border-preview-fg/30"
+      className="group flex w-full items-center gap-3 rounded-2xl border border-kv-border bg-kv-bg p-4 text-left transition-colors hover:border-kv-blue-dark/30"
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-preview-muted">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-kv-red-soft text-kv-red">
         <Icon className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-preview-fg-muted">{label}</span>
+        <span className="block text-xs text-kv-text-muted">{label}</span>
         <span className="block truncate text-sm font-medium">{value}</span>
       </span>
-      <span className="text-xs text-preview-fg-muted">
+      <span className="text-xs text-kv-text-muted">
         {copied ? (
-          <span className="flex items-center gap-1 text-green-700">
+          <span className="flex items-center gap-1 text-kv-blue-dark">
             <Check className="size-3.5" /> Kopyalandı
           </span>
         ) : (
@@ -173,7 +173,7 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
 
       <MiniSection>
         <div className="grid gap-8 @4xl:grid-cols-[1.4fr_1fr]">
-          <div className="relative rounded-3xl border border-preview-border bg-preview-surface p-5 @3xl:p-8">
+          <div className="relative rounded-3xl border border-kv-border bg-kv-bg p-5 @3xl:p-8">
             <AnimatePresence mode="wait" initial={false}>
               {status === 'sent' ? (
                 <motion.div
@@ -188,12 +188,12 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.1 }}
-                    className="grid size-16 place-items-center rounded-full bg-preview-accent"
+                    className="grid size-16 place-items-center rounded-full bg-kv-red"
                   >
-                    <CheckCircle2 className="size-8 text-preview-accent-fg" />
+                    <CheckCircle2 className="size-8 text-white" />
                   </motion.span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">Talebiniz alındı!</h3>
-                  <p className="mt-2 max-w-sm text-sm text-preview-fg-muted">
+                  <p className="mt-2 max-w-sm text-sm text-kv-text-muted">
                     Teşekkürler {values.name.split(' ')[0]}. {values.topic} talebiniz için
                     teklifimizi kısa süre içinde {values.email} adresine göndereceğiz.
                   </p>
@@ -232,8 +232,8 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                           className={cn(
                             'rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
                             values.topic === t
-                              ? 'border-preview-fg bg-preview-fg text-white'
-                              : 'border-preview-border hover:border-preview-fg',
+                              ? 'border-kv-red bg-kv-red text-white'
+                              : 'border-kv-border hover:border-kv-blue-dark',
                           )}
                         >
                           {t}
@@ -300,12 +300,12 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                     <button
                       type="button"
                       onClick={() => setFile(file ? null : 'logo-ve-olculer.pdf')}
-                      className="flex items-center gap-2 text-xs text-preview-fg-muted hover:text-preview-fg"
+                      className="flex items-center gap-2 text-xs text-kv-text-muted hover:text-kv-text"
                     >
                       <Paperclip className="size-4" />
                       {file ? `${file} · kaldır` : 'Logo / tasarım dosyası ekle'}
                     </button>
-                    <MiniButton type="submit" variant="dark" disabled={status === 'sending'}>
+                    <MiniButton type="submit" disabled={status === 'sending'}>
                       {status === 'sending' ? (
                         <>
                           <Loader2 className="animate-spin" /> Gönderiliyor…
@@ -326,35 +326,35 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
             <a
               href="#"
               onClick={(e) => e.preventDefault()}
-              className="flex items-center gap-3 rounded-2xl bg-[#25d366] p-4 text-white transition-transform hover:-translate-y-0.5"
+              className="flex items-center gap-3 rounded-2xl border border-kv-border bg-kv-bg p-4 transition-transform hover:-translate-y-0.5"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/20">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#25d366] text-white">
                 <MessageCircle className="size-5" />
               </span>
               <span>
-                <span className="block text-xs text-white/80">WhatsApp hattı</span>
+                <span className="block text-xs text-kv-text-muted">WhatsApp hattı</span>
                 <span className="block text-sm font-semibold">{WHATSAPP_NUMBER}</span>
               </span>
             </a>
             <CopyRow icon={Mail} label="E-posta" value={`info@${domain}`} />
             <CopyRow icon={Phone} label="Telefon" value="+994 12 000 00 00" />
-            <div className="flex items-center gap-3 rounded-2xl border border-preview-border bg-preview-surface p-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-preview-muted">
+            <div className="flex items-center gap-3 rounded-2xl border border-kv-border bg-kv-bg p-4">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-kv-red-soft text-kv-red">
                 <Clock className="size-4" />
               </span>
               <span>
-                <span className="block text-xs text-preview-fg-muted">Çalışma saatleri</span>
+                <span className="block text-xs text-kv-text-muted">Çalışma saatleri</span>
                 <span className="block text-sm font-medium">Pzt – Cmt, 08:30 – 18:30</span>
               </span>
             </div>
             {/* Map placeholder */}
-            <div className="relative min-h-48 flex-1 overflow-hidden rounded-2xl border border-preview-border bg-[#e9ecdf]">
+            <div className="relative min-h-48 flex-1 overflow-hidden rounded-2xl border border-kv-border bg-kv-bg-alt">
               <div
                 aria-hidden
                 className="absolute inset-0 opacity-60"
                 style={{
                   backgroundImage:
-                    'linear-gradient(#d3d8c4 1px, transparent 1px), linear-gradient(90deg, #d3d8c4 1px, transparent 1px)',
+                    'linear-gradient(color-mix(in srgb, var(--kv-blue) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--kv-blue) 22%, transparent) 1px, transparent 1px)',
                   backgroundSize: '28px 28px',
                 }}
               />
@@ -367,14 +367,14 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                 className="absolute top-0 left-2/3 h-full w-3 rotate-6 bg-white/80"
               />
               <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
-                <span className="rounded-full bg-preview-dark px-3 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg">
+                <span className="rounded-full bg-kv-red px-3 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg">
                   {brand} Fabrika & Showroom
                 </span>
                 <motion.span
                   animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity }}
                 >
-                  <MapPin className="size-8 fill-preview-accent text-preview-dark" />
+                  <MapPin className="size-8 fill-kv-red text-kv-navy" />
                 </motion.span>
               </div>
               <p className="absolute bottom-3 left-3 rounded-lg bg-white/90 px-2.5 py-1.5 text-xs backdrop-blur">

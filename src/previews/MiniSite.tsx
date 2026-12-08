@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import type { SitemapPage } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { WHATSAPP_NUMBER } from './kit/content'
+import { PortfolioMegaPanel, PortfolioMobileMenu } from './PortfolioMegaMenu'
 import { MiniButton } from './kit/ui'
 
 interface MiniSiteProps {
@@ -78,10 +79,24 @@ export function MiniSite({
     navigate(id)
   }
 
+  // Esc and a click outside the header close an open dropdown / mega menu.
+  const headerRef = useRef<HTMLElement>(null)
+  const megaId = useId()
+  // A tap fires mouseenter right before click; don't let that click close what hover just opened.
+  const hoverOpenedAt = useRef(0)
+  useEffect(() => {
+    if (!dropdown) return
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setDropdown(null)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [dropdown])
+
   return (
-    <div className="flex min-h-full flex-col bg-preview-bg font-sans text-preview-fg">
+    <div data-kv-preview className="flex min-h-full flex-col bg-kv-bg font-sans text-kv-text">
       {/* Top bar */}
-      <div className="hidden bg-preview-dark px-5 text-xs text-white/70 @3xl:block @3xl:px-12">
+      <div className="hidden bg-kv-blue-dark px-5 text-xs text-white @3xl:block @3xl:px-12">
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between">
           <span>Görsel çözümler · Dijital baskı hizmetleri</span>
           <span className="flex items-center gap-5">
@@ -95,9 +110,20 @@ export function MiniSite({
         </div>
       </div>
 
+      {/* z-50: the open mega menu must cover the floating WhatsApp button (z-40). */}
       <header
-        className="sticky top-0 z-30 border-b border-preview-border bg-preview-bg/95 backdrop-blur"
+        ref={headerRef}
+        className="sticky top-0 z-50 border-b border-kv-border bg-kv-bg/95 backdrop-blur"
         onMouseLeave={() => setDropdown(null)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !dropdown) return
+          e.stopPropagation()
+          const trigger = headerRef.current?.querySelector<HTMLElement>(
+            `[data-nav-trigger="${dropdown}"]`,
+          )
+          setDropdown(null)
+          trigger?.focus()
+        }}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 @3xl:px-12 @6xl:px-0">
           <button
@@ -118,25 +144,34 @@ export function MiniSite({
                   <li
                     key={p.id}
                     className={cn(!mega && 'relative')}
-                    onMouseEnter={() => setDropdown(kids.length ? p.id : null)}
+                    onMouseEnter={() => {
+                      if (dropdown !== p.id) hoverOpenedAt.current = Date.now()
+                      setDropdown(kids.length ? p.id : null)
+                    }}
                   >
                     <button
                       type="button"
-                      onClick={() => go(p.id)}
-                      onFocus={() => setDropdown(kids.length ? p.id : null)}
+                      data-nav-trigger={p.id}
+                      // The mega menu opens and closes on click; its "Tüm portfolyo" link goes to the page.
+                      onClick={() => {
+                        if (!mega) return go(p.id)
+                        if (dropdown === p.id && Date.now() - hoverOpenedAt.current < 400) return
+                        setDropdown(dropdown === p.id ? null : p.id)
+                      }}
+                      // Keyboard opens the mega menu with Enter/Space; plain dropdowns open on focus.
+                      onFocus={() => !mega && setDropdown(kids.length ? p.id : null)}
                       aria-current={isActive ? 'page' : undefined}
                       aria-expanded={kids.length ? dropdown === p.id : undefined}
+                      aria-controls={mega ? megaId : undefined}
                       className={cn(
                         'relative flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors',
-                        isActive
-                          ? 'text-preview-fg'
-                          : 'text-preview-fg-muted hover:text-preview-fg',
+                        isActive ? 'text-kv-red-dark' : 'text-kv-text-muted hover:text-kv-text',
                       )}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="mini-nav-pill"
-                          className="absolute inset-0 -z-10 rounded-full bg-preview-muted"
+                          className="absolute inset-0 -z-10 rounded-full bg-kv-red-soft"
                           transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                         />
                       )}
@@ -164,53 +199,15 @@ export function MiniSite({
                           )}
                         >
                           {mega ? (
-                            <div className="mx-auto grid max-w-6xl grid-cols-4 gap-x-6 gap-y-5 rounded-2xl border border-preview-border bg-preview-surface p-6 shadow-2xl shadow-preview-fg/10">
-                              {kids.map((k) => (
-                                <div key={k.id}>
-                                  <button
-                                    type="button"
-                                    onClick={() => go(k.id)}
-                                    className="text-left font-display text-sm font-semibold hover:underline hover:underline-offset-4"
-                                  >
-                                    {k.title}
-                                  </button>
-                                  {k.children?.length ? (
-                                    <ul className="mt-2 flex flex-col gap-1">
-                                      {k.children.slice(0, 6).map((g) => (
-                                        <li key={g.id}>
-                                          <button
-                                            type="button"
-                                            onClick={() => go(g.id)}
-                                            className="text-left text-xs text-preview-fg-muted hover:text-preview-fg"
-                                          >
-                                            {g.title}
-                                          </button>
-                                        </li>
-                                      ))}
-                                      {k.children.length > 6 && (
-                                        <li>
-                                          <button
-                                            type="button"
-                                            onClick={() => go(k.id)}
-                                            className="text-xs font-medium hover:underline"
-                                          >
-                                            +{k.children.length - 6} daha
-                                          </button>
-                                        </li>
-                                      )}
-                                    </ul>
-                                  ) : null}
-                                </div>
-                              ))}
-                            </div>
+                            <PortfolioMegaPanel portfolio={p} go={go} id={megaId} />
                           ) : (
-                            <ul className="rounded-2xl border border-preview-border bg-preview-surface p-2 shadow-2xl shadow-preview-fg/10">
+                            <ul className="rounded-2xl border border-kv-border bg-kv-bg p-2 shadow-2xl shadow-kv-navy/10">
                               {kids.map((k) => (
                                 <li key={k.id}>
                                   <button
                                     type="button"
                                     onClick={() => go(k.id)}
-                                    className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-preview-muted"
+                                    className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-kv-bg-alt"
                                   >
                                     {k.title}
                                   </button>
@@ -241,7 +238,7 @@ export function MiniSite({
               aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="grid size-9 place-items-center rounded-full hover:bg-preview-muted @4xl:hidden"
+              className="grid size-9 place-items-center rounded-full hover:bg-kv-bg-alt @4xl:hidden"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -255,13 +252,13 @@ export function MiniSite({
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-preview-border @4xl:hidden"
+              className="overflow-hidden border-t border-kv-border @4xl:hidden"
             >
               {navPages.map((p) => {
                 const kids = visibleChildren(p)
                 const isOpen = expanded === p.id
                 return (
-                  <li key={p.id} className="border-b border-preview-border/60 last:border-0">
+                  <li key={p.id} className="border-b border-kv-border/60 last:border-0">
                     <div className="flex items-center">
                       <button
                         type="button"
@@ -271,9 +268,7 @@ export function MiniSite({
                           activeTopId === p.id && 'font-semibold',
                         )}
                       >
-                        {activeTopId === p.id && (
-                          <span className="size-2 rounded-full bg-preview-accent" />
-                        )}
+                        {activeTopId === p.id && <span className="size-2 rounded-full bg-kv-red" />}
                         {p.title}
                       </button>
                       {kids.length > 0 && (
@@ -290,14 +285,17 @@ export function MiniSite({
                         </button>
                       )}
                     </div>
-                    {isOpen && (
-                      <ul className="bg-preview-muted/60 pb-2">
+                    {isOpen && kids.some((k) => k.children?.length) && (
+                      <PortfolioMobileMenu portfolio={p} go={go} />
+                    )}
+                    {isOpen && !kids.some((k) => k.children?.length) && (
+                      <ul className="bg-kv-bg-alt pb-2">
                         {kids.map((k) => (
                           <li key={k.id}>
                             <button
                               type="button"
                               onClick={() => go(k.id)}
-                              className="w-full px-8 py-2 text-left text-sm text-preview-fg-muted hover:text-preview-fg"
+                              className="w-full px-8 py-2 text-left text-sm text-kv-text-muted hover:text-kv-text"
                             >
                               {k.title}
                             </button>
@@ -322,7 +320,7 @@ export function MiniSite({
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-preview-dark px-5 py-12 text-white @3xl:px-12">
+      <footer className="bg-kv-navy px-5 py-12 text-white @3xl:px-12">
         <div className="mx-auto grid max-w-6xl gap-10 @3xl:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-display text-2xl font-semibold">{brand}</p>
@@ -330,7 +328,7 @@ export function MiniSite({
               Bayrak, dijital baskı ve taraftar ürünlerinde tasarımdan montaja tek adres.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm text-white/80">
-              <Phone className="size-4 text-preview-accent" /> {WHATSAPP_NUMBER}
+              <Phone className="size-4 text-kv-red" /> {WHATSAPP_NUMBER}
             </p>
           </div>
           {navPages
@@ -341,7 +339,7 @@ export function MiniSite({
                 <button
                   type="button"
                   onClick={() => go(p.id)}
-                  className="text-xs font-semibold tracking-[0.18em] text-white/40 uppercase hover:text-white"
+                  className="text-xs font-semibold tracking-[0.18em] text-white/60 uppercase hover:text-white"
                 >
                   {p.title}
                 </button>
@@ -353,7 +351,7 @@ export function MiniSite({
                         <button
                           type="button"
                           onClick={() => go(k.id)}
-                          className="text-left hover:text-preview-accent"
+                          className="text-left hover:text-kv-blue"
                         >
                           {k.title}
                         </button>
@@ -363,7 +361,7 @@ export function MiniSite({
               </div>
             ))}
         </div>
-        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40">
+        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60">
           <p>© 2027 {brand}. Tüm hakları saklıdır.</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {navPages

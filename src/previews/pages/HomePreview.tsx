@@ -29,13 +29,13 @@ const slides = [
   {
     title: 'Stadyumdan fuara büyük format baskı',
     text: 'Branda, kumaş baskı, tabela ve giydirme uygulamalarında hızlı ve kaliteli üretim.',
-    art: 2,
+    art: 5,
     icon: Printer,
   },
   {
     title: 'Taraftarın renkleri, bizim işimiz',
     text: 'Kulüpler için atkı, tekstil ve taraftar ürünlerinde sezon başına yetişen üretim.',
-    art: 3,
+    art: 6,
     icon: Trophy,
   },
 ]
@@ -87,7 +87,7 @@ function HeroSlider({
 
   return (
     <div
-      className="relative h-[440px] overflow-hidden bg-preview-dark @3xl:h-[520px]"
+      className="relative h-[440px] overflow-hidden bg-kv-navy @3xl:h-[520px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -116,12 +116,13 @@ function HeroSlider({
           aria-label={`${index + 1} / ${slides.length}`}
         >
           <Art index={slide.art} icon={slide.icon} className="absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-preview-dark/90 via-preview-dark/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-kv-navy/90 via-kv-navy/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 px-5 pb-16 @3xl:px-12 @3xl:pb-20">
             <div className="mx-auto max-w-6xl">
               <h1 className="max-w-xl font-display text-3xl leading-[1.05] font-semibold text-white @3xl:text-6xl">
                 {slide.title}
               </h1>
+              <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-kv-red" />
               <p className="mt-4 max-w-md text-sm text-white/75 @3xl:text-base">{slide.text}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <MiniButton onClick={onQuote}>
@@ -145,7 +146,7 @@ function HeroSlider({
           type="button"
           aria-label="Önceki slayt"
           onClick={() => go(-1)}
-          className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white hover:text-preview-dark"
+          className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white hover:text-kv-navy"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -153,7 +154,7 @@ function HeroSlider({
           type="button"
           aria-label="Sonraki slayt"
           onClick={() => go(1)}
-          className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white hover:text-preview-dark"
+          className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white hover:text-kv-navy"
         >
           <ChevronRight className="size-4" />
         </button>
@@ -168,7 +169,7 @@ function HeroSlider({
             onClick={() => setState([i, i > index ? 1 : -1])}
             className={cn(
               'h-1.5 rounded-full transition-all duration-300',
-              i === index ? 'w-8 bg-preview-accent' : 'w-3 bg-white/40 hover:bg-white/70',
+              i === index ? 'w-8 bg-kv-red' : 'w-3 bg-white/40 hover:bg-white/70',
             )}
           />
         ))}
@@ -193,12 +194,12 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
       />
 
       {/* References strip */}
-      <div className="border-b border-preview-border px-5 py-6 @3xl:px-12">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm font-semibold tracking-wide text-preview-fg-muted/70">
+      <div className="border-b border-kv-border px-5 py-6 @3xl:px-12">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm font-semibold tracking-wide text-kv-text-muted/70">
           <button
             type="button"
             onClick={() => navigate('references')}
-            className="text-[11px] font-medium tracking-[0.18em] uppercase hover:text-preview-fg"
+            className="text-[11px] font-medium tracking-[0.18em] text-kv-red-dark uppercase hover:text-kv-red"
           >
             Referanslarımız →
           </button>
@@ -230,16 +231,14 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
                 type="button"
                 onClick={() => navigate(c.id)}
                 className={cn(
-                  'group flex min-h-32 flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-preview-fg/5',
-                  c.featured
-                    ? 'border-preview-dark bg-preview-dark text-white'
-                    : 'border-preview-border bg-preview-surface',
+                  'group flex min-h-32 flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-kv-navy/5',
+                  c.featured ? 'border-kv-red bg-kv-bg' : 'border-kv-border bg-kv-bg',
                 )}
               >
                 <span
                   className={cn(
-                    'grid size-10 place-items-center rounded-xl transition-colors group-hover:bg-preview-accent group-hover:text-preview-accent-fg',
-                    c.featured ? 'bg-white/10' : 'bg-preview-muted',
+                    'grid size-10 place-items-center rounded-xl transition-colors group-hover:bg-kv-red group-hover:text-white',
+                    c.featured ? 'bg-kv-red text-white' : 'bg-kv-red-soft text-kv-red',
                   )}
                 >
                   <Icon className="size-5" />
@@ -257,12 +256,12 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
       </MiniSection>
 
       {/* Stats */}
-      <div className="bg-preview-dark px-5 py-12 text-white @3xl:px-12">
+      <div className="bg-kv-navy px-5 py-12 text-white @3xl:px-12">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 @3xl:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-3xl font-semibold text-preview-accent @3xl:text-5xl">
+              <dd className="font-display text-3xl font-semibold text-kv-blue @3xl:text-5xl">
                 {s.value}
               </dd>
               <dd className="mt-1 text-sm text-white/60">{s.label}</dd>
@@ -286,17 +285,17 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
       </MiniSection>
 
       {/* Process */}
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <MiniEyebrow>Nasıl çalışıyoruz</MiniEyebrow>
         <MiniHeading>Tekliften teslimata 4 adım</MiniHeading>
         <ol className="mt-8 grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="rounded-2xl bg-preview-surface p-5">
-              <span className="font-display text-sm font-semibold text-preview-fg-muted">
+            <li key={s.title} className="rounded-2xl bg-kv-bg p-5">
+              <span className="font-display text-sm font-semibold text-kv-text-muted">
                 0{i + 1}
               </span>
               <h3 className="mt-3 font-display text-lg font-semibold">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-preview-fg-muted">{s.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-kv-text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -318,8 +317,8 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
                   className={cn(
                     'rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
                     t === i
-                      ? 'border-preview-fg bg-preview-fg text-white'
-                      : 'border-preview-border hover:border-preview-fg',
+                      ? 'border-kv-red bg-kv-red text-white'
+                      : 'border-kv-border hover:border-kv-blue-dark',
                   )}
                 >
                   0{i + 1}
@@ -327,8 +326,8 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
               ))}
             </div>
           </div>
-          <div className="relative min-h-52 rounded-3xl bg-preview-muted p-6 @3xl:p-8">
-            <Quote className="size-8 text-preview-fg/15" />
+          <div className="relative min-h-52 rounded-3xl bg-kv-bg-alt p-6 @3xl:p-8">
+            <Quote className="size-8 text-kv-navy/15" />
             <AnimatePresence mode="wait">
               <motion.figure
                 key={t}
@@ -342,7 +341,7 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
                 </blockquote>
                 <figcaption className="mt-5 text-sm">
                   <span className="font-semibold">{TESTIMONIALS[t].name}</span>
-                  <span className="text-preview-fg-muted"> · {TESTIMONIALS[t].role}</span>
+                  <span className="text-kv-text-muted"> · {TESTIMONIALS[t].role}</span>
                 </figcaption>
               </motion.figure>
             </AnimatePresence>
@@ -352,19 +351,17 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
 
       {/* CTA */}
       <MiniSection className="pt-0">
-        <div className="relative overflow-hidden rounded-3xl bg-preview-accent px-6 py-10 @3xl:px-12 @3xl:py-14">
+        <div className="relative overflow-hidden rounded-3xl bg-kv-navy px-6 py-10 @3xl:px-12 @3xl:py-14">
           <div className="relative max-w-lg">
-            <MiniHeading className="text-preview-accent-fg">
-              Projeniz için hemen teklif alın
-            </MiniHeading>
-            <p className="mt-3 text-sm text-preview-accent-fg/75">
+            <MiniHeading className="text-white">Projeniz için hemen teklif alın</MiniHeading>
+            <p className="mt-3 text-sm text-white">
               Ölçü, adet ve teslim tarihini yazın; aynı iş günü içinde size dönelim.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <MiniButton variant="dark" onClick={() => navigate('contact')}>
+              <MiniButton onClick={() => navigate('contact')}>
                 Teklif Al <ArrowRight />
               </MiniButton>
-              <MiniButton variant="outline" className="border-preview-accent-fg/20 bg-white/40">
+              <MiniButton variant="outline" className="border-white bg-white">
                 <MessageCircle /> WhatsApp’tan yazın
               </MiniButton>
             </div>

@@ -3,15 +3,14 @@ import { cn } from '@/lib/utils'
 
 /** Building blocks for the client's mini-site mockups (light theme). */
 
-type Variant = 'primary' | 'dark' | 'outline' | 'ghost'
+type Variant = 'primary' | 'outline' | 'ghost'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-preview-accent text-preview-accent-fg hover:brightness-95 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_var(--preview-accent)]',
-  dark: 'bg-preview-dark text-white hover:bg-preview-dark/85 hover:-translate-y-0.5',
+    'bg-kv-red text-white hover:bg-kv-red-dark hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_var(--kv-red)]',
   outline:
-    'border border-preview-border bg-preview-surface text-preview-fg hover:border-preview-fg hover:-translate-y-0.5',
-  ghost: 'text-preview-fg hover:bg-preview-muted',
+    'border border-kv-border bg-kv-bg text-kv-text hover:border-kv-blue-dark hover:-translate-y-0.5',
+  ghost: 'text-kv-text hover:bg-kv-bg-alt',
 }
 
 export function MiniButton({
@@ -24,7 +23,7 @@ export function MiniButton({
     <button
       type="button"
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-preview-fg/40 disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4',
+        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-kv-red/60 disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4',
         variants[variant],
         className,
       )}
@@ -55,7 +54,7 @@ export function MiniEyebrow({ children, className }: { children: ReactNode; clas
   return (
     <p
       className={cn(
-        'mb-3 text-[11px] font-semibold tracking-[0.18em] text-preview-fg-muted uppercase',
+        'mb-3 text-[11px] font-semibold tracking-[0.18em] text-kv-red-dark uppercase',
         className,
       )}
     >
@@ -68,7 +67,7 @@ export function MiniHeading({ children, className }: { children: ReactNode; clas
   return (
     <h2
       className={cn(
-        'font-display text-2xl leading-tight font-semibold text-preview-fg @3xl:text-4xl',
+        'font-display text-2xl leading-tight font-semibold text-kv-navy @3xl:text-4xl',
         className,
       )}
     >
@@ -91,11 +90,15 @@ export function MiniPageHeader({
   onCrumb: (pageId: string) => void
   dark?: boolean
 }) {
+  /** The last word of a light header is the key word, shown in red. */
+  const cut = title.lastIndexOf(' ')
+  const titleHead = cut > 0 ? title.slice(0, cut + 1) : ''
+  const titleKey = cut > 0 ? title.slice(cut + 1) : title
   return (
     <div
       className={cn(
         'px-5 pt-10 pb-12 @3xl:px-12 @3xl:pt-14 @3xl:pb-16',
-        dark ? 'bg-preview-dark text-white' : 'bg-preview-muted',
+        dark ? 'bg-kv-navy text-white' : 'bg-kv-bg-alt',
       )}
     >
       <div className="mx-auto max-w-5xl">
@@ -110,16 +113,16 @@ export function MiniPageHeader({
                     'underline-offset-4 hover:underline',
                     dark
                       ? 'text-white/60 hover:text-white'
-                      : 'text-preview-fg-muted hover:text-preview-fg',
+                      : 'text-kv-text-muted hover:text-kv-text',
                   )}
                 >
                   {c.label}
                 </button>
               ) : (
-                <span className={dark ? 'text-white' : 'text-preview-fg'}>{c.label}</span>
+                <span className={dark ? 'text-white' : 'text-kv-text'}>{c.label}</span>
               )}
               {i < crumbs.length - 1 && (
-                <span className={dark ? 'text-white/30' : 'text-preview-fg-muted/50'}>/</span>
+                <span className={dark ? 'text-white/30' : 'text-kv-text-muted/50'}>/</span>
               )}
             </span>
           ))}
@@ -127,15 +130,23 @@ export function MiniPageHeader({
         <h1
           className={cn(
             'max-w-2xl font-display text-3xl leading-[1.05] font-semibold @3xl:text-5xl',
-            dark ? 'text-white' : 'text-preview-fg',
+            dark ? 'text-white' : 'text-kv-navy',
           )}
         >
-          {title}
+          {dark ? (
+            title
+          ) : (
+            <>
+              {titleHead}
+              <span className="text-kv-red">{titleKey}</span>
+            </>
+          )}
         </h1>
+        {dark && <span aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-kv-red" />}
         <p
           className={cn(
             'mt-4 max-w-xl text-sm leading-relaxed @3xl:text-base',
-            dark ? 'text-white/70' : 'text-preview-fg-muted',
+            dark ? 'text-white/70' : 'text-kv-text-muted',
           )}
         >
           {lead}

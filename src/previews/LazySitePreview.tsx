@@ -10,7 +10,7 @@ const SitePreview = lazy(() => import('./SitePreview').then((m) => ({ default: m
 export function LazySitePreview(props: ComponentProps<typeof SitePreview>) {
   return (
     <Suspense
-      fallback={<div aria-hidden className="size-full min-h-40 animate-pulse bg-preview-muted" />}
+      fallback={<div aria-hidden className="size-full min-h-40 animate-pulse bg-kv-bg-alt" />}
     >
       <SitePreview {...props} />
     </Suspense>

@@ -68,7 +68,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
       {siblings.length > 0 && (
         <nav
           aria-label="Alt kategoriler"
-          className="sticky top-16 z-20 scrollbar-none overflow-x-auto border-b border-preview-border bg-preview-bg/95 px-5 backdrop-blur @3xl:px-12"
+          className="sticky top-16 z-20 scrollbar-none overflow-x-auto border-b border-kv-border bg-kv-bg/95 px-5 backdrop-blur @3xl:px-12"
         >
           <ul className="mx-auto flex max-w-6xl gap-1 py-2">
             {parentIsCategory && !page.children?.length && (
@@ -76,7 +76,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
                 <button
                   type="button"
                   onClick={() => navigate(parent!.id)}
-                  className="rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap text-preview-fg-muted hover:bg-preview-muted hover:text-preview-fg"
+                  className="rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap text-kv-text-muted hover:bg-kv-bg-alt hover:text-kv-text"
                 >
                   ← Tümü
                 </button>
@@ -91,8 +91,8 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors',
                     s.id === page.id
-                      ? 'bg-preview-dark text-white'
-                      : 'text-preview-fg-muted hover:bg-preview-muted hover:text-preview-fg',
+                      ? 'bg-kv-red text-white'
+                      : 'text-kv-text-muted hover:bg-kv-bg-alt hover:text-kv-text',
                   )}
                 >
                   {s.title}
@@ -122,8 +122,8 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
                   aria-pressed={shot === i}
                   onClick={() => setShot(i)}
                   className={cn(
-                    'overflow-hidden rounded-xl ring-2 ring-offset-2 ring-offset-preview-bg transition',
-                    shot === i ? 'ring-preview-fg' : 'ring-transparent hover:ring-preview-border',
+                    'overflow-hidden rounded-xl ring-2 ring-offset-2 ring-offset-kv-bg transition',
+                    shot === i ? 'ring-kv-red' : 'ring-transparent hover:ring-kv-border',
                   )}
                 >
                   <Art index={i} className="aspect-square" />
@@ -134,30 +134,30 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
           <div>
             <MiniEyebrow>Ürün bilgisi</MiniEyebrow>
             <MiniHeading>{page.title}</MiniHeading>
-            <p className="mt-4 text-sm leading-relaxed text-preview-fg-muted">
+            <p className="mt-4 text-sm leading-relaxed text-kv-text-muted">
               Bu alanda kategoriye özel, arama motorları için hazırlanmış tanıtım metni yer alır:
               ürünün kullanım alanları, ölçü seçenekleri ve neden bizi tercih etmeniz gerektiği.
             </p>
             <ul className="mt-6 grid gap-2.5 @2xl:grid-cols-2">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-preview-accent">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-kv-red">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   {f}
                 </li>
               ))}
             </ul>
-            <dl className="mt-6 divide-y divide-preview-border rounded-2xl border border-preview-border text-sm">
+            <dl className="mt-6 divide-y divide-kv-border rounded-2xl border border-kv-border text-sm">
               {specs.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 px-4 py-3">
-                  <dt className="text-preview-fg-muted">{k}</dt>
+                  <dt className="text-kv-text-muted">{k}</dt>
                   <dd className="text-right font-medium">{v}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-6 flex flex-wrap gap-3">
-              <MiniButton variant="dark" onClick={() => navigate('contact')}>
+              <MiniButton onClick={() => navigate('contact')}>
                 Bu ürün için teklif al <ArrowRight />
               </MiniButton>
               <MiniButton variant="outline">
@@ -178,7 +178,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
                 key={c.id}
                 type="button"
                 onClick={() => navigate(c.id)}
-                className="group flex items-center gap-3 rounded-2xl border border-preview-border bg-preview-surface p-3 text-left transition-colors hover:border-preview-fg/40"
+                className="group flex items-center gap-3 rounded-2xl border border-kv-border bg-kv-bg p-3 text-left transition-colors hover:border-kv-blue-dark/40"
               >
                 <Art index={i} className="size-12 shrink-0 rounded-xl" />
                 <span className="flex-1 text-sm leading-snug font-medium">{c.title}</span>
@@ -190,7 +190,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
       ) : null}
 
       {/* Projects tagged with this category */}
-      <MiniSection className="bg-preview-muted">
+      <MiniSection className="bg-kv-bg-alt">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <MiniEyebrow>Bu kategorideki projeler</MiniEyebrow>
@@ -199,7 +199,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
             </MiniHeading>
           </div>
           {!own.length && (
-            <p className="max-w-xs text-xs text-preview-fg-muted">
+            <p className="max-w-xs text-xs text-kv-text-muted">
               Bu kategori etiketiyle girilen projeler burada otomatik olarak listelenir.
             </p>
           )}
@@ -221,12 +221,12 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
               <AccordionItem
                 key={f.q}
                 value={`faq-${i}`}
-                className="border-preview-border not-last:border-b"
+                className="border-kv-border not-last:border-b"
               >
-                <AccordionTrigger className="py-4 font-display text-base text-preview-fg hover:no-underline">
+                <AccordionTrigger className="py-4 font-display text-base text-kv-text hover:no-underline">
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-4 text-sm leading-relaxed text-preview-fg-muted">
+                <AccordionContent className="pb-4 text-sm leading-relaxed text-kv-text-muted">
                   {f.a}
                 </AccordionContent>
               </AccordionItem>

@@ -149,10 +149,11 @@ export function BrowserFrame({
       {/* Page area */}
       <div className="relative min-h-0 flex-1 bg-[#0d1424]">
         <motion.div
+          data-kv-preview
           layout
           transition={{ type: 'spring', stiffness: 260, damping: 32 }}
           className={cn(
-            'relative mx-auto h-full overflow-hidden bg-preview-bg',
+            'relative mx-auto h-full overflow-hidden bg-kv-bg',
             viewport === 'mobile' && 'my-0 max-w-[390px] border-x border-border-strong',
           )}
         >

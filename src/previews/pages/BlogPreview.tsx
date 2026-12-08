@@ -82,7 +82,7 @@ function Reader({ post, onClose }: { post: Post; onClose: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="absolute inset-0 flex justify-end bg-preview-dark/60 backdrop-blur-sm"
+      className="absolute inset-0 flex justify-end bg-kv-navy/60 backdrop-blur-sm"
     >
       <motion.article
         initial={{ x: '100%' }}
@@ -92,7 +92,7 @@ function Reader({ post, onClose }: { post: Post; onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label={post.title}
-        className="h-full w-full max-w-xl overflow-y-auto bg-preview-surface text-preview-fg shadow-2xl"
+        className="h-full w-full max-w-xl overflow-y-auto bg-kv-bg text-kv-text shadow-2xl"
       >
         <div className="relative">
           <Art index={post.art} className="aspect-[16/9]" />
@@ -106,20 +106,20 @@ function Reader({ post, onClose }: { post: Post; onClose: () => void }) {
           </button>
         </div>
         <div className="p-6 @3xl:p-8">
-          <p className="text-xs text-preview-fg-muted">
+          <p className="text-xs text-kv-text-muted">
             {post.tag} · {post.date} · {post.read} dk okuma
           </p>
           <h2 className="mt-2 font-display text-2xl leading-tight font-semibold">{post.title}</h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-preview-fg/85">{post.excerpt}</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-preview-fg/85">
+          <p className="mt-4 text-[15px] leading-relaxed text-kv-text/85">{post.excerpt}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-kv-text/85">
             Yazının tamamı bu alanda yer alacak: ara başlıklar, ölçü tabloları, görseller ve ilgili
             ürün kategorilerine bağlantılar. Rehber yazıları kategori sayfalarına trafik çekmek için
             SEO odaklı hazırlanır.
           </p>
-          <blockquote className="my-6 border-l-4 border-preview-accent pl-4 font-display text-lg">
+          <blockquote className="my-6 border-l-4 border-kv-red pl-4 font-display text-lg">
             “Doğru ölçü ve doğru kumaş, bayrağın ömrünü iki katına çıkarır.”
           </blockquote>
-          <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-preview-fg/85">
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-kv-text/85">
             <li>Kullanım alanına göre ölçü tablosu</li>
             <li>İç ve dış mekân için kumaş önerileri</li>
             <li>Bakım ve temizlik ipuçları</li>
@@ -144,7 +144,7 @@ function Newsletter() {
   }
 
   return (
-    <div className="rounded-3xl bg-preview-accent p-6 text-preview-accent-fg @3xl:p-10">
+    <div className="rounded-3xl bg-kv-navy p-6 text-white @3xl:p-10">
       <AnimatePresence mode="wait" initial={false}>
         {state === 'done' ? (
           <motion.p
@@ -182,15 +182,15 @@ function Newsletter() {
                   aria-invalid={state === 'error'}
                   className={cn(
                     'min-w-0 flex-1 rounded-full border-2 bg-white/70 px-4 py-2.5 text-sm outline-none focus:bg-white',
-                    state === 'error' ? 'border-red-500' : 'border-transparent',
+                    state === 'error' ? 'border-kv-red' : 'border-transparent',
                   )}
                 />
-                <MiniButton type="submit" variant="dark" disabled={state === 'loading'}>
+                <MiniButton type="submit" disabled={state === 'loading'}>
                   {state === 'loading' ? <Loader2 className="animate-spin" /> : 'Abone ol'}
                 </MiniButton>
               </div>
               {state === 'error' && (
-                <p className="pl-4 text-xs text-red-700" role="alert">
+                <p className="pl-4 text-xs text-kv-red-dark" role="alert">
                   Geçerli bir e-posta adresi girin.
                 </p>
               )}
@@ -228,8 +228,8 @@ export function BlogPreview({ page, navigate }: PreviewProps) {
               className={cn(
                 'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                 tag === t
-                  ? 'border-preview-fg bg-preview-fg text-white'
-                  : 'border-preview-border text-preview-fg-muted hover:border-preview-fg hover:text-preview-fg',
+                  ? 'border-kv-red bg-kv-red text-white'
+                  : 'border-kv-border text-kv-text-muted hover:border-kv-blue-dark hover:text-kv-text',
               )}
             >
               {t}
@@ -258,14 +258,14 @@ export function BlogPreview({ page, navigate }: PreviewProps) {
                   />
                 </div>
                 <div>
-                  <span className="rounded-full bg-preview-muted px-2.5 py-1 text-[11px] font-medium">
+                  <span className="rounded-full bg-kv-blue-soft px-2.5 py-1 text-[11px] font-medium">
                     {featured.tag}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-semibold group-hover:underline group-hover:underline-offset-4 @3xl:text-3xl">
                     {featured.title}
                   </h3>
-                  <p className="mt-2 text-sm text-preview-fg-muted">{featured.excerpt}</p>
-                  <p className="mt-4 flex items-center gap-3 text-xs text-preview-fg-muted">
+                  <p className="mt-2 text-sm text-kv-text-muted">{featured.excerpt}</p>
+                  <p className="mt-4 flex items-center gap-3 text-xs text-kv-text-muted">
                     {featured.date}
                     <span className="flex items-center gap-1">
                       <Clock className="size-3.5" />
@@ -289,7 +289,7 @@ export function BlogPreview({ page, navigate }: PreviewProps) {
                       className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <p className="mt-3 text-xs text-preview-fg-muted">
+                  <p className="mt-3 text-xs text-kv-text-muted">
                     {p.tag} · {p.date}
                   </p>
                   <h3 className="mt-1 font-display text-base font-semibold">{p.title}</h3>
