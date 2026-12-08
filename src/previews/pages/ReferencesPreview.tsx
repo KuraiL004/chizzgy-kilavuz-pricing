@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Quote } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { REFERENCES, TESTIMONIALS } from '../kit/content'
+import { REFERENCES, TESTIMONIAL_CAPTION, TESTIMONIALS } from '../kit/content'
 import { crumbsFor } from '../kit/site'
 import { MiniButton, MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } from '../kit/ui'
 import type { PreviewProps } from '../types'
 
-const sectors = ['Tümü', 'Spor', 'Kurumsal', 'Kamu', 'Etkinlik'] as const
+const sectors = ['Tümü', 'Spor', 'Kurumsal'] as const
 
 const initials = (name: string) =>
   name
@@ -25,7 +25,7 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
       <MiniPageHeader
         crumbs={crumbsFor(page)}
         title="Bize güvenen kurumlar"
-        lead="Spor kulüplerinden kamu kurumlarına, holdinglerden fuar organizatörlerine kadar yüzlerce markayla çalıştık."
+        lead="Türkiye genelinde 100’ü aşkın kuruma hizmet veriyoruz. Türkiye Milli Takımı’nın çözüm ortağı; Vodafone, Shell ve Nissan’ın resmi tedarikçisiyiz."
         onCrumb={navigate}
       />
 
@@ -68,7 +68,7 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
                   {initials(r.name)}
                 </span>
                 <span className="text-center font-display text-sm font-semibold">{r.name}</span>
-                <span className="text-[11px] text-kv-text-muted">{r.sector}</span>
+                <span className="text-center text-[11px] text-kv-text-muted">{r.role}</span>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -79,13 +79,12 @@ export function ReferencesPreview({ page, navigate }: PreviewProps) {
         <MiniEyebrow>Müşteri yorumları</MiniEyebrow>
         <MiniHeading>Onların cümleleriyle</MiniHeading>
         <div className="mt-8 grid gap-4 @3xl:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-3xl bg-kv-bg p-6">
+          {TESTIMONIALS.map((quote) => (
+            <figure key={quote} className="flex flex-col rounded-3xl bg-kv-bg p-6">
               <Quote className="size-7 text-kv-navy/15" />
-              <blockquote className="mt-3 flex-1 text-sm leading-relaxed">“{t.quote}”</blockquote>
-              <figcaption className="mt-5 text-sm">
-                <span className="block font-semibold">{t.name}</span>
-                <span className="text-xs text-kv-text-muted">{t.role}</span>
+              <blockquote className="mt-3 flex-1 text-sm leading-relaxed">“{quote}”</blockquote>
+              <figcaption className="mt-5 text-xs text-kv-text-muted">
+                {TESTIMONIAL_CAPTION}
               </figcaption>
             </figure>
           ))}

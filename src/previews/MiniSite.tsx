@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import type { SitemapPage } from '@/data/types'
 import { cn } from '@/lib/utils'
-import { WHATSAPP_NUMBER } from './kit/content'
+import { CONTACT } from './kit/content'
 import { PortfolioMegaPanel, PortfolioMobileMenu } from './PortfolioMegaMenu'
 import { MiniButton } from './kit/ui'
 
@@ -39,7 +39,6 @@ function WhatsAppButton() {
           href="#"
           onClick={(e) => e.preventDefault()}
           aria-label="WhatsApp ile yazın"
-          title={`WhatsApp: ${WHATSAPP_NUMBER}`}
           whileHover={{ scale: 1.08 }}
           className="group pointer-events-auto relative isolate flex items-center gap-2 rounded-full bg-[#25d366] p-3.5 text-white shadow-lg shadow-black/20"
         >
@@ -98,10 +97,10 @@ export function MiniSite({
       {/* Top bar */}
       <div className="hidden bg-kv-blue-dark px-5 text-xs text-white @3xl:block @3xl:px-12">
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between">
-          <span>Görsel çözümler · Dijital baskı hizmetleri</span>
+          <span>Bayrak · Reklam · Promosyon · Organizasyon</span>
           <span className="flex items-center gap-5">
             <span className="flex items-center gap-1.5">
-              <Phone className="size-3.5" /> {WHATSAPP_NUMBER}
+              <Phone className="size-3.5" /> {CONTACT.phone}
             </span>
             <span className="flex items-center gap-1.5">
               <Mail className="size-3.5" /> info@{domain}
@@ -325,11 +324,29 @@ export function MiniSite({
           <div>
             <p className="font-display text-2xl font-semibold">{brand}</p>
             <p className="mt-2 max-w-xs text-sm text-white/60">
-              Bayrak, dijital baskı ve taraftar ürünlerinde tasarımdan montaja tek adres.
+              Bayrak · Reklam · Promosyon · Organizasyon. 1995’ten bu yana İstanbul, Bakü ve
+              Kopenhag’da.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm text-white/80">
-              <Phone className="size-4 text-kv-red" /> {WHATSAPP_NUMBER}
+              <Phone className="size-4 text-kv-red" /> {CONTACT.phone}
             </p>
+            <p className="mt-2 flex items-center gap-2 text-sm text-white/80">
+              <Mail className="size-4 text-kv-red" /> info@{domain}
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Sosyal medya">
+              {CONTACT.social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    title={`${s.label}: ${s.handle}`}
+                    className="block rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/80 transition-colors hover:border-white hover:text-white"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           {navPages
             .filter((p) => visibleChildren(p).length)

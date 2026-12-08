@@ -7,15 +7,14 @@ import {
   Briefcase,
   Factory,
   HeartHandshake,
-  Leaf,
   MapPin,
-  Ruler,
   ShieldCheck,
   Timer,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
+import { PHOTOS } from '../kit/content'
 import { crumbsFor, findPage } from '../kit/site'
 import { MiniButton, MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } from '../kit/ui'
 import type { PreviewProps } from '../types'
@@ -26,20 +25,20 @@ const HEADERS: Record<string, { title: string; lead: string }> = {
     lead: 'Bayrak, dijital baskı ve promosyon ürünlerinde tasarımdan montaja kadar tüm süreci tek elden yönetiyoruz.',
   },
   hakkimizda: {
-    title: 'Küçük bir atölyeden büyük projelere',
-    lead: 'Kurulduğumuz günden bu yana kalite, hız ve doğru renk ilkesiyle çalışıyoruz.',
+    title: '1995’ten bu yana görsel çözümler',
+    lead: 'Üretim ve iç/dış mekân reklam alanında 30 yılı aşkın deneyim; İstanbul, Bakü ve Kopenhag’da.',
   },
   'uretim-kapasite': {
-    title: 'Kendi tesisimizde, kendi makinelerimizle',
-    lead: 'Dijital baskıdan dikişe, kesimden paketlemeye kadar tüm üretim tek çatı altında.',
+    title: 'Günde 5.000 m² kumaş, 3.000 m² dijital baskı',
+    lead: 'Kumaş baskı ve solvent / UV dijital baskıda yüksek günlük üretim kapasitesi.',
   },
   sertifikalar: {
     title: 'Belgelerle kanıtlanmış kalite',
-    lead: 'Üretimimiz uluslararası kalite, çevre ve malzeme standartlarına uygun olarak denetlenir.',
+    lead: 'ISO 9001 uluslararası kalite sistem standardına uygun işletme (Meyer, TÜRKAK onaylı).',
   },
   'calisma-surecimiz': {
-    title: 'Tekliften teslimata şeffaf süreç',
-    lead: 'Her adımda ne olacağını ve ne zaman teslim alacağınızı baştan bilirsiniz.',
+    title: 'Tasarımdan satış sonrasına 5 adım',
+    lead: 'Her adımda ne olacağını baştan bilirsiniz.',
   },
   kariyer: {
     title: 'Ekibimize katılın',
@@ -66,53 +65,39 @@ const values = [
   },
 ]
 
+/** Only 1995 is a known year; the later steps are shown in order, without years. */
 const milestones = [
-  { year: '2001', text: 'İlk bayrak atölyesi 4 kişilik bir ekiple açıldı.' },
-  { year: '2010', text: 'Büyük format dijital baskı makineleri devreye alındı.' },
-  { year: '2018', text: 'İlk stadyum projesi ve kulüp ürünleri bölümü.' },
-  { year: '2026', text: '6.000 m² tesis, 80 kişilik ekip ve 1.200+ proje.' },
+  { year: '1995', text: 'Üretim ve iç/dış mekân reklam alanında faaliyete başladı.' },
+  {
+    year: '',
+    text: 'Fiberglass bayrak direkleri, kaliteli üreticilerden ithal edilerek Kılavuz markasıyla sunulmaya başlandı.',
+  },
+  { year: '', text: 'İlk yurt dışı yatırım: Bakü’de makine parkuru kuruldu.' },
+  { year: '', text: 'Danimarka’da Kopenhag şubesi açıldı.' },
+  { year: '', text: 'ISO 9001 kalite sistem standardı (Meyer, TÜRKAK onaylı).' },
 ]
 
+/** Daily capacity from kilavuzgorsel.com.tr; bars are relative to the larger one. */
 const machines = [
-  { name: 'Süblimasyon kumaş baskı', value: 92, unit: '4.000 m²/gün' },
-  { name: 'UV / solvent branda baskı', value: 78, unit: '2.500 m²/gün' },
-  { name: 'Dikiş ve konfeksiyon', value: 64, unit: '3.000 adet/gün' },
-  { name: 'Lazer ve CNC kesim', value: 55, unit: '1.200 parça/gün' },
+  { name: 'Kumaş baskı', value: 100, unit: '5.000 m²/gün' },
+  { name: 'Dijital baskı (solvent, UV)', value: 60, unit: '3.000 m²/gün' },
 ]
 
 const certificates = [
-  { code: 'ISO 9001', title: 'Kalite Yönetim Sistemi', icon: BadgeCheck, year: '2025' },
-  { code: 'ISO 14001', title: 'Çevre Yönetim Sistemi', icon: Leaf, year: '2025' },
-  { code: 'OEKO-TEX', title: 'Zararlı madde içermeyen tekstil', icon: ShieldCheck, year: '2026' },
-  { code: 'TSE', title: 'Türk Bayrağı standardına uygunluk', icon: Ruler, year: '2024' },
+  {
+    code: 'ISO 9001',
+    title: 'Uluslararası kalite sistem standardı',
+    icon: BadgeCheck,
+    issuer: 'Meyer · TÜRKAK onaylı',
+  },
 ]
 
 const process = [
-  {
-    title: 'Talep & teklif',
-    text: 'Ölçü, adet ve kullanım alanını öğrenir; aynı gün teklif veririz.',
-    time: '1 gün',
-  },
-  {
-    title: 'Tasarım & prova',
-    text: 'Grafik ekibimiz dosyayı hazırlar, dijital prova onayınıza sunulur.',
-    time: '1–2 gün',
-  },
-  {
-    title: 'Üretim',
-    text: 'Baskı, dikiş ve kalite kontrolü kendi tesisimizde yapılır.',
-    time: '2–7 gün',
-  },
-  {
-    title: 'Paketleme & sevkiyat',
-    text: 'Ürünler etiketlenir ve takipli kargo ile gönderilir.',
-    time: '1–3 gün',
-  },
-  {
-    title: 'Montaj',
-    text: 'Gerekli projelerde ekibimiz yerinde kurulum yapar.',
-    time: 'Projeye göre',
-  },
+  { title: 'Tasarım', text: 'Markanın kurumsal kimliğine uygun tasarımlar.' },
+  { title: 'Projelendirme', text: 'Detaylı keşif ve ölçülendirme çalışmaları.' },
+  { title: 'Üretim', text: 'Uluslararası kalite standartlarında üretim.' },
+  { title: 'Sevkiyat', text: 'Projeye özel montaj ve sevkiyat hizmeti.' },
+  { title: 'Satış sonrası', text: 'Montajı yapılan tüm ürünler için garanti.' },
 ]
 
 const jobs = [
@@ -126,20 +111,30 @@ function About({ brand }: { brand: string }) {
     <>
       <MiniSection>
         <div className="grid items-center gap-8 @3xl:grid-cols-2">
-          <Art index={5} className="aspect-[4/3] rounded-3xl" label="Üretim tesisi" />
+          <Art
+            index={5}
+            src={PHOTOS.operator}
+            className="aspect-[4/3] rounded-3xl"
+            label="Üretim tesisi"
+          />
           <div>
             <MiniEyebrow>Hikâyemiz</MiniEyebrow>
-            <MiniHeading>30 yıldır gökyüzünde</MiniHeading>
+            <MiniHeading>1995’ten bu yana gökyüzünde</MiniHeading>
             <p className="mt-4 text-sm leading-relaxed text-kv-text-muted">
-              {brand} küçük bir bayrak atölyesi olarak başladı. Bugün kulüplere, kurumlara ve
-              ajanslara bayrak, dijital baskı ve promosyon ürünlerinde uçtan uca hizmet veriyor.
+              {brand} 1995’te üretim ve iç/dış mekân reklam alanında faaliyete başladı. Bugün
+              bayrak, reklam, promosyon ve organizasyon alanlarında Türkiye genelinde 100’ü aşkın
+              kuruma hizmet veriyor.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-kv-text-muted">
+              Türkiye Milli Takımı’nın çözüm ortağı ve destekçisi; Vodafone, Shell ve Nissan gibi
+              global markaların resmi tedarikçisi ve çözüm ortağıdır.
             </p>
             <ol className="mt-6 flex flex-col gap-3 border-l border-kv-border pl-5">
               {milestones.map((m) => (
-                <li key={m.year} className="relative text-sm">
+                <li key={m.text} className="relative text-sm">
                   <span className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-kv-bg bg-kv-red" />
-                  <span className="font-display font-semibold">{m.year}</span>
-                  <span className="text-kv-text-muted"> — {m.text}</span>
+                  {m.year && <span className="font-display font-semibold">{m.year} — </span>}
+                  <span className="text-kv-text-muted">{m.text}</span>
                 </li>
               ))}
             </ol>
@@ -171,18 +166,18 @@ function Production({ interactive }: { interactive: boolean }) {
     <MiniSection>
       <div className="grid gap-10 @4xl:grid-cols-[1fr_1.2fr]">
         <div>
-          <MiniEyebrow>Tesis</MiniEyebrow>
-          <MiniHeading>6.000 m² kapalı üretim alanı</MiniHeading>
+          <MiniEyebrow>Üretim</MiniEyebrow>
+          <MiniHeading>İç mekân ve dış cephe baskıda yüksek kapasite</MiniHeading>
           <p className="mt-4 text-sm leading-relaxed text-kv-text-muted">
-            Makine parkımız sayesinde acil siparişleri 48 saatte, büyük projeleri ise planlanan
-            tarihte teslim ediyoruz.
+            Kumaş baskı ve solvent / UV dijital baskı uygulamaları. İlk yurt dışı makine parkuru
+            Bakü’de kuruldu.
           </p>
           <dl className="mt-6 grid grid-cols-2 gap-3">
             {[
-              ['18', 'Baskı makinesi'],
-              ['80', 'Çalışan'],
-              ['5 m', 'Maks. baskı eni'],
-              ['7/24', 'Vardiya düzeni'],
+              ['5.000 m²', 'Günlük kumaş baskı'],
+              ['3.000 m²', 'Günlük dijital baskı'],
+              ['Solvent · UV', 'Dijital baskı'],
+              ['3 ülke', 'Türkiye, Azerbaycan, Danimarka'],
             ].map(([v, l]) => (
               <div key={l} className="rounded-2xl bg-kv-blue-soft p-4">
                 <dt className="sr-only">{l}</dt>
@@ -194,7 +189,7 @@ function Production({ interactive }: { interactive: boolean }) {
         </div>
         <div className="flex flex-col gap-4 rounded-3xl border border-kv-border p-6">
           <p className="flex items-center gap-2 font-display font-semibold">
-            <Factory className="size-5" /> Günlük kapasite kullanımı
+            <Factory className="size-5" /> Günlük üretim kapasitesi
           </p>
           {machines.map((m, i) => (
             <div key={m.name}>
@@ -224,7 +219,7 @@ function Certificates() {
   return (
     <MiniSection>
       <div className="grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-4">
-        {certificates.map(({ code, title, icon: Icon, year }) => (
+        {certificates.map(({ code, title, icon: Icon, issuer }) => (
           <button
             key={code}
             type="button"
@@ -237,7 +232,7 @@ function Certificates() {
             <p className="mt-4 font-display text-lg font-semibold">{code}</p>
             <p className="text-sm text-kv-text-muted">{title}</p>
             <span className="mt-3 text-xs font-medium group-hover:underline">
-              Belgeyi görüntüle · {year}
+              Belgeyi görüntüle · {issuer}
             </span>
           </button>
         ))}
@@ -256,8 +251,7 @@ function Certificates() {
                 {active.code} — {active.title}
               </p>
               <p className="mt-1 text-sm text-kv-text-muted">
-                Belge geçerlilik yılı {active.year}. Gerçek sitede PDF olarak büyütülüp
-                indirilebilecek.
+                {active.issuer}. Gerçek sitede belge PDF olarak büyütülüp indirilebilecek.
               </p>
             </div>
             <button type="button" aria-label="Kapat" onClick={() => setOpen(null)}>
@@ -298,11 +292,6 @@ function Process() {
                   0{i + 1}
                 </span>
                 <span className="flex-1 font-display font-semibold">{s.title}</span>
-                <span
-                  className={cn('text-xs', step === i ? 'text-white/60' : 'text-kv-text-muted')}
-                >
-                  {s.time}
-                </span>
               </button>
             </li>
           ))}
@@ -316,9 +305,13 @@ function Process() {
             transition={{ duration: 0.25 }}
             className="rounded-3xl bg-kv-bg-alt p-6"
           >
-            <Art index={step} className="aspect-[16/9] rounded-2xl" />
+            <Art
+              index={step}
+              src={process[step].title === 'Üretim' ? PHOTOS.printer : undefined}
+              className="aspect-[16/9] rounded-2xl"
+            />
             <p className="mt-5 text-xs font-semibold tracking-[0.18em] text-kv-red-dark uppercase">
-              Adım 0{step + 1} · {process[step].time}
+              Adım 0{step + 1}
             </p>
             <h3 className="mt-2 font-display text-2xl font-semibold">{process[step].title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-kv-text-muted">{process[step].text}</p>

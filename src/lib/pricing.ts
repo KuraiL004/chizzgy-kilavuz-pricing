@@ -62,6 +62,11 @@ export function countPages(sitemap: Sitemap): number {
   return flattenSitemap(sitemap.pages).length
 }
 
+/** Page count shown in the proposal: the quoted number if set, else the real count. */
+export function quotedPages(sitemap: Sitemap): number {
+  return sitemap.quotedPageCount ?? countPages(sitemap)
+}
+
 /** Dev-only sanity checks so a broken config is caught while editing. */
 export function validateProject(phases: Phase[], sitemap: Sitemap): string[] {
   const problems: string[] = []
@@ -73,5 +78,10 @@ export function validateProject(phases: Phase[], sitemap: Sitemap): string[] {
   const ids = flattenSitemap(sitemap.pages).map((p) => p.id)
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)
   if (dupes.length) problems.push(`sitemap: duplicate page ids: ${dupes.join(', ')}.`)
+  if (sitemap.quotedPageCount !== undefined && sitemap.quotedPageCount !== ids.length) {
+    problems.push(
+      `sitemap: quotedPageCount is ${sitemap.quotedPageCount} but the sitemap has ${ids.length} pages.`,
+    )
+  }
   return problems
 }

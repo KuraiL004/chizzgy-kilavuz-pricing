@@ -1,15 +1,15 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Chizzgy Studio wordmark rendered in Coolvetica.
+ * Chizzgy Studio wordmark: lowercase "chizzgy" in KK Topo.
  */
 export function ChizzgyWordmark({ className }: { className?: string }) {
   return (
     <span
-      style={{ fontFamily: "'Coolvetica', sans-serif", letterSpacing: '0.12em' }}
+      style={{ fontFamily: "'KK Topo', sans-serif", letterSpacing: '0.02em' }}
       className={cn('text-[22px] leading-none font-normal text-foreground select-none', className)}
     >
-      CHIZZGY
+      chizzgy
     </span>
   )
 }
@@ -19,9 +19,9 @@ export function ChizzgyWordmark({ className }: { className?: string }) {
  */
 export function ChizzgyLogo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
-    <span className={cn('inline-flex h-7 items-center gap-[0.35em]', className)}>
+    <span className={cn('inline-flex h-7 items-center gap-2', className)}>
       <img src="/brand/mark.svg" alt={compact ? 'Chizzgy' : ''} className="h-full w-auto" />
-      {!compact && <ChizzgyWordmark />}
+      {!compact && <ChizzgyWordmark className="-translate-y-[0.06em] text-[28px]" />}
     </span>
   )
 }

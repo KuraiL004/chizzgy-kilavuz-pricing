@@ -3,33 +3,37 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, MessageCircle, Tag } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
-import { PROJECTS } from '../kit/content'
+import { PROJECTS, SAMPLE } from '../kit/content'
 import { ProjectGallery } from '../kit/projects'
 import { crumbsFor, findPage } from '../kit/site'
 import { MiniButton, MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } from '../kit/ui'
 import type { PreviewProps } from '../types'
 
+/** Project details are not published on kilavuzgorsel.com.tr: these texts are samples. */
 const story = [
   {
     title: 'İhtiyaç',
-    text: 'Açılış maçında tribünün tamamını kaplayacak, uzaktan okunabilen ve kısa sürede açılıp toplanabilen bir bayrak isteniyordu.',
+    text: 'Müşterinin beklentisi, kullanım alanı ve teslim tarihi burada anlatılır.',
   },
   {
     title: 'Çözüm',
-    text: 'Bayrak 12 parça halinde üretildi, açılış sırası için numaralandırıldı ve stadyumda iki prova yapıldı.',
+    text: 'Tasarım, projelendirme, üretim ve montaj adımlarında yapılanlar burada anlatılır.',
   },
   {
     title: 'Sonuç',
-    text: 'Bayrak 40 saniyede açıldı; görüntüler ulusal yayında ve sosyal medyada geniş yer buldu.',
+    text: 'Projenin sonucu ve müşterinin geri bildirimi burada yer alır.',
   },
 ]
+
+/** The real project shown on the template page. */
+const DETAIL_SLUG = 'turkiye-cebelitarik-stadyum-markalamasi'
 
 /**
  * Project detail template. Every project is entered once with this layout;
  * its tags decide which category pages list it.
  */
 export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
-  const project = PROJECTS[0]
+  const project = PROJECTS.find((p) => p.slug === DETAIL_SLUG) ?? PROJECTS[0]
   const [shot, setShot] = useState(0)
   const tags = project.tags.map((t) => findPage(t)).filter((p) => p !== undefined)
   const related = PROJECTS.filter(
@@ -39,7 +43,7 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
 
   const info = [
     ['Müşteri', project.client],
-    ['Yıl', project.year],
+    ['Yıl', project.year || SAMPLE],
     ['Ölçü', project.size],
     ['Malzeme', project.material],
     ['Adet', project.quantity],
@@ -103,7 +107,12 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
                   <p className="font-display text-sm font-semibold text-kv-text-muted">
                     0{i + 1} · {s.title}
                   </p>
-                  <p className="text-[15px] leading-relaxed">{s.text}</p>
+                  <p className="text-[15px] leading-relaxed">
+                    {s.text}{' '}
+                    <span className="rounded-full bg-kv-bg-alt px-2 py-0.5 text-[11px] font-medium text-kv-text-muted">
+                      {SAMPLE}
+                    </span>
+                  </p>
                 </div>
               ))}
             </div>
@@ -116,7 +125,14 @@ export function ProjectDetailPreview({ page, navigate }: PreviewProps) {
                 {info.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-2.5">
                     <dt className="text-kv-text-muted">{k}</dt>
-                    <dd className="text-right font-medium">{v}</dd>
+                    <dd
+                      className={cn(
+                        'text-right font-medium',
+                        v === SAMPLE && 'font-normal text-kv-text-muted italic',
+                      )}
+                    >
+                      {v}
+                    </dd>
                   </div>
                 ))}
               </dl>

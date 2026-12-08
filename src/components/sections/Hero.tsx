@@ -4,7 +4,7 @@ import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
 import { project } from '@/data/project'
 import { formatWeeks } from '@/lib/format'
-import { countPages, getTotalWeeks } from '@/lib/pricing'
+import { getTotalWeeks, quotedPages } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
 import { cn } from '@/lib/utils'
 
@@ -23,7 +23,7 @@ export function Hero() {
         ? { icon: Clock, label: 'Süre', value: formatWeeks(weeks) }
         : { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` }
     })(),
-    { icon: LayoutGrid, label: 'Sayfa', value: `${countPages(sitemap)} sayfa` },
+    { icon: LayoutGrid, label: 'Sayfa', value: `${quotedPages(sitemap)} sayfa` },
   ]
 
   return (
@@ -48,7 +48,12 @@ export function Hero() {
         >
           <BrandTitle
             as="h1"
-            lines={['Kılavuz', 'Görsel Çözümler.']}
+            lines={[
+              <>
+                Kı<span className="mr-[0.06em]">l</span>avuz
+              </>,
+              'Görsel Çözümler.',
+            ]}
             accent="pink"
             className="mt-6 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl"
           />

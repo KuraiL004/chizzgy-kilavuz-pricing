@@ -5,10 +5,49 @@
 @import '@fontsource-variable/inter';
 @import './tokens.css';
 
+/* Chizzgy wordmark face (Logo.tsx only). */
 @font-face {
-  font-family: 'Coolvetica';
-  src: url('/fonts/Coolvetica-Regular.otf') format('opentype');
+  font-family: 'KK Topo';
+  src: url('/fonts/kk-topo/KK-Topo-Regular.woff2') format('woff2');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Proposal UI face. Only these weights exist: no faux bold (see html).
+   1000 is the extra-black cut, used for the coloured title lines. */
+@font-face {
+  font-family: 'Museo Sans Rounded';
+  src: url('/fonts/museo-sans-rounded/MuseoSansRounded-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans Rounded';
+  src: url('/fonts/museo-sans-rounded/MuseoSansRounded-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans Rounded';
+  src: url('/fonts/museo-sans-rounded/MuseoSansRounded-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans Rounded';
+  src: url('/fonts/museo-sans-rounded/MuseoSansRounded-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans Rounded';
+  src: url('/fonts/museo-sans-rounded/MuseoSansRounded-1000.woff2') format('woff2');
+  font-weight: 1000;
   font-style: normal;
   font-display: swap;
 }
@@ -85,6 +124,7 @@
   }
   html {
     @apply bg-background font-sans text-foreground antialiased;
+    font-synthesis: none;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
     color-scheme: dark;

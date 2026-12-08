@@ -26,10 +26,12 @@ interface ArtProps {
   icon?: LucideIcon
   className?: string
   label?: string
+  /** A real photo; the gradient stays behind it while it loads. */
+  src?: string
 }
 
 /** Gradient block standing in for a photo, with optional icon + label. */
-export function Art({ index, icon: Icon, className, label }: ArtProps) {
+export function Art({ index, icon: Icon, className, label, src }: ArtProps) {
   return (
     <div
       role={label ? 'img' : undefined}
@@ -38,18 +40,31 @@ export function Art({ index, icon: Icon, className, label }: ArtProps) {
       className={cn('relative overflow-hidden', className)}
       style={{ background: artBackground(index) }}
     >
-      <div
-        className="absolute inset-0 opacity-30 mix-blend-overlay"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 20%, white 0, transparent 40%), radial-gradient(circle at 80% 70%, white 0, transparent 35%)',
-        }}
-      />
-      {Icon && (
-        <Icon
-          className="absolute right-[8%] bottom-[10%] size-[22%] max-h-20 max-w-20 text-white/50"
-          strokeWidth={1.25}
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 size-full object-cover"
         />
+      ) : (
+        <>
+          <div
+            className="absolute inset-0 opacity-30 mix-blend-overlay"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 20% 20%, white 0, transparent 40%), radial-gradient(circle at 80% 70%, white 0, transparent 35%)',
+            }}
+          />
+          {Icon && (
+            <Icon
+              className="absolute right-[8%] bottom-[10%] size-[22%] max-h-20 max-w-20 text-white/50"
+              strokeWidth={1.25}
+            />
+          )}
+        </>
       )}
     </div>
   )

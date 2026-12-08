@@ -61,7 +61,7 @@ function Lightbox({
         <div className="flex flex-col gap-4 p-5 @3xl:flex-row @3xl:items-end @3xl:justify-between @3xl:p-6">
           <div>
             <p className="text-xs text-kv-text-muted">
-              {item.client} · {primaryCategory(item)} · {item.year}
+              {[item.client, primaryCategory(item), item.year].filter(Boolean).join(' · ')}
             </p>
             <h3 className="mt-1 font-display text-2xl font-semibold">{item.title}</h3>
             <p className="mt-2 max-w-md text-sm text-kv-text-muted">{item.text}</p>

@@ -11,10 +11,11 @@ import {
   MessageCircle,
   Paperclip,
   Phone,
+  Printer,
   Send,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { WHATSAPP_NUMBER } from '../kit/content'
+import { CONTACT } from '../kit/content'
 import { crumbsFor } from '../kit/site'
 import { MiniButton, MiniPageHeader, MiniSection } from '../kit/ui'
 import type { PreviewProps } from '../types'
@@ -167,7 +168,7 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
       <MiniPageHeader
         crumbs={crumbsFor(page)}
         title="Teklif alın, birlikte üretelim"
-        lead="Formu doldurun ya da WhatsApp’tan yazın; aynı iş günü içinde size dönüş yapalım."
+        lead="Formu doldurun ya da bizi arayın; ekibimiz size dönüş yapsın."
         onCrumb={navigate}
       />
 
@@ -333,18 +334,19 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
               </span>
               <span>
                 <span className="block text-xs text-kv-text-muted">WhatsApp hattı</span>
-                <span className="block text-sm font-semibold">{WHATSAPP_NUMBER}</span>
+                <span className="block text-sm font-semibold">[doğrulanacak]</span>
               </span>
             </a>
             <CopyRow icon={Mail} label="E-posta" value={`info@${domain}`} />
-            <CopyRow icon={Phone} label="Telefon" value="+994 12 000 00 00" />
+            <CopyRow icon={Phone} label="Telefon" value={CONTACT.phone} />
+            <CopyRow icon={Printer} label="Faks" value={CONTACT.fax} />
             <div className="flex items-center gap-3 rounded-2xl border border-kv-border bg-kv-bg p-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-kv-red-soft text-kv-red">
                 <Clock className="size-4" />
               </span>
               <span>
                 <span className="block text-xs text-kv-text-muted">Çalışma saatleri</span>
-                <span className="block text-sm font-medium">Pzt – Cmt, 08:30 – 18:30</span>
+                <span className="block text-sm font-medium">{CONTACT.hours}</span>
               </span>
             </div>
             {/* Map placeholder */}
@@ -368,7 +370,7 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
               />
               <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
                 <span className="rounded-full bg-kv-red px-3 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg">
-                  {brand} Fabrika & Showroom
+                  {brand} Genel Merkez
                 </span>
                 <motion.span
                   animate={{ y: [0, -4, 0] }}
@@ -377,11 +379,29 @@ export function ContactPreview({ page, navigate, brand, domain }: PreviewProps) 
                   <MapPin className="size-8 fill-kv-red text-kv-navy" />
                 </motion.span>
               </div>
-              <p className="absolute bottom-3 left-3 rounded-lg bg-white/90 px-2.5 py-1.5 text-xs backdrop-blur">
-                Organize Sanayi Bölgesi, 0. Cadde No: 0
+              <p className="absolute right-3 bottom-3 left-3 rounded-lg bg-white/90 px-2.5 py-1.5 text-xs backdrop-blur">
+                {CONTACT.offices[0].address}
               </p>
             </div>
           </aside>
+        </div>
+      </MiniSection>
+
+      {/* Offices */}
+      <MiniSection className="bg-kv-bg-alt">
+        <div className="grid gap-4 @3xl:grid-cols-3">
+          {CONTACT.offices.map((o) => (
+            <div key={o.name} className="flex flex-col gap-3 rounded-2xl bg-kv-bg p-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-kv-red-soft text-kv-red">
+                <MapPin className="size-4" />
+              </span>
+              <p className="font-display text-lg font-semibold">{o.name}</p>
+              <p className="flex-1 text-sm leading-relaxed text-kv-text-muted">{o.address}</p>
+              <p className="flex items-center gap-2 text-sm font-medium">
+                <Phone className="size-4 text-kv-red" /> Telefon: {o.phone}
+              </p>
+            </div>
+          ))}
         </div>
       </MiniSection>
     </>

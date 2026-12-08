@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BrandTitle, Pill } from '@/components/common/Brand'
-import { ChizzgyLogo, ChizzgyWordmark } from '@/components/common/Logo'
+import { ChizzgyLogo } from '@/components/common/Logo'
 import { Reveal } from '@/components/common/Reveal'
 import { paymentSchedule, project } from '@/data/project'
 import { formatDate } from '@/lib/format'
@@ -176,7 +176,7 @@ export function NextSteps() {
       <div className="bg-pattern-bottom">
         <ClosingBand />
 
-        <footer className="border-t border-border py-12">
+        <footer className="border-t border-border py-10">
           <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
             <div className="max-w-xs">
               <ChizzgyLogo className="h-8" />
@@ -227,14 +227,13 @@ export function NextSteps() {
 /** Brand sign-off: the deck's closing line. */
 function ClosingBand() {
   return (
-    <section aria-label="Chizzgy" className="overflow-hidden py-12 md:py-16 print:hidden">
+    <section aria-label="Chizzgy" className="overflow-hidden py-8 md:py-12 print:hidden">
       <div className="container-page flex flex-col items-center text-center md:items-start md:text-left">
-        <ChizzgyWordmark className="text-2xl" />
-        <h2 className="mt-6 font-display text-5xl leading-[0.92] font-black tracking-[-0.02em] text-balance uppercase sm:text-6xl lg:text-7xl">
+        <h2 className="font-display text-5xl leading-[1.12] font-bold tracking-normal text-balance uppercase sm:text-6xl lg:text-7xl">
           <span className="block">Her proje</span>
           <span className="block">
-            bir{' '}
-            <span data-cube-roll>
+            bir {/* White words at 700, the coloured word at 1000 (deck style). */}
+            <span data-cube-roll className="font-[1000]">
               <span className="text-char-orange">Ç</span>
               <span className="text-char-blue">İ</span>
               <span className="text-char-purple">Z</span>

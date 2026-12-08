@@ -49,7 +49,7 @@ export function Header() {
                   href={`#${section.id}`}
                   aria-current={active === section.id ? 'true' : undefined}
                   className={cn(
-                    'relative block rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground',
+                    'relative block rounded-full px-3.5 py-1.5 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground',
                     active === section.id && 'text-foreground',
                   )}
                 >

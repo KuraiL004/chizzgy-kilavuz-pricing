@@ -104,7 +104,7 @@ function PaymentFlow() {
                   </Pill>
                 </p>
                 <p
-                  className="mt-1.5 font-display text-2xl font-black whitespace-nowrap tabular-nums"
+                  className="mt-1.5 font-display text-2xl font-bold whitespace-nowrap tabular-nums"
                   style={{ color }}
                 >
                   {money(p.amount)}
@@ -138,10 +138,10 @@ function TotalCard() {
           <dt className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Toplam anlaşma
           </dt>
-          <dd className="mt-1 font-display text-5xl font-black tracking-tight text-brand tabular-nums sm:text-6xl">
+          <dd className="mt-1 font-display text-5xl font-bold tracking-tight text-brand tabular-nums sm:text-6xl">
             {money(pricingSummary.total)}
           </dd>
-          <dd className="mt-2 text-xs text-subtle-foreground">
+          <dd className="mt-2 text-xs font-light text-subtle-foreground">
             Fiyatlar {client.currency} cinsindendir · {formatDate(client.validUntil)} tarihine kadar
             geçerlidir
           </dd>

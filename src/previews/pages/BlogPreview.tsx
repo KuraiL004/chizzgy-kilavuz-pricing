@@ -39,8 +39,8 @@ const posts: Post[] = [
     art: 3,
   },
   {
-    title: 'Fiberglass direk mi, çelik direk mi?',
-    excerpt: 'Rüzgâr yükü, bakım ve maliyet açısından iki direk türünün artı ve eksileri.',
+    title: 'Hangi fiberglass bayrak direği size uygun?',
+    excerpt: 'Yükseltilebilir sancak kollu, sabit sancak kollu ve içten ipli sonsuz dönerli direklerin farkları.',
     tag: 'Malzeme',
     date: '04 Kasım 2026',
     read: 7,
@@ -55,8 +55,8 @@ const posts: Post[] = [
     art: 4,
   },
   {
-    title: 'Yeni süblimasyon hattımız devrede',
-    excerpt: 'Günlük kumaş baskı kapasitemizi iki katına çıkaran yeni makinemiz çalışmaya başladı.',
+    title: 'Türkiye Milli Takımı ile stadyum markalaması',
+    excerpt: 'Türkiye–Cebelitarık maçında stadyumun reklam ve markalama uygulamalarını üstlendik.',
     tag: 'Haberler',
     date: '09 Ekim 2026',
     read: 3,
@@ -214,7 +214,7 @@ export function BlogPreview({ page, navigate }: PreviewProps) {
       <MiniPageHeader
         crumbs={crumbsFor(page)}
         title="Blog / Rehber"
-        lead="Bayrak ölçüleri, malzeme seçimi ve baskı teknikleri üzerine pratik rehberler ve şirket haberleri."
+        lead="Bayrak ölçüleri, malzeme seçimi ve baskı teknikleri üzerine pratik rehberler ve şirket haberleri. (Yazılar ve tarihler örnektir.)"
         onCrumb={navigate}
       />
       <MiniSection>

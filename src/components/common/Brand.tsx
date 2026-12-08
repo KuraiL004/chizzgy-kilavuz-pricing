@@ -11,8 +11,9 @@ import { cn } from '@/lib/utils'
  */
 
 /**
- * Big two-line heading: line 1 white, line 2 in a brand colour (deck style
- * "BEFORE IT / MOVES."). `accent` picks a character colour; default is lime.
+ * Big two-line heading: line 1 white at 700, line 2 in a brand colour at
+ * 1000 (deck style "BEFORE IT / MOVES."). `accent` picks a character colour;
+ * default is lime.
  */
 export function BrandTitle({
   lines,
@@ -31,13 +32,13 @@ export function BrandTitle({
     <Tag
       lang={lang}
       className={cn(
-        'font-display leading-[0.92] font-black tracking-[-0.02em] text-balance uppercase',
+        'font-display leading-[1.12] font-black tracking-normal text-balance uppercase',
         className,
       )}
     >
-      <span className="block">{lines[0]}</span>
+      <span className="block font-bold">{lines[0]}</span>
       <span
-        className={cn('block', !accent && 'text-brand')}
+        className={cn('mt-[0.12em] block font-[1000]', !accent && 'text-brand')}
         style={accent ? { color: characterColor(accent) } : undefined}
         data-cube-roll
       >
@@ -66,7 +67,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        'inline-flex h-5 items-center rounded-full px-2.5 font-display text-[10px] font-extrabold tracking-[0.08em] whitespace-nowrap uppercase',
+        'inline-flex h-5 items-center rounded-full px-2.5 font-display text-[10px] font-bold tracking-[0.08em] whitespace-nowrap uppercase',
         !color && tone === 'neutral' && 'bg-secondary text-foreground',
         !color && tone === 'light' && 'bg-foreground text-background',
         !color && tone === 'lime' && 'bg-brand text-brand-foreground',

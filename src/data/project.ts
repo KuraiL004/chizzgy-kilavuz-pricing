@@ -27,15 +27,32 @@ function category(
 
 const P = '/portfolyo'
 const BAYRAK = `${P}/bayraklar`
+const DIREK = `${P}/bayrak-direkleri`
 const BASKI = `${P}/reklam-dijital-baski`
 const PROMO = `${P}/promosyon-taraftar-urunleri`
+
+/** Promosyon alt kategorileri (kilavuzgorsel.com.tr ürün listesiyle aynı sırada). */
+const PROMO_ITEMS: [string, string][] = [
+  ['vip-kalem', 'VIP Kalem'],
+  ['usb-flash-bellek', 'USB Flash Bellek'],
+  ['powerbank', 'Powerbank'],
+  ['mug', 'Mug'],
+  ['t-shirt', 'T-Shirt'],
+  ['sweatshirt', 'Sweatshirt'],
+  ['atki', 'Atkı'],
+  ['sapka', 'Şapka'],
+  ['mont-yelek', 'Mont / Yelek'],
+  ['eldiven', 'Eldiven'],
+  ['canta', 'Çanta'],
+  ['masa-ortusu', 'Masa Örtüsü'],
+]
 
 export const project: ProjectConfig = {
   client: {
     name: 'Kılavuz Görsel Çözümler',
     logo: '/logos/kilavuz.png',
     brandName: 'Kılavuz',
-    domain: 'kilavuz.com.tr',
+    domain: 'kilavuzgorsel.com.tr',
     projectName: 'Marka, Strateji & Web',
     summary:
       'Kılavuz ve Duvar Kağıdı için 2 marka kitabı, 2 pazarlama stratejisi, Türkçe ve Azerbaycanca 1 web sitesi ve 2 pilot video paketi. Hepsi, her biri teslim toplantısıyla kapanan 3 aşamada.',
@@ -342,6 +359,9 @@ export const project: ProjectConfig = {
   },
 
   sitemap: {
+    // Teklifte geçen sayfa sayısı. Gerçek kategori listesiyle site 53 sayfa;
+    // fiyat kararı verilene kadar teklifteki 40 sabit tutuluyor.
+    quotedPageCount: 40,
     pages: [
       {
         id: 'home',
@@ -427,76 +447,88 @@ export const project: ProjectConfig = {
             P,
             'bayraklar',
             'Bayraklar',
-            'Tüm bayrak türleri: ofisten stadyuma, masadan dev tribün bayraklarına.',
+            'Tüm bayrak türleri: Türk bayrağından makam ve masa bayraklarına, dev bayraklardan taraftar bayraklarına.',
             {
               group: 'products',
               featured: true,
               children: [
                 category(
                   BAYRAK,
-                  'ofis-makam-bayraklari',
-                  'Ofis & Makam Bayrakları',
-                  'Makam odaları ve toplantı salonları için direkli, saçaklı bayraklar.',
+                  'turk-bayragi',
+                  'Türk Bayrağı',
+                  'Farklı kullanım alanları ve ölçüler için Türk bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'ataturk-bayraklari',
+                  'Atatürk Bayrakları',
+                  'Kurumlar, okullar ve törenler için Atatürk bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'gonder-bayraklari',
+                  'Gönder Bayrakları',
+                  'Bina önü ve gönderler için dış mekân bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'plaj-bayraklari',
+                  'Plaj Bayrakları',
+                  'Etkinlik, mağaza önü ve açık alanlar için plaj bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'makam-bayraklari',
+                  'Makam Bayrakları',
+                  'Makam odaları ve toplantı salonları için bayraklar.',
+                ),
+                category(
+                  BAYRAK,
+                  'flamalar',
+                  'Flamalar',
+                  'Cadde, açılış ve etkinlikler için flamalar.',
                 ),
                 category(
                   BAYRAK,
                   'masa-bayraklari',
                   'Masa Bayrakları',
-                  'Toplantı ve protokol masaları için tekli ve çiftli masa bayrakları.',
+                  'Toplantı ve protokol masaları için masa bayrakları.',
                 ),
                 category(
                   BAYRAK,
-                  'gonder-sutun-bayraklari',
-                  'Gönder & Sütun Bayrakları',
-                  'Bina önü gönderleri ve sütunlar için dayanıklı dış mekân bayrakları.',
+                  'dev-bayraklar',
+                  'Dev Bayraklar',
+                  'Stadyum, meydan ve özel günler için büyük ölçekli bayraklar.',
                 ),
                 category(
                   BAYRAK,
-                  'dev-tribun-bayraklari',
-                  'Dev & Tribün Bayrakları',
-                  'Stadyum ve meydanlar için büyük ölçekli, dikişli dev bayraklar.',
+                  'orta-saha-bayraklari',
+                  'Orta Saha Bayrakları',
+                  'Saha seremonileri için orta saha bayrakları.',
+                ),
+                category(
+                  BAYRAK,
+                  'susleme-bayraklari',
+                  'Süsleme Bayrakları',
+                  'Bayram, tören ve açılışlar için süsleme bayrakları.',
                 ),
                 category(
                   BAYRAK,
                   'taraftar-bayraklari',
                   'Taraftar Bayrakları',
-                  'Kulüp ve taraftar grupları için el ve tribün bayrakları.',
-                ),
-                category(
-                  BAYRAK,
-                  'orta-saha-kose-bayraklari',
-                  'Orta Saha & Köşe Bayrakları',
-                  'Saha içi kullanım için köşe, orta saha ve hakem bayrakları.',
-                ),
-                category(
-                  BAYRAK,
-                  'yelken-plaj-kirlangic-bayraklar',
-                  'Yelken / Plaj / Kırlangıç Bayraklar',
-                  'Etkinlik ve mağaza önleri için rüzgârda formunu koruyan bayraklar.',
-                ),
-                category(
-                  BAYRAK,
-                  'turk-ataturk-bayraklari',
-                  'Türk & Atatürk Bayrakları',
-                  'Standartlara uygun ölçü ve renklerde Türk ve Atatürk bayrakları.',
-                ),
-                category(
-                  BAYRAK,
-                  'ulke-bayraklari',
-                  'Ülke Bayrakları',
-                  'Tüm dünya ülkelerinin bayrakları; zirve ve fuarlar için takımlar.',
-                ),
-                category(
-                  BAYRAK,
-                  'flama-susleme-bayraklari',
-                  'Flama & Süsleme Bayrakları',
-                  'Cadde, okul ve açılışlar için ipe dizili flama ve süslemeler.',
+                  'Kulüpler ve taraftar grupları için bayraklar.',
                 ),
                 category(
                   BAYRAK,
                   'takdim-bayraklari',
                   'Takdim Bayrakları',
-                  'Tören ve ziyaretler için saçaklı, nakışlı takdim bayrakları.',
+                  'Tören ve ziyaretlerde takdim edilen bayraklar.',
+                ),
+                category(
+                  BAYRAK,
+                  'ulke-bayraklari',
+                  'Ülke Bayrakları',
+                  'Dünya ülkelerinin bayrakları; zirve ve fuarlar için.',
                 ),
               ],
             },
@@ -505,46 +537,62 @@ export const project: ProjectConfig = {
             P,
             'bayrak-direkleri',
             'Bayrak Direkleri (Fiberglass)',
-            'Fiberglass, çelik ve alüminyum direkler; montaj ve aksesuarlar.',
-            { group: 'products' },
+            'Kaliteli üreticilerden ithal edilip Kılavuz markasıyla sunulan fiberglass bayrak direkleri.',
+            {
+              group: 'products',
+              children: [
+                category(
+                  DIREK,
+                  'yukseltilebilir-sancak-kollu',
+                  'Yükseltilebilir Sancak Kollu Bayrak Direği',
+                  'Sancak kolu yükseltilebilen fiberglass bayrak direği.',
+                ),
+                category(
+                  DIREK,
+                  'sabit-sancak-kollu',
+                  'Sabit Sancak Kollu Bayrak Direği',
+                  'Sabit sancak kollu fiberglass bayrak direği.',
+                ),
+                category(
+                  DIREK,
+                  'icten-ipli-sonsuz-donerli',
+                  'İçten İpli Sonsuz Dönerli Bayrak Direği',
+                  'İpi direğin içinden geçen, sonsuz dönerli fiberglass bayrak direği.',
+                ),
+              ],
+            },
           ),
           category(
             P,
             'reklam-dijital-baski',
             'Reklam & Dijital Baskı',
-            'Büyük format dijital baskı, tabela ve giydirme uygulamaları.',
+            'Dijital baskı (solvent, UV), display ürünler, tabela ve stadyum uygulamaları.',
             {
               group: 'products',
               children: [
                 category(
                   BASKI,
-                  'branda-vinil-baski',
-                  'Branda & Vinil Baskı',
-                  'İç ve dış mekân için dayanıklı branda ve vinil baskılar.',
+                  'dijital-baski',
+                  'Dijital Baskı',
+                  'İç mekân ve dış cephe dijital baskı uygulamaları (solvent, UV).',
                 ),
                 category(
                   BASKI,
-                  'kumas-baski',
-                  'Kumaş Baskı',
-                  'Süblimasyon ve direkt kumaş baskı uygulamaları.',
-                ),
-                category(
-                  BASKI,
-                  'roll-up-display',
-                  'Roll-up & Display Ürünler',
-                  'Fuar ve mağazalar için roll-up, X-banner ve display sistemleri.',
+                  'display-urunler',
+                  'Display Ürünler',
+                  'Fuar, mağaza ve etkinlikler için display ürünler.',
                 ),
                 category(
                   BASKI,
                   'tabela-uygulamalari',
                   'Tabela Uygulamaları',
-                  'Işıklı ve ışıksız tabela, kutu harf ve yönlendirme sistemleri.',
+                  'Kurumlar ve mağazalar için tabela uygulamaları.',
                 ),
                 category(
                   BASKI,
-                  'arac-bina-giydirme',
-                  'Araç & Bina Giydirme',
-                  'Araç kaplama, cephe ve vitrin giydirme uygulamaları.',
+                  'stadyum-uygulamalari',
+                  'Stadyum Uygulamaları',
+                  'Stadyum içi ve dışı reklam alanlarının görsel uygulamaları.',
                 ),
               ],
             },
@@ -553,29 +601,12 @@ export const project: ProjectConfig = {
             P,
             'promosyon-taraftar-urunleri',
             'Promosyon & Taraftar Ürünleri',
-            'Kulüp ve kurumlar için atkı, tekstil ve promosyon ürünleri.',
+            'Kurumlar ve kulüpler için kalemden çantaya, tekstilden powerbank’e promosyon ürünleri.',
             {
               group: 'products',
-              children: [
-                category(
-                  PROMO,
-                  'atki-sal',
-                  'Atkı & Şal',
-                  'Örme ve baskılı taraftar atkıları, saten şallar.',
-                ),
-                category(
-                  PROMO,
-                  'tekstil',
-                  'Tekstil (T-shirt, Şapka, Mont)',
-                  'Baskılı ve nakışlı tişört, şapka ve mont üretimi.',
-                ),
-                category(
-                  PROMO,
-                  'kurumsal-hediye',
-                  'Kurumsal Hediye (Kalem, USB, Mug…)',
-                  'Logolu kalem, USB, kupa ve diğer kurumsal hediyeler.',
-                ),
-              ],
+              children: PROMO_ITEMS.map(([id, title]) =>
+                category(PROMO, id, title, `${title}: kurumlar ve kulüpler için promosyon ürünü.`),
+              ),
             },
           ),
           category(
@@ -615,7 +646,7 @@ export const project: ProjectConfig = {
           {
             id: 'proje-detay',
             title: 'Proje Detay (şablon)',
-            path: `${P}/proje/arena-dev-tribun-bayragi`,
+            path: `${P}/proje/turkiye-cebelitarik-stadyum-markalamasi`,
             description:
               'Projeler tek bir şablonla girilir ve etiketlerine göre hem ürün hem sektör sayfalarında otomatik görünür.',
             previewId: 'project-detail',

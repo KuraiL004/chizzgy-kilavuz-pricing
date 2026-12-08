@@ -3,7 +3,7 @@ import { ArrowRight, Layers } from 'lucide-react'
 import { subtreeIds } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
-import { PROJECTS, projectsFor } from '../kit/content'
+import { GROUP_PHOTOS, PROJECTS, projectsFor } from '../kit/content'
 import { ProjectGallery } from '../kit/projects'
 import { crumbsFor } from '../kit/site'
 import { MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } from '../kit/ui'
@@ -41,6 +41,7 @@ export function PortfolioPreview({ page, navigate }: PreviewProps) {
                 <div className="relative overflow-hidden">
                   <Art
                     index={i}
+                    src={GROUP_PHOTOS[c.id]?.[0]}
                     className="aspect-[16/10] transition-transform duration-500 group-hover:scale-105"
                   />
                   {c.featured && (

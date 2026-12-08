@@ -187,6 +187,12 @@ export interface SitemapPage {
 
 export interface Sitemap {
   pages: SitemapPage[]
+  /**
+   * Page count quoted in the proposal (hero and Site Haritası). Set it to keep
+   * the quoted number fixed while the page list changes; when unset, the
+   * pages are counted.
+   */
+  quotedPageCount?: number
 }
 
 export interface LineItem {

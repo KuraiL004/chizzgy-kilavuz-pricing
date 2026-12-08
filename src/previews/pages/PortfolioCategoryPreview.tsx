@@ -9,7 +9,7 @@ import {
 import { subtreeIds } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
-import { projectsFor } from '../kit/content'
+import { GROUP_PHOTOS, projectsFor } from '../kit/content'
 import { ProjectGallery } from '../kit/projects'
 import { crumbsFor } from '../kit/site'
 import { MiniButton, MiniEyebrow, MiniHeading, MiniPageHeader, MiniSection } from '../kit/ui'
@@ -26,7 +26,7 @@ const specs = [
   ['Ölçüler', 'Standart ve özel ölçü'],
   ['Malzeme', 'Raşel, saten, polyester'],
   ['Baskı', 'Süblimasyon / dijital'],
-  ['Teslim', '2–7 iş günü'],
+  ['Teslim', 'Teklifle bildirilir'],
 ]
 
 /**
@@ -40,6 +40,8 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
   const siblings = page.children?.length ? page.children : parentIsCategory ? parent!.children! : []
   const own = projectsFor(subtreeIds(page))
   const fallback = own.length === 0 && parent ? projectsFor(subtreeIds(parent)) : []
+  // Sub-categories use their product group's photos.
+  const photos = GROUP_PHOTOS[page.id] ?? (parent ? GROUP_PHOTOS[parent.id] : undefined) ?? []
 
   const faqs = [
     {
@@ -48,7 +50,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
     },
     {
       q: 'Üretim ve teslim süresi ne kadar?',
-      a: 'Standart siparişler 2–7 iş gününde hazırlanır. Acil işler için 48 saatlik ekspres üretim seçeneği vardır.',
+      a: 'Üretim süresi ürüne, adede ve ölçüye göre değişir; kesin teslim tarihi teklifle birlikte bildirilir.',
     },
     {
       q: 'Tasarımı siz mi hazırlıyorsunuz?',
@@ -110,6 +112,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
             <Art
               index={shot}
               icon={Flag}
+              src={photos[shot]}
               label={`${page.title} görsel ${shot + 1}`}
               className="aspect-[4/3] rounded-3xl"
             />
@@ -126,7 +129,7 @@ export function PortfolioCategoryPreview({ page, parent, navigate }: PreviewProp
                     shot === i ? 'ring-kv-red' : 'ring-transparent hover:ring-kv-border',
                   )}
                 >
-                  <Art index={i} className="aspect-square" />
+                  <Art index={i} src={photos[i]} className="aspect-square" />
                 </button>
               ))}
             </div>

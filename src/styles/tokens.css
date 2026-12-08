@@ -50,15 +50,17 @@
   --ring: var(--brand-lime);
 
   /* ── Typography ─────────────────────────────────── */
-  /* Brand display face is Halyard Display (licensed). Archivo is the open
-     stand-in until the webfont files are added; change this one line then. */
-  --font-family-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-family-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* The proposal's own UI is set in Museo Sans Rounded (@font-face in
+     globals.css). Its files have no ə Ə ₼ or arrows: those glyphs fall back
+     to Inter, which is already loaded for the previews. */
+  --font-chizzgy: 'Museo Sans Rounded', 'Nunito', 'Inter Variable', system-ui, sans-serif;
+  --font-family-display: var(--font-chizzgy);
+  --font-family-body: var(--font-chizzgy);
 
   /* ── Shape & spacing ────────────────────────────── */
   --radius: 0.875rem;
   --container-max: 76rem;
-  --section-space: clamp(2.75rem, 5vw, 4.5rem);
+  --section-space: clamp(2rem, 3.5vw, 3rem);
   --header-height: 4rem;
 }
 
@@ -69,6 +71,10 @@
  * on white use --kv-blue-dark for text (contrast 2.9 vs 5.4).
  */
 [data-kv-preview] {
+  /* The Kılavuz mockups keep their own fonts; Museo must not leak in. */
+  --font-family-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
   --kv-red: #e31e24; /* main CTA, "Teklif Al", accent, active menu */
   --kv-red-dark: #c8161d; /* hover, pressed */
   --kv-red-soft: #fdecec; /* badge / highlighted box background */

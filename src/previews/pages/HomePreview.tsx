@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Art } from '../kit/art'
-import { PROJECTS, REFERENCES, TESTIMONIALS } from '../kit/content'
+import { PHOTOS, PROJECTS, REFERENCES, TESTIMONIAL_CAPTION, TESTIMONIALS } from '../kit/content'
 import { ProjectGallery } from '../kit/projects'
 import { findPage } from '../kit/site'
 import { MiniButton, MiniEyebrow, MiniHeading, MiniSection } from '../kit/ui'
@@ -25,33 +25,37 @@ const slides = [
     text: 'Ofis bayrağından dev tribün bayrağına kadar tüm bayrak türlerinde tasarım, üretim ve montaj.',
     art: 0,
     icon: Flag,
+    photo: PHOTOS.flagsNissan,
   },
   {
     title: 'Stadyumdan fuara büyük format baskı',
     text: 'Branda, kumaş baskı, tabela ve giydirme uygulamalarında hızlı ve kaliteli üretim.',
     art: 5,
     icon: Printer,
+    photo: PHOTOS.operator,
   },
   {
     title: 'Taraftarın renkleri, bizim işimiz',
     text: 'Kulüpler için atkı, tekstil ve taraftar ürünlerinde sezon başına yetişen üretim.',
     art: 6,
     icon: Trophy,
+    photo: PHOTOS.printer,
   },
 ]
 
 const stats = [
-  { value: '25+', label: 'Yıllık deneyim' },
-  { value: '1.200+', label: 'Tamamlanan proje' },
-  { value: '48 saat', label: 'Acil üretim süresi' },
-  { value: '60.000 m²', label: 'Yıllık baskı kapasitesi' },
+  { value: '30+', label: 'Yıllık deneyim' },
+  { value: '100+', label: 'Hizmet verilen kurum' },
+  { value: '5.000 m²', label: 'Günlük kumaş baskı kapasitesi' },
+  { value: '3.000 m²', label: 'Günlük dijital baskı kapasitesi' },
 ]
 
 const steps = [
-  { title: 'Teklif', text: 'İhtiyacınızı dinler, aynı gün fiyat veririz.' },
-  { title: 'Tasarım onayı', text: 'Dijital prova ile renk ve ölçüyü birlikte onaylarız.' },
-  { title: 'Üretim', text: 'Kendi tesisimizde, kalite kontrolüyle üretiriz.' },
-  { title: 'Teslim & montaj', text: 'Zamanında teslim eder, gerekirse yerinde montaj yaparız.' },
+  { title: 'Tasarım', text: 'Markanın kurumsal kimliğine uygun tasarımlar.' },
+  { title: 'Projelendirme', text: 'Detaylı keşif ve ölçülendirme çalışmaları.' },
+  { title: 'Üretim', text: 'Uluslararası kalite standartlarında üretim.' },
+  { title: 'Sevkiyat', text: 'Projeye özel montaj ve sevkiyat hizmeti.' },
+  { title: 'Satış sonrası', text: 'Montajı yapılan tüm ürünler için garanti.' },
 ]
 
 const AUTOPLAY_MS = 5000
@@ -115,8 +119,12 @@ function HeroSlider({
           aria-roledescription="slide"
           aria-label={`${index + 1} / ${slides.length}`}
         >
-          <Art index={slide.art} icon={slide.icon} className="absolute inset-0" />
+          <Art index={slide.art} icon={slide.icon} src={slide.photo} className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-t from-kv-navy/90 via-kv-navy/40 to-transparent" />
+          {/* Photos are busier than the gradients: darken the text side a little more. */}
+          {slide.photo && (
+            <div className="absolute inset-0 bg-gradient-to-r from-kv-navy/60 via-kv-navy/20 to-transparent" />
+          )}
           <div className="absolute inset-x-0 bottom-0 px-5 pb-16 @3xl:px-12 @3xl:pb-20">
             <div className="mx-auto max-w-6xl">
               <h1 className="max-w-xl font-display text-3xl leading-[1.05] font-semibold text-white @3xl:text-6xl">
@@ -203,7 +211,7 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
           >
             Referanslarımız →
           </button>
-          {REFERENCES.slice(0, 5).map((r) => (
+          {REFERENCES.map((r) => (
             <span key={r.name} className="font-display">
               {r.name}
             </span>
@@ -287,8 +295,8 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
       {/* Process */}
       <MiniSection className="bg-kv-bg-alt">
         <MiniEyebrow>Nasıl çalışıyoruz</MiniEyebrow>
-        <MiniHeading>Tekliften teslimata 4 adım</MiniHeading>
-        <ol className="mt-8 grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-4">
+        <MiniHeading>Tasarımdan satış sonrasına 5 adım</MiniHeading>
+        <ol className="mt-8 grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-5">
           {steps.map((s, i) => (
             <li key={s.title} className="rounded-2xl bg-kv-bg p-5">
               <span className="font-display text-sm font-semibold text-kv-text-muted">
@@ -308,9 +316,9 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
             <MiniEyebrow>Müşteri yorumları</MiniEyebrow>
             <MiniHeading>Bizimle çalışanlar ne diyor?</MiniHeading>
             <div className="mt-6 flex gap-2">
-              {TESTIMONIALS.map((tm, i) => (
+              {TESTIMONIALS.map((quote, i) => (
                 <button
-                  key={tm.name}
+                  key={quote}
                   type="button"
                   onClick={() => setT(i)}
                   aria-label={`${i + 1}. yorumu göster`}
@@ -337,11 +345,10 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
                 transition={{ duration: 0.3 }}
               >
                 <blockquote className="mt-3 text-base leading-relaxed @3xl:text-lg">
-                  “{TESTIMONIALS[t].quote}”
+                  “{TESTIMONIALS[t]}”
                 </blockquote>
-                <figcaption className="mt-5 text-sm">
-                  <span className="font-semibold">{TESTIMONIALS[t].name}</span>
-                  <span className="text-kv-text-muted"> · {TESTIMONIALS[t].role}</span>
+                <figcaption className="mt-5 text-sm text-kv-text-muted">
+                  {TESTIMONIAL_CAPTION}
                 </figcaption>
               </motion.figure>
             </AnimatePresence>
@@ -355,7 +362,7 @@ export function HomePreview({ navigate, interactive }: PreviewProps) {
           <div className="relative max-w-lg">
             <MiniHeading className="text-white">Projeniz için hemen teklif alın</MiniHeading>
             <p className="mt-3 text-sm text-white">
-              Ölçü, adet ve teslim tarihini yazın; aynı iş günü içinde size dönelim.
+              Ölçü, adet ve teslim tarihini yazın; ekibimiz size dönüş yapsın.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <MiniButton onClick={() => navigate('contact')}>

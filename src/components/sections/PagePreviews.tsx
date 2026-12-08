@@ -28,7 +28,7 @@ export function PagePreviews() {
           eyebrow="Önizlemeler"
           accent="pink"
           title={['Sayfa', 'önizlemeleri.']}
-          description="Her sayfa şablonunun nasıl görünebileceğini gösteren etkileşimli örnekler. Pencereyi açın, menüde gezinin; butonları, slaytı, filtreleri ve formları deneyin — sanki site yayındaymış gibi."
+          description="Her sayfa şablonunun nasıl görünebileceğini gösteren etkileşimli örnekler. Pencereyi açın, menüde gezinin; butonları, slaytı, filtreleri ve formları deneyin — sanki site yayındaymış gibi. Önizlemelerde Kılavuz'un mevcut sitesindeki bilgiler kullanıldı; yorumlar ve proje detayları örnektir, gerçek verilerinizle doldurulacaktır."
           className="mb-7 md:mb-8"
         />
         {/* One big way in: the whole mock site from its home page, full screen. */}

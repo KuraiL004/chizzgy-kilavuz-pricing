@@ -21,12 +21,12 @@ const faqs: { q: string; a: string; topic: (typeof topics)[number] }[] = [
   },
   {
     q: 'Nasıl teklif alabilirim?',
-    a: 'Teklif formunu doldurabilir ya da WhatsApp hattımıza ölçü, adet ve logonuzu gönderebilirsiniz. Aynı iş günü içinde dönüş yapıyoruz.',
+    a: 'Teklif formunu doldurabilir ya da +90 212 324 75 75 numaralı hattımızı arayabilirsiniz. Ölçü, adet ve logonuzu göndermeniz yeterli.',
     topic: 'Sipariş',
   },
   {
     q: 'Üretim ne kadar sürer?',
-    a: 'Standart siparişler 2–7 iş gününde hazırlanır. Acil işler için 48 saatlik ekspres üretim seçeneğimiz vardır.',
+    a: 'Üretim süresi ürüne, adede ve ölçüye göre değişir; kesin teslim tarihini teklifle birlikte bildiririz.',
     topic: 'Üretim',
   },
   {
@@ -46,7 +46,7 @@ const faqs: { q: string; a: string; topic: (typeof topics)[number] }[] = [
   },
   {
     q: 'Direk montajı yapıyor musunuz?',
-    a: 'Fiberglass ve çelik direklerin zemin etüdü, temel ve montajını ekibimiz yerinde yapar.',
+    a: 'Evet. Projeye özel montaj ve sevkiyat hizmeti veriyoruz; montajı yapılan tüm ürünler garantilidir.',
     topic: 'Teslimat',
   },
   {

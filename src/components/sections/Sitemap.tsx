@@ -5,7 +5,7 @@ import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { PageIcon } from '@/components/common/PageIcon'
 import { project, type SitemapPage } from '@/data/project'
-import { countPages } from '@/lib/pricing'
+import { quotedPages } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { usePreview } from '@/previews/preview-context'
 
@@ -250,7 +250,7 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
 }
 
 export function Sitemap() {
-  const total = countPages(project.sitemap)
+  const total = quotedPages(project.sitemap)
   return (
     <section id="sitemap" className="relative py-section">
       <div className="container-page">
