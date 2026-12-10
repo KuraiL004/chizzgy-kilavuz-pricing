@@ -22,8 +22,8 @@ export function Portfolio() {
         <SectionHeading
           index="05"
           eyebrow="İşlerimiz"
-          accent="orange"
-          title={['Yaptığımız', 'işler.']}
+          accent="blue"
+          title={['Yaptığımız', 'web siteleri.']}
           description="Daha önce üzerinde çalıştığımız sitelerden birkaçı. Bir karta tıklayın, site bu sayfanın içinde bir pencerede açılır; masaüstü ve telefon görünümü arasında geçiş yapabilirsiniz."
           className="mb-10 md:mb-12"
         />
