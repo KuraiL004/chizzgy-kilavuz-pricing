@@ -1,21 +1,15 @@
-import { useRef, useState } from 'react'
 import { ArrowUpRight, MousePointerClick } from 'lucide-react'
 import { Pill } from '@/components/common/Brand'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
-import { SiteWindow } from '@/components/portfolio/SiteWindow'
-import { displayUrl, portfolio, type PortfolioSite } from '@/data/portfolio'
+import { displayUrl, portfolio } from '@/data/portfolio'
 
 /*
- * "Yaptığımız işler": sites we worked on (data/portfolio.ts). Same card
- * language as the page previews. A card opens the site in a browser window
- * inside our page (SiteWindow), never in a new tab.
+ * "Yaptığımız web siteleri": sites we worked on (data/portfolio.ts). Same card
+ * language as the page previews. Hovering a card scrolls its screenshot down
+ * the page; clicking opens the real site in a new tab.
  */
 export function Portfolio() {
-  const [site, setSite] = useState<PortfolioSite | null>(null)
-  const [open, setOpen] = useState(false)
-  const opener = useRef<HTMLButtonElement | null>(null)
-
   return (
     <section id="work" className="relative overflow-x-clip py-section">
       <div className="container-page">
@@ -24,7 +18,7 @@ export function Portfolio() {
           eyebrow="İşlerimiz"
           accent="blue"
           title={['Yaptığımız', 'web siteleri.']}
-          description="Daha önce üzerinde çalıştığımız sitelerden birkaçı. Bir karta tıklayın, site bu sayfanın içinde bir pencerede açılır; masaüstü ve telefon görünümü arasında geçiş yapabilirsiniz."
+          description="Daha önce üzerinde çalıştığımız sitelerden birkaçı. Bir kartın üzerine geldiğinizde sitenin görüntüsü aşağı doğru kayar; tıkladığınızda site yeni sekmede açılır."
           className="mb-10 md:mb-12"
         />
 
@@ -76,16 +70,12 @@ export function Portfolio() {
                       {item.description}
                     </span>
                   </div>
-                  {/* Stretched button: the whole card opens the window. */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      opener.current = e.currentTarget
-                      setSite(item)
-                      setOpen(true)
-                    }}
-                    aria-label={`${item.name} sitesini pencerede aç`}
-                    aria-haspopup="dialog"
+                  {/* Stretched link: the whole card opens the site in a new tab. */}
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.name} sitesini yeni sekmede aç`}
                     className="absolute inset-0 z-10 rounded-2xl outline-none"
                   />
                 </article>
@@ -94,8 +84,6 @@ export function Portfolio() {
           ))}
         </ul>
       </div>
-
-      <SiteWindow site={site} open={open} onOpenChange={setOpen} returnFocusTo={opener} />
     </section>
   )
 }
