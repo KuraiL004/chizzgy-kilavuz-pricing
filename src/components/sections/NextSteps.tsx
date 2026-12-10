@@ -115,7 +115,7 @@ export function NextSteps() {
             <div className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 sm:px-12 md:py-20">
               <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
                 <p className="flex items-center gap-2">
-                  <Pill color="green">06</Pill>
+                  <Pill color="green">07</Pill>
                   <Pill>Sonraki adımlar</Pill>
                 </p>
                 <BrandTitle

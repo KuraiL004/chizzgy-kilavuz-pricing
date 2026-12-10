@@ -6,6 +6,7 @@ import { Hero } from '@/components/sections/Hero'
 import { Investment } from '@/components/sections/Investment'
 import { NextSteps } from '@/components/sections/NextSteps'
 import { PagePreviews } from '@/components/sections/PagePreviews'
+import { Portfolio } from '@/components/sections/Portfolio'
 import { Roadmap } from '@/components/sections/Roadmap'
 import { Sitemap } from '@/components/sections/Sitemap'
 import { PreviewProvider } from '@/previews/PreviewProvider'
@@ -30,6 +31,7 @@ export default function App() {
               <PagePreviews />
               <Sitemap />
               <Roadmap />
+              <Portfolio />
               <Investment />
               <NextSteps />
             </main>

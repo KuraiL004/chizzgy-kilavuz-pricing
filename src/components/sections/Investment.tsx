@@ -214,7 +214,7 @@ export function Investment() {
     <section id="investment" className="relative py-section print:break-before-page">
       <div className="container-page">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Yatırım"
           accent="green"
           title={['Toplam', 'yatırım.']}
