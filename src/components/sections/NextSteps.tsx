@@ -37,10 +37,15 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 const { client, agency } = project
 
-function daysUntil(iso: string): number {
+/**
+ * Whole calendar days from today to the last valid day, today not counted:
+ * 8 on 11 Dec for 19 Dec, 0 on the last day itself, negative once it has passed.
+ */
+function daysUntil(iso: string, today = new Date()): number {
   const [y, m, d] = iso.split('-').map(Number)
-  const end = new Date(y, m - 1, d, 23, 59, 59)
-  return Math.ceil((end.getTime() - Date.now()) / 86_400_000)
+  const end = Date.UTC(y, m - 1, d)
+  const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  return Math.round((end - start) / 86_400_000)
 }
 
 const first = paymentSchedule[0]
@@ -145,10 +150,13 @@ export function NextSteps() {
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                   <CalendarClock className="size-4" aria-hidden />
                   {formatDate(client.validUntil)} tarihine kadar geçerli
+                  {/* The counter disappears once the date has passed. */}
                   {daysLeft > 0 && (
                     <span className="text-subtle-foreground">· {daysLeft} gün kaldı</span>
                   )}
-                  {daysLeft <= 0 && <span className="text-destructive">· süresi doldu</span>}
+                  {daysLeft === 0 && (
+                    <span className="text-subtle-foreground">· bugün son gün</span>
+                  )}
                 </p>
               </div>
 

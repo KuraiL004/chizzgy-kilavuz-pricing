@@ -145,14 +145,6 @@ function TotalCard() {
             Fiyatlar {client.currency} cinsindendir · {formatDate(client.validUntil)} tarihine kadar
             geçerlidir
           </dd>
-          <dd className="mt-5 text-sm">
-            <a
-              href="#payment-flow"
-              className="text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground"
-            >
-              {paymentSchedule.length} ödemenin zamanlaması: Ödeme akışı
-            </a>
-          </dd>
         </div>
       </dl>
     </div>

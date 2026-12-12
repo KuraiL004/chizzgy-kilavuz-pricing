@@ -107,7 +107,7 @@ export const project: ProjectConfig = {
         id: 'phase-2',
         label: 'Aşama 2',
         title: 'Tasarım, Altyapı & Prodüksiyon',
-        headline: ['Tasarım, altyapı', 'prodüksiyon.'],
+        headline: ['Tasarım, altyapı', '& prodüksiyon.'],
         characters: ['orange', 'pink'],
         description:
           'Onaylanan marka kimliğiyle site tasarlanır ve altyapısı kurulur. Pilot videolarla da görsel dil sahada denenir.',
@@ -153,9 +153,6 @@ export const project: ProjectConfig = {
   },
 
   sitemap: {
-    // Teklifte geçen sayfa sayısı. Gerçek kategori listesiyle site 53 sayfa;
-    // fiyat kararı verilene kadar teklifteki 40 sabit tutuluyor.
-    quotedPageCount: 40,
     pages: [
       {
         id: 'home',

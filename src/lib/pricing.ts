@@ -56,9 +56,19 @@ export function countPages(sitemap: Sitemap): number {
   return flattenSitemap(sitemap.pages).length
 }
 
-/** Page count shown in the proposal: the quoted number if set, else the real count. */
-export function quotedPages(sitemap: Sitemap): number {
-  return sitemap.quotedPageCount ?? countPages(sitemap)
+/**
+ * The page counts the proposal quotes (hero and Site Haritası), all counted
+ * from the sitemap so they always agree:
+ *   total     every page in the sitemap
+ *   products  product sub-category pages, all rendered from one template
+ *   main      the rest
+ */
+export function pageCounts(sitemap: Sitemap) {
+  const all = flattenSitemap(sitemap.pages)
+  const products = all
+    .filter((p) => p.group === 'products')
+    .reduce((n, p) => n + (p.children?.length ?? 0), 0)
+  return { total: all.length, products, main: all.length - products }
 }
 
 /** Dev-only sanity checks so a broken config is caught while editing. */
@@ -72,10 +82,5 @@ export function validateProject(phases: Phase[], sitemap: Sitemap): string[] {
   const ids = flattenSitemap(sitemap.pages).map((p) => p.id)
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)
   if (dupes.length) problems.push(`sitemap: duplicate page ids: ${dupes.join(', ')}.`)
-  if (sitemap.quotedPageCount !== undefined && sitemap.quotedPageCount !== ids.length) {
-    problems.push(
-      `sitemap: quotedPageCount is ${sitemap.quotedPageCount} but the sitemap has ${ids.length} pages.`,
-    )
-  }
   return problems
 }

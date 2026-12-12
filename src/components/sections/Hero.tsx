@@ -3,7 +3,7 @@ import { ArrowDownRight, Clock, LayoutGrid } from 'lucide-react'
 import { BrandTitle, Figure, Pill } from '@/components/common/Brand'
 import type { Character } from '@/data/types'
 import { project } from '@/data/project'
-import { quotedPages } from '@/lib/pricing'
+import { pageCounts } from '@/lib/pricing'
 import { SECTIONS } from '@/lib/sections'
 import { cn } from '@/lib/utils'
 
@@ -17,7 +17,7 @@ export function Hero() {
   const { client, roadmap, sitemap } = project
   const facts = [
     { icon: Clock, label: 'Plan', value: `${roadmap.phases.length} aşama` },
-    { icon: LayoutGrid, label: 'Sayfa', value: `${quotedPages(sitemap)} sayfa` },
+    { icon: LayoutGrid, label: 'Sayfa', value: `${pageCounts(sitemap).total} sayfa` },
   ]
 
   return (

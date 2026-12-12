@@ -5,7 +5,7 @@ import { Reveal } from '@/components/common/Reveal'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { PageIcon } from '@/components/common/PageIcon'
 import { project, type SitemapPage } from '@/data/project'
-import { quotedPages } from '@/lib/pricing'
+import { pageCounts } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { usePreview } from '@/previews/preview-context'
 
@@ -250,7 +250,7 @@ function DeepStructure({ page, index }: { page: SitemapPage; index: number }) {
 }
 
 export function Sitemap() {
-  const total = quotedPages(project.sitemap)
+  const pagesCount = pageCounts(project.sitemap)
   return (
     <section id="sitemap" className="relative py-section">
       <div className="container-page">
@@ -259,7 +259,7 @@ export function Sitemap() {
           eyebrow="Site Haritası"
           accent="blue"
           title={['Web sitenizin', 'yapısı.']}
-          description={`Site, üst menüdeki ${menu.length} ana bölüm altında toplam ${total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır; bir sayfaya tıklayarak önizlemesini açabilirsiniz.`}
+          description={`Site, üst menüdeki ${menu.length} ana bölüm altında ${pagesCount.main} ana sayfa ve aynı şablondan üretilen ${pagesCount.products} ürün sayfası olmak üzere toplam ${pagesCount.total} sayfadan oluşur. Bu bir tasarım değil, yalnızca yapıdır; bir sayfaya tıklayarak önizlemesini açabilirsiniz.`}
         />
         <Reveal className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface/70 px-5 py-4 text-sm">
           <span className="rounded-full bg-char-blue px-3 py-1 font-display text-xs font-semibold text-brand-foreground">
