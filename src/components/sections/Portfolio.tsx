@@ -15,7 +15,7 @@ export function Portfolio() {
       <div className="container-page">
         <SectionHeading
           index="05"
-          eyebrow="İşlerimiz"
+          eyebrow="Web Sitelerimiz"
           accent="blue"
           title={['Yaptığımız', 'web siteleri.']}
           description="Daha önce üzerinde çalıştığımız sitelerden birkaçı. Bir kartın üzerine geldiğinizde sitenin görüntüsü aşağı doğru kayar; tıkladığınızda site yeni sekmede açılır."
